@@ -63,7 +63,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"CREATE INDEX CONCURRENTLY idx_users_created_at ON users (created_at);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -76,7 +76,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"REINDEX INDEX CONCURRENTLY idx_users_created_at;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -89,7 +89,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"VACUUM (VERBOSE, ANALYZE) users;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -102,7 +102,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -115,7 +115,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM users WHERE status = 'pending';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -128,7 +128,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -141,7 +141,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -251,7 +251,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('users_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -316,7 +316,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"CREATE INDEX CONCURRENTLY idx_orders_updated_at ON orders (updated_at);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -329,7 +329,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"REINDEX INDEX CONCURRENTLY idx_orders_updated_at;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -342,7 +342,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"VACUUM (VERBOSE, ANALYZE) orders;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -355,7 +355,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -368,7 +368,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM orders WHERE status = 'paid';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -381,7 +381,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -394,7 +394,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -504,7 +504,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('orders_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -569,7 +569,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"CREATE INDEX CONCURRENTLY idx_sessions_user_id ON sessions (user_id);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -582,7 +582,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"REINDEX INDEX CONCURRENTLY idx_sessions_user_id;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -595,7 +595,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"VACUUM (VERBOSE, ANALYZE) sessions;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -608,7 +608,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -621,7 +621,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM sessions WHERE event_type = 'login';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -634,7 +634,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -647,7 +647,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -757,7 +757,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('sessions_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -822,7 +822,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"CREATE INDEX CONCURRENTLY idx_payments_status ON payments (status);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -835,7 +835,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"REINDEX INDEX CONCURRENTLY idx_payments_status;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -848,7 +848,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"VACUUM (VERBOSE, ANALYZE) payments;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -861,7 +861,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -874,7 +874,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM payments WHERE state = 'queued';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -887,7 +887,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -900,7 +900,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1010,7 +1010,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('payments_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1075,7 +1075,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"CREATE INDEX CONCURRENTLY idx_invoices_customer_id ON invoices (customer_id);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1088,7 +1088,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"REINDEX INDEX CONCURRENTLY idx_invoices_customer_id;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1101,7 +1101,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"VACUUM (VERBOSE, ANALYZE) invoices;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1114,7 +1114,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1127,7 +1127,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM invoices WHERE kind = 'invoice';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1140,7 +1140,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1153,7 +1153,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1263,7 +1263,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('invoices_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1328,7 +1328,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"CREATE INDEX CONCURRENTLY idx_shipments_event_time ON shipments (event_time);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1341,7 +1341,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"REINDEX INDEX CONCURRENTLY idx_shipments_event_time;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1354,7 +1354,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"VACUUM (VERBOSE, ANALYZE) shipments;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1367,7 +1367,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1380,7 +1380,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM shipments WHERE source = 'api';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1393,7 +1393,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1406,7 +1406,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1516,7 +1516,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('shipments_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1581,7 +1581,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"CREATE INDEX CONCURRENTLY idx_audit_logs_session_id ON audit_logs (session_id);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1594,7 +1594,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"REINDEX INDEX CONCURRENTLY idx_audit_logs_session_id;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1607,7 +1607,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"VACUUM (VERBOSE, ANALYZE) audit_logs;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1620,7 +1620,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1633,7 +1633,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM audit_logs WHERE channel = 'email';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1646,7 +1646,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1659,7 +1659,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1769,7 +1769,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('audit_logs_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1834,7 +1834,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"CREATE INDEX CONCURRENTLY idx_events_queue_at ON events (queue_at);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1847,7 +1847,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"REINDEX INDEX CONCURRENTLY idx_events_queue_at;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1860,7 +1860,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"VACUUM (VERBOSE, ANALYZE) events;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1873,7 +1873,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1886,7 +1886,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM events WHERE type = 'sync';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1899,7 +1899,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -1912,7 +1912,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2022,7 +2022,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('events_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2087,7 +2087,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"CREATE INDEX CONCURRENTLY idx_job_runs_processed_at ON job_runs (processed_at);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2100,7 +2100,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"REINDEX INDEX CONCURRENTLY idx_job_runs_processed_at;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2113,7 +2113,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"VACUUM (VERBOSE, ANALYZE) job_runs;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2126,7 +2126,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2139,7 +2139,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM job_runs WHERE region = 'eu-west-1';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2152,7 +2152,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2165,7 +2165,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2275,7 +2275,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('job_runs_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2340,7 +2340,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"CREATE INDEX CONCURRENTLY idx_notifications_sent_at ON notifications (sent_at);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2353,7 +2353,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"REINDEX INDEX CONCURRENTLY idx_notifications_sent_at;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2366,7 +2366,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"VACUUM (VERBOSE, ANALYZE) notifications;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2379,7 +2379,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2392,7 +2392,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM notifications WHERE level = 'error';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2405,7 +2405,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2418,7 +2418,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     },
@@ -2528,7 +2528,7 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('notifications_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ... -c ..."
+          "hint_partial": "psql -U postgres -d ..."
         }
       ]
     }

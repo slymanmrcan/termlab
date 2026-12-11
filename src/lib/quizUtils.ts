@@ -28,8 +28,17 @@ export function shuffle<T>(items: T[], seedSource: string) {
   return copy;
 }
 
+// Komut adlari ve argumanlar harf duyarsiz karsilastirilir, ama flag'ler
+// (`-I` / `-i`, `-L` / `-l`, `-R` / `-r`) farkli anlamlar tasidigi icin korunur.
+function foldCaseExceptFlags(value: string) {
+  return value
+    .split(" ")
+    .map((token) => (token.startsWith("-") ? token : token.toLowerCase()))
+    .join(" ");
+}
+
 export function normalizeAnswer(value: string) {
-  return value.trim().replace(/\s+/g, " ").toLowerCase();
+  return foldCaseExceptFlags(value.trim().replace(/\s+/g, " "));
 }
 
 function tokenizeCommand(value: string): string[] {
@@ -51,13 +60,13 @@ function stripSimpleQuotes(token: string): string {
 }
 
 function canonicalizeSegment(segment: string): string {
-  const rawTokens = tokenizeCommand(segment.toLowerCase()).map(stripSimpleQuotes);
+  const rawTokens = tokenizeCommand(foldCaseExceptFlags(segment)).map(stripSimpleQuotes);
   const expanded: string[] = [];
 
   for (const token of rawTokens) {
     // Normalize short combined flags like -la vs -al, -tln vs -ltn
     // Skip negative numbers like -5 and flags like -k3
-    if (/^-[a-z]{2,}$/.test(token)) {
+    if (/^-[a-zA-Z]{2,}$/.test(token)) {
       const sorted = token
         .slice(1)
         .split("")
@@ -74,9 +83,9 @@ function canonicalizeSegment(segment: string): string {
   let index = 0;
   while (index < expanded.length) {
     const current = expanded[index];
-    if (/^-[a-z]+$/.test(current) && index + 1 < expanded.length && /^-[a-z]+$/.test(expanded[index + 1])) {
+    if (/^-[a-zA-Z]+$/.test(current) && index + 1 < expanded.length && /^-[a-zA-Z]+$/.test(expanded[index + 1])) {
       let combined = current.slice(1);
-      while (index + 1 < expanded.length && /^-[a-z]+$/.test(expanded[index + 1])) {
+      while (index + 1 < expanded.length && /^-[a-zA-Z]+$/.test(expanded[index + 1])) {
         index += 1;
         combined += expanded[index].slice(1);
       }

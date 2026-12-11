@@ -102,7 +102,8 @@ describe("isAnswerCorrect", () => {
 
   it("normalizes accepted_answers too", () => {
     const step = { answer: "git add .", accepted_answers: ["git add .", "git add -A"] };
-    expect(isAnswerCorrect("GIT ADD -a", step)).toBe(true);
+    expect(isAnswerCorrect("GIT ADD -A", step)).toBe(true);
+    expect(isAnswerCorrect("git add -a", step)).toBe(false);
   });
 });
 
@@ -149,5 +150,21 @@ describe("canonicalizeCommand & flexible matching", () => {
     const eqRes = evaluateCommand("ls -al", { answer: "ls -la" });
     expect(eqRes.correct).toBe(true);
     expect(eqRes.matchKind).toBe("equivalent");
+  });
+});
+
+describe("flag case sensitivity", () => {
+  it("keeps flag case while folding the rest", () => {
+    expect(normalizeAnswer("Dpkg -I MyApp.deb")).toBe("dpkg -I myapp.deb");
+  });
+
+  it("does not accept a flag with a different meaning in another case", () => {
+    expect(isAnswerCorrect("dpkg -i myapp.deb", { answer: "dpkg -I myapp.deb" })).toBe(false);
+    expect(isAnswerCorrect("ssh -l 8080:127.0.0.1:80 user@host", { answer: "ssh -L 8080:127.0.0.1:80 user@host" })).toBe(false);
+  });
+
+  it("still accepts reordered combined flags with mixed case", () => {
+    expect(isAnswerCorrect("usermod -Ga docker deploy", { answer: "usermod -aG docker deploy" })).toBe(true);
+    expect(isAnswerCorrect("ssh -NfM -L 5433:127.0.0.1:5432 db-gw", { answer: "ssh -MNf -L 5433:127.0.0.1:5432 db-gw" })).toBe(true);
   });
 });
