@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { TOPIC_LABELS, TOPIC_SECTIONS, type QuizTopic } from "../types/quiz";
 
+const TOTAL_TOPICS = TOPIC_SECTIONS.reduce((sum, section) => sum + section.topics.length, 0);
+
 export type AppView = "practice" | "learn" | "scenarios" | "review";
 
 interface SidebarProps {
@@ -46,7 +48,7 @@ export function Sidebar({
       <div className="border-b border-white/[0.07] p-3">
         <div className="mb-2 flex items-center justify-between px-0.5">
           <span className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-zinc-500">
-            Konular (25)
+            Konular ({TOTAL_TOPICS})
           </span>
           <div className="flex items-center gap-2">
             {query ? (

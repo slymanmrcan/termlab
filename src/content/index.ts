@@ -50,4 +50,5 @@ export const TOPIC_RELATED_TAGS: Partial<Record<QuizTopic, string[]>> = {
   ssh: ["ssh", "permissions", "network", "security"],
   monitoring: ["process", "logs", "memory", "cpu", "disk", "systemd"],
   security: ["permissions", "ssh", "users", "security"],
+  server: ["services", "systemctl", "systemd", "logs", "security", "cron", "maintenance", "nginx"],
 };

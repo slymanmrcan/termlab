@@ -5,6 +5,7 @@ const TOPIC_DEFINITIONS = [
   { id: "permissions", label: "Permissions", section: "core" },
   { id: "text", label: "Text", section: "core" },
   { id: "system", label: "System", section: "core" },
+  { id: "server", label: "Server Ops", section: "core" },
   { id: "shell", label: "Shell", section: "core" },
   { id: "storage", label: "Storage", section: "core" },
   { id: "security", label: "Security", section: "core" },

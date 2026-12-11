@@ -1,0 +1,697 @@
+{
+  "level": "junior",
+  "topic": "server",
+  "questions": [
+    {
+      "id": "jsrv-001",
+      "type": "multi-step",
+      "scenario": "Paket listesini güncelleyip fail2ban'ı kur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "apt update",
+          "accepted_answers": [
+            "apt update",
+            "sudo apt update",
+            "apt-get update",
+            "sudo apt-get update"
+          ],
+          "hint_text": "Önce paket index'ini yenile.",
+          "hint_partial": "apt upd..."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "apt install fail2ban",
+          "accepted_answers": [
+            "apt install fail2ban",
+            "sudo apt install fail2ban",
+            "apt install -y fail2ban",
+            "sudo apt install -y fail2ban",
+            "apt-get install fail2ban",
+            "sudo apt-get install fail2ban",
+            "apt-get install -y fail2ban",
+            "sudo apt-get install -y fail2ban"
+          ],
+          "hint_text": "APT ile fail2ban paketini kur.",
+          "hint_partial": "apt install ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-002",
+      "type": "single",
+      "scenario": "fail2ban servisini şimdi başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl start fail2ban",
+          "accepted_answers": [
+            "systemctl start fail2ban",
+            "sudo systemctl start fail2ban"
+          ],
+          "hint_text": "systemctl ile servisi başlatma aksiyonunu kullan.",
+          "hint_partial": "systemctl start ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-003",
+      "type": "single",
+      "scenario": "fail2ban'ın sunucu açılışında otomatik başlamasını sağla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl enable fail2ban",
+          "accepted_answers": [
+            "systemctl enable fail2ban",
+            "sudo systemctl enable fail2ban"
+          ],
+          "hint_text": "Açılışta başlatma için systemctl'in enable aksiyonu kullanılır.",
+          "hint_partial": "systemctl enable ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-004",
+      "type": "single",
+      "scenario": "fail2ban'ı tek komutla hem açılışa ekle hem de hemen başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl enable --now fail2ban",
+          "accepted_answers": [
+            "systemctl enable --now fail2ban",
+            "sudo systemctl enable --now fail2ban",
+            "systemctl enable fail2ban --now",
+            "sudo systemctl enable fail2ban --now"
+          ],
+          "hint_text": "enable aksiyonuna servisi hemen başlatan bayrağı ekle.",
+          "hint_partial": "systemctl enable ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-005",
+      "type": "single",
+      "scenario": "fail2ban servisi çalışıyor mu? Servis durumunu göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl status fail2ban",
+          "accepted_answers": [
+            "systemctl status fail2ban",
+            "sudo systemctl status fail2ban"
+          ],
+          "hint_text": "Servisin durumunu, PID'ini ve son log satırlarını systemctl gösterir.",
+          "hint_partial": "systemctl status ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-006",
+      "type": "single",
+      "scenario": "fail2ban'daki aktif jail'leri listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "fail2ban-client status",
+          "accepted_answers": [
+            "fail2ban-client status",
+            "sudo fail2ban-client status"
+          ],
+          "hint_text": "fail2ban'ın istemci aracına parametresiz status sor.",
+          "hint_partial": "fail2ban-client sta..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-007",
+      "type": "single",
+      "scenario": "sshd jail'inde şu an banlı olan IP'leri göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "fail2ban-client status sshd",
+          "accepted_answers": [
+            "fail2ban-client status sshd",
+            "sudo fail2ban-client status sshd"
+          ],
+          "hint_text": "status komutuna jail adını ver.",
+          "hint_partial": "fail2ban-client status ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-008",
+      "type": "single",
+      "scenario": "fail2ban'ın kendi log dosyasını canlı takip et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "tail -f /var/log/fail2ban.log",
+          "accepted_answers": [
+            "tail -f /var/log/fail2ban.log",
+            "sudo tail -f /var/log/fail2ban.log",
+            "tail -F /var/log/fail2ban.log",
+            "sudo tail -F /var/log/fail2ban.log",
+            "journalctl -u fail2ban -f",
+            "sudo journalctl -u fail2ban -f",
+            "journalctl -fu fail2ban",
+            "sudo journalctl -fu fail2ban"
+          ],
+          "hint_text": "Log dosyası /var/log altında; tail ile follow modunda aç.",
+          "hint_partial": "tail -f ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-009",
+      "type": "single",
+      "scenario": "nginx servisini yeniden başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl restart nginx",
+          "accepted_answers": [
+            "systemctl restart nginx",
+            "sudo systemctl restart nginx",
+            "service nginx restart",
+            "sudo service nginx restart"
+          ],
+          "hint_text": "Servisi durdurup başlatan systemctl aksiyonu.",
+          "hint_partial": "systemctl restart ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-010",
+      "type": "single",
+      "scenario": "nginx'i bağlantıları koparmadan config'i yeniden okuyacak şekilde reload et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl reload nginx",
+          "accepted_answers": [
+            "systemctl reload nginx",
+            "sudo systemctl reload nginx",
+            "nginx -s reload",
+            "sudo nginx -s reload",
+            "service nginx reload",
+            "sudo service nginx reload"
+          ],
+          "hint_text": "restart yerine reload aksiyonu kesinti yaratmaz.",
+          "hint_partial": "systemctl reload ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-011",
+      "type": "single",
+      "scenario": "nginx servisini durdur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl stop nginx",
+          "accepted_answers": [
+            "systemctl stop nginx",
+            "sudo systemctl stop nginx",
+            "service nginx stop",
+            "sudo service nginx stop"
+          ],
+          "hint_text": "Servisi durdurma aksiyonu.",
+          "hint_partial": "systemctl stop ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-012",
+      "type": "single",
+      "scenario": "nginx'in açılışta otomatik başlamasını kapat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl disable nginx",
+          "accepted_answers": [
+            "systemctl disable nginx",
+            "sudo systemctl disable nginx"
+          ],
+          "hint_text": "enable'ın tersi olan aksiyonu kullan.",
+          "hint_partial": "systemctl disable ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-013",
+      "type": "single",
+      "scenario": "nginx servisinin aktif olup olmadığını tek kelimeyle öğren.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl is-active nginx",
+          "accepted_answers": [
+            "systemctl is-active nginx",
+            "sudo systemctl is-active nginx"
+          ],
+          "hint_text": "Sadece active/inactive döndüren is-* sorgusunu kullan.",
+          "hint_partial": "systemctl is-active ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-014",
+      "type": "single",
+      "scenario": "Sunucuda hata verip düşmüş (failed) servisleri listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl --failed",
+          "accepted_answers": [
+            "systemctl --failed",
+            "sudo systemctl --failed",
+            "systemctl list-units --failed",
+            "sudo systemctl list-units --failed",
+            "systemctl list-units --state=failed",
+            "sudo systemctl list-units --state=failed"
+          ],
+          "hint_text": "systemctl'e başarısız unit'leri filtreleyen bayrağı ver.",
+          "hint_partial": "systemctl --fa..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-015",
+      "type": "single",
+      "scenario": "Bir unit dosyasını düzenledin. systemd'nin değişiklikleri okumasını sağla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl daemon-reload",
+          "accepted_answers": [
+            "systemctl daemon-reload",
+            "sudo systemctl daemon-reload"
+          ],
+          "hint_text": "systemd yöneticisinin kendisini yeniden yükleyen komut.",
+          "hint_partial": "systemctl daemon..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-016",
+      "type": "single",
+      "scenario": "nginx servisinin journal log'larını göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl -u nginx",
+          "accepted_answers": [
+            "journalctl -u nginx",
+            "sudo journalctl -u nginx",
+            "journalctl --unit nginx",
+            "sudo journalctl --unit nginx",
+            "journalctl --unit=nginx",
+            "sudo journalctl --unit=nginx"
+          ],
+          "hint_text": "journalctl'e unit filtresi ver.",
+          "hint_partial": "journalctl -u ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-017",
+      "type": "single",
+      "scenario": "nginx'in journal log'larını canlı takip et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl -u nginx -f",
+          "accepted_answers": [
+            "journalctl -u nginx -f",
+            "sudo journalctl -u nginx -f",
+            "journalctl -fu nginx",
+            "sudo journalctl -fu nginx",
+            "journalctl -f -u nginx",
+            "sudo journalctl -f -u nginx"
+          ],
+          "hint_text": "Unit filtresine follow bayrağını ekle.",
+          "hint_partial": "journalctl -u ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-018",
+      "type": "single",
+      "scenario": "Sistem journal'ının son 100 satırını göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl -n 100",
+          "accepted_answers": [
+            "journalctl -n 100",
+            "sudo journalctl -n 100",
+            "journalctl --lines 100",
+            "sudo journalctl --lines 100",
+            "journalctl --lines=100",
+            "sudo journalctl --lines=100"
+          ],
+          "hint_text": "Satır sayısını sınırlayan bayrak tail'dekiyle aynı harf.",
+          "hint_partial": "journalctl -n ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-019",
+      "type": "single",
+      "scenario": "nginx error log'unun son 50 satırını göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "tail -n 50 /var/log/nginx/error.log",
+          "accepted_answers": [
+            "tail -n 50 /var/log/nginx/error.log",
+            "sudo tail -n 50 /var/log/nginx/error.log",
+            "tail -50 /var/log/nginx/error.log",
+            "sudo tail -50 /var/log/nginx/error.log"
+          ],
+          "hint_text": "nginx log'ları /var/log/nginx altında durur.",
+          "hint_partial": "tail -n ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-020",
+      "type": "single",
+      "scenario": "nginx access log'una gelen istekleri canlı izle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "tail -f /var/log/nginx/access.log",
+          "accepted_answers": [
+            "tail -f /var/log/nginx/access.log",
+            "sudo tail -f /var/log/nginx/access.log",
+            "tail -F /var/log/nginx/access.log",
+            "sudo tail -F /var/log/nginx/access.log"
+          ],
+          "hint_text": "tail'in follow modu ile access log'u aç.",
+          "hint_partial": "tail -f ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-021",
+      "type": "single",
+      "scenario": "Debian/Ubuntu'da başarısız SSH şifre denemelerini auth log'unda ara.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "grep \"Failed password\" /var/log/auth.log",
+          "accepted_answers": [
+            "grep \"Failed password\" /var/log/auth.log",
+            "sudo grep \"Failed password\" /var/log/auth.log",
+            "grep 'Failed password' /var/log/auth.log",
+            "sudo grep 'Failed password' /var/log/auth.log"
+          ],
+          "hint_text": "Ubuntu'da SSH girişleri auth.log'a düşer; 'Failed password' ifadesini ara.",
+          "hint_partial": "grep \"Failed password\" ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-022",
+      "type": "single",
+      "scenario": "RHEL/Rocky sunucuda başarısız SSH şifre denemelerini ara.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "grep \"Failed password\" /var/log/secure",
+          "accepted_answers": [
+            "grep \"Failed password\" /var/log/secure",
+            "sudo grep \"Failed password\" /var/log/secure",
+            "grep 'Failed password' /var/log/secure",
+            "sudo grep 'Failed password' /var/log/secure"
+          ],
+          "hint_text": "RHEL ailesinde auth log'u /var/log/secure dosyasıdır.",
+          "hint_partial": "grep \"Failed password\" ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-023",
+      "type": "single",
+      "scenario": "Genel sistem log'unu (syslog) canlı takip et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "tail -f /var/log/syslog",
+          "accepted_answers": [
+            "tail -f /var/log/syslog",
+            "sudo tail -f /var/log/syslog",
+            "tail -F /var/log/syslog",
+            "sudo tail -F /var/log/syslog",
+            "journalctl -f",
+            "sudo journalctl -f"
+          ],
+          "hint_text": "Debian/Ubuntu'da genel log /var/log/syslog.",
+          "hint_partial": "tail -f ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-024",
+      "type": "single",
+      "scenario": "UFW firewall'unun durumunu ve kurallarını göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ufw status",
+          "accepted_answers": [
+            "ufw status",
+            "sudo ufw status",
+            "ufw status verbose",
+            "sudo ufw status verbose"
+          ],
+          "hint_text": "ufw'ye durum sor.",
+          "hint_partial": "ufw sta..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-025",
+      "type": "single",
+      "scenario": "UFW'yi açmadan önce SSH'a izin ver ki sunucudan kilitlenme.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ufw allow ssh",
+          "accepted_answers": [
+            "ufw allow ssh",
+            "sudo ufw allow ssh",
+            "ufw allow 22",
+            "sudo ufw allow 22",
+            "ufw allow 22/tcp",
+            "sudo ufw allow 22/tcp",
+            "ufw allow OpenSSH",
+            "sudo ufw allow OpenSSH"
+          ],
+          "hint_text": "allow kuralına servis adını veya 22 portunu ver.",
+          "hint_partial": "ufw allow ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-026",
+      "type": "multi-step",
+      "scenario": "Web sunucusu için HTTP ve HTTPS portlarını aç.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ufw allow 80/tcp",
+          "accepted_answers": [
+            "ufw allow 80/tcp",
+            "sudo ufw allow 80/tcp",
+            "ufw allow 80",
+            "sudo ufw allow 80",
+            "ufw allow http",
+            "sudo ufw allow http"
+          ],
+          "hint_text": "Önce HTTP portu.",
+          "hint_partial": "ufw allow ..."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ufw allow 443/tcp",
+          "accepted_answers": [
+            "ufw allow 443/tcp",
+            "sudo ufw allow 443/tcp",
+            "ufw allow 443",
+            "sudo ufw allow 443",
+            "ufw allow https",
+            "sudo ufw allow https"
+          ],
+          "hint_text": "Sonra HTTPS portu.",
+          "hint_partial": "ufw allow ..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-027",
+      "type": "single",
+      "scenario": "UFW firewall'unu etkinleştir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ufw enable",
+          "accepted_answers": [
+            "ufw enable",
+            "sudo ufw enable"
+          ],
+          "hint_text": "ufw'yi açan aksiyon.",
+          "hint_partial": "ufw ena..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-028",
+      "type": "single",
+      "scenario": "Disklerin doluluk oranını okunabilir formatta göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "df -h",
+          "accepted_answers": [
+            "df -h",
+            "sudo df -h"
+          ],
+          "hint_text": "df'e human-readable bayrağını ver.",
+          "hint_partial": "df -..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-029",
+      "type": "single",
+      "scenario": "RAM ve swap kullanımını okunabilir formatta göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "free -h",
+          "accepted_answers": [
+            "free -h",
+            "sudo free -h",
+            "free -m",
+            "sudo free -m"
+          ],
+          "hint_text": "free'ye human-readable bayrağını ver.",
+          "hint_partial": "free -..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-030",
+      "type": "single",
+      "scenario": "Sunucu ne zamandır açık ve load average nedir?",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "uptime",
+          "accepted_answers": [
+            "uptime",
+            "sudo uptime"
+          ],
+          "hint_text": "Tek kelimelik komut: açık kalma süresi ve yük ortalaması.",
+          "hint_partial": "upt..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-031",
+      "type": "single",
+      "scenario": "TCP ve UDP'de dinleyen portları, hangi process'e ait olduklarıyla göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ss -tulpn",
+          "accepted_answers": [
+            "ss -tulpn",
+            "sudo ss -tulpn",
+            "netstat -tulpn",
+            "sudo netstat -tulpn"
+          ],
+          "hint_text": "ss'e tcp, udp, listening, process ve numeric bayraklarını ver.",
+          "hint_partial": "ss -tu..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-032",
+      "type": "single",
+      "scenario": "Sunucuya son giriş yapan kullanıcıları listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "last",
+          "accepted_answers": [
+            "last",
+            "sudo last"
+          ],
+          "hint_text": "Giriş geçmişini /var/log/wtmp'den okuyan komut.",
+          "hint_partial": "la..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-033",
+      "type": "single",
+      "scenario": "Kendi kullanıcının cron job'larını listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "crontab -l",
+          "accepted_answers": [
+            "crontab -l",
+            "sudo crontab -l"
+          ],
+          "hint_text": "crontab'ın list bayrağı.",
+          "hint_partial": "crontab -..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-034",
+      "type": "single",
+      "scenario": "Kendi kullanıcının cron job'larını düzenle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "crontab -e",
+          "accepted_answers": [
+            "crontab -e",
+            "sudo crontab -e"
+          ],
+          "hint_text": "crontab'ın edit bayrağı.",
+          "hint_partial": "crontab -..."
+        }
+      ]
+    },
+    {
+      "id": "jsrv-035",
+      "type": "single",
+      "scenario": "Bakım sonrası sunucuyu hemen yeniden başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "reboot",
+          "accepted_answers": [
+            "reboot",
+            "sudo reboot",
+            "systemctl reboot",
+            "sudo systemctl reboot",
+            "shutdown -r now",
+            "sudo shutdown -r now"
+          ],
+          "hint_text": "Tek kelimelik yeniden başlatma komutu.",
+          "hint_partial": "reb..."
+        }
+      ]
+    }
+  ]
+}

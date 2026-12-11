@@ -1,0 +1,639 @@
+{
+  "level": "mid",
+  "topic": "server",
+  "questions": [
+    {
+      "id": "msrv-001",
+      "type": "multi-step",
+      "scenario": "fail2ban'ı kur, açılışa ekleyip başlat ve sshd jail'inin çalıştığını doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "apt install fail2ban",
+          "accepted_answers": [
+            "apt install fail2ban",
+            "sudo apt install fail2ban",
+            "apt install -y fail2ban",
+            "sudo apt install -y fail2ban",
+            "apt-get install -y fail2ban",
+            "sudo apt-get install -y fail2ban",
+            "apt-get install fail2ban",
+            "sudo apt-get install fail2ban"
+          ],
+          "hint_text": "APT ile paketi kur.",
+          "hint_partial": "apt install ..."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "systemctl enable --now fail2ban",
+          "accepted_answers": [
+            "systemctl enable --now fail2ban",
+            "sudo systemctl enable --now fail2ban",
+            "systemctl enable fail2ban --now",
+            "sudo systemctl enable fail2ban --now"
+          ],
+          "hint_text": "Tek komutla açılışa ekle ve başlat.",
+          "hint_partial": "systemctl enable ..."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "fail2ban-client status sshd",
+          "accepted_answers": [
+            "fail2ban-client status sshd",
+            "sudo fail2ban-client status sshd"
+          ],
+          "hint_text": "Jail adını vererek durumunu sor.",
+          "hint_partial": "fail2ban-client status ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-002",
+      "type": "single",
+      "scenario": "Varsayılan ayarları ezmemek için fail2ban'ın jail.conf dosyasını jail.local olarak kopyala.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local",
+          "accepted_answers": [
+            "cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local",
+            "sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local"
+          ],
+          "hint_text": "Ayarlar /etc/fail2ban altında; .local dosyası güncellemelerde ezilmez.",
+          "hint_partial": "cp /etc/fail2ban/jail.conf ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-003",
+      "type": "single",
+      "scenario": "Yanlışlıkla banlanan 203.0.113.7 IP'sinin sshd jail'indeki banını kaldır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "fail2ban-client set sshd unbanip 203.0.113.7",
+          "accepted_answers": [
+            "fail2ban-client set sshd unbanip 203.0.113.7",
+            "sudo fail2ban-client set sshd unbanip 203.0.113.7"
+          ],
+          "hint_text": "set <jail> ile jail'e unbanip aksiyonu gönder.",
+          "hint_partial": "fail2ban-client set sshd ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-004",
+      "type": "single",
+      "scenario": "Saldırgan 198.51.100.23 IP'sini sshd jail'inde elle banla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "fail2ban-client set sshd banip 198.51.100.23",
+          "accepted_answers": [
+            "fail2ban-client set sshd banip 198.51.100.23",
+            "sudo fail2ban-client set sshd banip 198.51.100.23"
+          ],
+          "hint_text": "set <jail> ile jail'e banip aksiyonu gönder.",
+          "hint_partial": "fail2ban-client set sshd ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-005",
+      "type": "single",
+      "scenario": "jail.local'ı düzenledin. fail2ban'ın config'i yeniden okumasını sağla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "fail2ban-client reload",
+          "accepted_answers": [
+            "fail2ban-client reload",
+            "sudo fail2ban-client reload",
+            "systemctl reload fail2ban",
+            "sudo systemctl reload fail2ban",
+            "systemctl restart fail2ban",
+            "sudo systemctl restart fail2ban"
+          ],
+          "hint_text": "Servisi durdurmadan istemci üzerinden reload et.",
+          "hint_partial": "fail2ban-client rel..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-006",
+      "type": "single",
+      "scenario": "fail2ban config dosyalarında syntax hatası olup olmadığını test et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "fail2ban-client -t",
+          "accepted_answers": [
+            "fail2ban-client -t",
+            "sudo fail2ban-client -t",
+            "fail2ban-client --test",
+            "sudo fail2ban-client --test"
+          ],
+          "hint_text": "fail2ban-client'in test bayrağı.",
+          "hint_partial": "fail2ban-client -..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-007",
+      "type": "single",
+      "scenario": "fail2ban log'unda hangi IP'lerin banlandığını gösteren satırları bul.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "grep \"Ban \" /var/log/fail2ban.log",
+          "accepted_answers": [
+            "grep \"Ban \" /var/log/fail2ban.log",
+            "sudo grep \"Ban \" /var/log/fail2ban.log",
+            "grep 'Ban ' /var/log/fail2ban.log",
+            "sudo grep 'Ban ' /var/log/fail2ban.log",
+            "grep Ban /var/log/fail2ban.log",
+            "sudo grep Ban /var/log/fail2ban.log"
+          ],
+          "hint_text": "Ban olaylarında 'Ban ' ifadesi geçer.",
+          "hint_partial": "grep \"Ban \" ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-008",
+      "type": "single",
+      "scenario": "nginx unit dosyasının içeriğini (override'larla birlikte) göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl cat nginx",
+          "accepted_answers": [
+            "systemctl cat nginx",
+            "sudo systemctl cat nginx"
+          ],
+          "hint_text": "Unit dosyasını ekrana basan systemctl aksiyonu.",
+          "hint_partial": "systemctl cat ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-009",
+      "type": "single",
+      "scenario": "nginx unit'ine paket dosyasını değiştirmeden override ekle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl edit nginx",
+          "accepted_answers": [
+            "systemctl edit nginx",
+            "sudo systemctl edit nginx"
+          ],
+          "hint_text": "Drop-in override dosyası açan systemctl aksiyonu.",
+          "hint_partial": "systemctl edit ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-010",
+      "type": "single",
+      "scenario": "Zamanlanmış systemd timer'larını ve bir sonraki çalışma zamanlarını listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl list-timers",
+          "accepted_answers": [
+            "systemctl list-timers",
+            "sudo systemctl list-timers",
+            "systemctl list-timers --all",
+            "sudo systemctl list-timers --all"
+          ],
+          "hint_text": "Timer unit'lerini listeleyen aksiyon.",
+          "hint_partial": "systemctl list-..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-011",
+      "type": "single",
+      "scenario": "certbot'un otomatik yenileme timer'ı çalışıyor mu kontrol et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl status certbot.timer",
+          "accepted_answers": [
+            "systemctl status certbot.timer",
+            "sudo systemctl status certbot.timer"
+          ],
+          "hint_text": "Timer da bir unit'tir; status ile bak.",
+          "hint_partial": "systemctl status ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-012",
+      "type": "multi-step",
+      "scenario": "SSH config'ini değiştirdin. Önce syntax'ı test et, sonra SSH servisini reload et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sshd -t",
+          "accepted_answers": [
+            "sshd -t",
+            "sudo sshd -t"
+          ],
+          "hint_text": "sshd'nin test modu config hatalarını gösterir.",
+          "hint_partial": "sshd -..."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "systemctl reload ssh",
+          "accepted_answers": [
+            "systemctl reload ssh",
+            "sudo systemctl reload ssh",
+            "systemctl reload sshd",
+            "sudo systemctl reload sshd"
+          ],
+          "hint_text": "Ubuntu'da servis adı ssh, RHEL'de sshd.",
+          "hint_partial": "systemctl reload ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-013",
+      "type": "multi-step",
+      "scenario": "nginx config'ini değiştirdin. Önce test et, sonra kesintisiz reload et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "nginx -t",
+          "accepted_answers": [
+            "nginx -t",
+            "sudo nginx -t"
+          ],
+          "hint_text": "nginx'in test bayrağı.",
+          "hint_partial": "nginx -..."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "systemctl reload nginx",
+          "accepted_answers": [
+            "systemctl reload nginx",
+            "sudo systemctl reload nginx",
+            "nginx -s reload",
+            "sudo nginx -s reload"
+          ],
+          "hint_text": "restart değil reload.",
+          "hint_partial": "systemctl reload ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-014",
+      "type": "single",
+      "scenario": "Son açılıştan beri error ve daha kritik seviyedeki log'ları göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl -p err -b",
+          "accepted_answers": [
+            "journalctl -p err -b",
+            "sudo journalctl -p err -b",
+            "journalctl -b -p err",
+            "sudo journalctl -b -p err",
+            "journalctl -p 3 -b",
+            "sudo journalctl -p 3 -b"
+          ],
+          "hint_text": "Öncelik filtresi ile boot filtresini birlikte kullan.",
+          "hint_partial": "journalctl -p ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-015",
+      "type": "single",
+      "scenario": "nginx'in son 1 saatteki journal log'larını göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl -u nginx --since \"1 hour ago\"",
+          "accepted_answers": [
+            "journalctl -u nginx --since \"1 hour ago\"",
+            "sudo journalctl -u nginx --since \"1 hour ago\"",
+            "journalctl -u nginx --since '1 hour ago'",
+            "sudo journalctl -u nginx --since '1 hour ago'",
+            "journalctl --since \"1 hour ago\" -u nginx",
+            "sudo journalctl --since \"1 hour ago\" -u nginx"
+          ],
+          "hint_text": "--since göreli zaman ifadesi kabul eder.",
+          "hint_partial": "journalctl -u nginx ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-016",
+      "type": "single",
+      "scenario": "SSH servisinin bugünkü log'larını göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl -u ssh --since today",
+          "accepted_answers": [
+            "journalctl -u ssh --since today",
+            "sudo journalctl -u ssh --since today",
+            "journalctl -u sshd --since today",
+            "sudo journalctl -u sshd --since today"
+          ],
+          "hint_text": "--since değeri olarak 'today' kullanılabilir.",
+          "hint_partial": "journalctl -u ssh ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-017",
+      "type": "single",
+      "scenario": "cron'un çalıştırdığı job'ların log'larını journal'dan göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl -u cron",
+          "accepted_answers": [
+            "journalctl -u cron",
+            "sudo journalctl -u cron",
+            "journalctl -u crond",
+            "sudo journalctl -u crond"
+          ],
+          "hint_text": "Debian'da servis adı cron, RHEL'de crond.",
+          "hint_partial": "journalctl -u ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-018",
+      "type": "single",
+      "scenario": "Journal log'larının diskte ne kadar yer kapladığını göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl --disk-usage",
+          "accepted_answers": [
+            "journalctl --disk-usage",
+            "sudo journalctl --disk-usage"
+          ],
+          "hint_text": "journalctl'in disk kullanımı bayrağı.",
+          "hint_partial": "journalctl --disk..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-019",
+      "type": "single",
+      "scenario": "Journal log'larını 500 MB'a kadar küçült.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl --vacuum-size=500M",
+          "accepted_answers": [
+            "journalctl --vacuum-size=500M",
+            "sudo journalctl --vacuum-size=500M"
+          ],
+          "hint_text": "vacuum bayraklarından boyuta göre olanı.",
+          "hint_partial": "journalctl --vacuum-..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-020",
+      "type": "single",
+      "scenario": "certbot ile example.com için sertifika al ve nginx'e otomatik kur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "certbot --nginx -d example.com",
+          "accepted_answers": [
+            "certbot --nginx -d example.com",
+            "sudo certbot --nginx -d example.com"
+          ],
+          "hint_text": "certbot'un nginx eklentisini ve domain bayrağını kullan.",
+          "hint_partial": "certbot --nginx ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-021",
+      "type": "single",
+      "scenario": "Sertifika yenilemesini gerçekten yenilemeden dene.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "certbot renew --dry-run",
+          "accepted_answers": [
+            "certbot renew --dry-run",
+            "sudo certbot renew --dry-run"
+          ],
+          "hint_text": "renew alt komutuna deneme bayrağını ekle.",
+          "hint_partial": "certbot renew ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-022",
+      "type": "single",
+      "scenario": "certbot'un yönettiği sertifikaları ve bitiş tarihlerini listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "certbot certificates",
+          "accepted_answers": [
+            "certbot certificates",
+            "sudo certbot certificates"
+          ],
+          "hint_text": "certbot'un listeleme alt komutu.",
+          "hint_partial": "certbot certif..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-023",
+      "type": "single",
+      "scenario": "nginx'in logrotate kuralını değişiklik yapmadan debug modunda dene.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "logrotate -d /etc/logrotate.d/nginx",
+          "accepted_answers": [
+            "logrotate -d /etc/logrotate.d/nginx",
+            "sudo logrotate -d /etc/logrotate.d/nginx"
+          ],
+          "hint_text": "logrotate'in debug bayrağı hiçbir dosyaya dokunmaz.",
+          "hint_partial": "logrotate -d ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-024",
+      "type": "single",
+      "scenario": "Tüm logrotate kurallarını şimdi zorla çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "logrotate -f /etc/logrotate.conf",
+          "accepted_answers": [
+            "logrotate -f /etc/logrotate.conf",
+            "sudo logrotate -f /etc/logrotate.conf"
+          ],
+          "hint_text": "Ana config dosyasıyla birlikte force bayrağı.",
+          "hint_partial": "logrotate -f ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-025",
+      "type": "single",
+      "scenario": "Güncellenebilir paketleri listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "apt list --upgradable",
+          "accepted_answers": [
+            "apt list --upgradable",
+            "sudo apt list --upgradable"
+          ],
+          "hint_text": "apt list'e yükseltilebilir filtresini ver.",
+          "hint_partial": "apt list ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-026",
+      "type": "multi-step",
+      "scenario": "Otomatik güvenlik güncellemeleri için unattended-upgrades'i kur ve etkinleştir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "apt install unattended-upgrades",
+          "accepted_answers": [
+            "apt install unattended-upgrades",
+            "sudo apt install unattended-upgrades",
+            "apt install -y unattended-upgrades",
+            "sudo apt install -y unattended-upgrades",
+            "apt-get install -y unattended-upgrades",
+            "sudo apt-get install -y unattended-upgrades"
+          ],
+          "hint_text": "Önce paketi kur.",
+          "hint_partial": "apt install ..."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "dpkg-reconfigure -plow unattended-upgrades",
+          "accepted_answers": [
+            "dpkg-reconfigure -plow unattended-upgrades",
+            "sudo dpkg-reconfigure -plow unattended-upgrades",
+            "dpkg-reconfigure --priority=low unattended-upgrades",
+            "sudo dpkg-reconfigure --priority=low unattended-upgrades"
+          ],
+          "hint_text": "dpkg-reconfigure ile düşük öncelikli soruları aç.",
+          "hint_partial": "dpkg-reconfigure -plow ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-027",
+      "type": "single",
+      "scenario": "UFW kurallarını sıra numaralarıyla listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ufw status numbered",
+          "accepted_answers": [
+            "ufw status numbered",
+            "sudo ufw status numbered"
+          ],
+          "hint_text": "status'a numaralandırma parametresi ekle.",
+          "hint_partial": "ufw status ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-028",
+      "type": "single",
+      "scenario": "UFW'deki 3 numaralı kuralı sil.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ufw delete 3",
+          "accepted_answers": [
+            "ufw delete 3",
+            "sudo ufw delete 3"
+          ],
+          "hint_text": "delete aksiyonuna kural numarasını ver.",
+          "hint_partial": "ufw delete ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-029",
+      "type": "single",
+      "scenario": "SSH'a sadece 10.0.0.5 IP'sinden erişim izni ver.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ufw allow from 10.0.0.5 to any port 22",
+          "accepted_answers": [
+            "ufw allow from 10.0.0.5 to any port 22",
+            "sudo ufw allow from 10.0.0.5 to any port 22",
+            "ufw allow from 10.0.0.5 to any port 22 proto tcp",
+            "sudo ufw allow from 10.0.0.5 to any port 22 proto tcp"
+          ],
+          "hint_text": "Kaynak IP ve hedef portu from ... to any port ile yaz.",
+          "hint_partial": "ufw allow from 10.0.0.5 ..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-030",
+      "type": "multi-step",
+      "scenario": "firewalld kullanan sunucuda HTTPS servisini kalıcı olarak aç ve kuralları yükle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "firewall-cmd --permanent --add-service=https",
+          "accepted_answers": [
+            "firewall-cmd --permanent --add-service=https",
+            "sudo firewall-cmd --permanent --add-service=https"
+          ],
+          "hint_text": "Kalıcı kural için --permanent, servis için --add-service.",
+          "hint_partial": "firewall-cmd --permanent ..."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "firewall-cmd --reload",
+          "accepted_answers": [
+            "firewall-cmd --reload",
+            "sudo firewall-cmd --reload"
+          ],
+          "hint_text": "Kalıcı kuralları aktif hale getir.",
+          "hint_partial": "firewall-cmd --re..."
+        }
+      ]
+    },
+    {
+      "id": "msrv-031",
+      "type": "single",
+      "scenario": "root kullanıcısının cron job'larını listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "crontab -l -u root",
+          "accepted_answers": [
+            "crontab -l -u root",
+            "sudo crontab -l -u root",
+            "crontab -u root -l",
+            "sudo crontab -u root -l"
+          ],
+          "hint_text": "crontab'a kullanıcı bayrağını ekle.",
+          "hint_partial": "crontab -l ..."
+        }
+      ]
+    }
+  ]
+}

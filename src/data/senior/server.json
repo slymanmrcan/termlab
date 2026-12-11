@@ -1,0 +1,404 @@
+{
+  "level": "senior",
+  "topic": "server",
+  "questions": [
+    {
+      "id": "ssrv-001",
+      "type": "single",
+      "scenario": "sshd jail'inin bantime değerini çalışan fail2ban'dan sorgula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "fail2ban-client get sshd bantime",
+          "accepted_answers": [
+            "fail2ban-client get sshd bantime",
+            "sudo fail2ban-client get sshd bantime"
+          ],
+          "hint_text": "get <jail> <ayar> formatını kullan.",
+          "hint_partial": "fail2ban-client get ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-002",
+      "type": "single",
+      "scenario": "fail2ban sshd filtresinin auth.log'daki satırları yakalayıp yakalamadığını test et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "fail2ban-regex /var/log/auth.log /etc/fail2ban/filter.d/sshd.conf",
+          "accepted_answers": [
+            "fail2ban-regex /var/log/auth.log /etc/fail2ban/filter.d/sshd.conf",
+            "sudo fail2ban-regex /var/log/auth.log /etc/fail2ban/filter.d/sshd.conf"
+          ],
+          "hint_text": "fail2ban-regex önce log dosyasını, sonra filtre dosyasını alır.",
+          "hint_partial": "fail2ban-regex /var/log/auth.log ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-003",
+      "type": "single",
+      "scenario": "Tüm jail'lerdeki bütün banları tek seferde kaldır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "fail2ban-client unban --all",
+          "accepted_answers": [
+            "fail2ban-client unban --all",
+            "sudo fail2ban-client unban --all"
+          ],
+          "hint_text": "unban komutunun tümü kapsayan bayrağı.",
+          "hint_partial": "fail2ban-client unban ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-004",
+      "type": "multi-step",
+      "scenario": "jail.local'daki değişiklikten sonra config'i test et, fail2ban'ı yeniden başlat ve sshd jail'ini doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "fail2ban-client -t",
+          "accepted_answers": [
+            "fail2ban-client -t",
+            "sudo fail2ban-client -t",
+            "fail2ban-client --test",
+            "sudo fail2ban-client --test"
+          ],
+          "hint_text": "Önce config testi.",
+          "hint_partial": "fail2ban-client -..."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "systemctl restart fail2ban",
+          "accepted_answers": [
+            "systemctl restart fail2ban",
+            "sudo systemctl restart fail2ban"
+          ],
+          "hint_text": "Sonra servisi yeniden başlat.",
+          "hint_partial": "systemctl restart ..."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "fail2ban-client status sshd",
+          "accepted_answers": [
+            "fail2ban-client status sshd",
+            "sudo fail2ban-client status sshd"
+          ],
+          "hint_text": "En son jail durumunu kontrol et.",
+          "hint_partial": "fail2ban-client status ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-005",
+      "type": "single",
+      "scenario": "auth.log'da en çok başarısız SSH denemesi yapan IP'leri sayıp çoktan aza sırala.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "grep \"Failed password\" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -rn",
+          "accepted_answers": [
+            "grep \"Failed password\" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -rn",
+            "sudo grep \"Failed password\" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -rn",
+            "grep 'Failed password' /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -rn",
+            "sudo grep 'Failed password' /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -rn"
+          ],
+          "hint_text": "Satırları filtrele, IP alanını awk ile al, sort | uniq -c | sort -rn ile say.",
+          "hint_partial": "grep \"Failed password\" /var/log/auth.log | awk '{print $(NF-3)}' | ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-006",
+      "type": "single",
+      "scenario": "nginx access log'unda en çok istek atan ilk 10 IP'yi bul.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -rn | head -n 10",
+          "accepted_answers": [
+            "awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -rn | head -n 10",
+            "sudo awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -rn | head -n 10",
+            "awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -rn | head -10",
+            "sudo awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -rn | head -10",
+            "awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -nr | head -n 10",
+            "sudo awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -nr | head -n 10"
+          ],
+          "hint_text": "İlk alan IP'dir; say, sırala ve ilk 10'u al.",
+          "hint_partial": "awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-007",
+      "type": "single",
+      "scenario": "nginx access log'unda 5xx dönen isteklerin sayısını bul.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "awk '$9 ~ /^5/' /var/log/nginx/access.log | wc -l",
+          "accepted_answers": [
+            "awk '$9 ~ /^5/' /var/log/nginx/access.log | wc -l",
+            "sudo awk '$9 ~ /^5/' /var/log/nginx/access.log | wc -l",
+            "awk '$9 >= 500' /var/log/nginx/access.log | wc -l",
+            "sudo awk '$9 >= 500' /var/log/nginx/access.log | wc -l"
+          ],
+          "hint_text": "Combined formatta status kodu 9. alandır.",
+          "hint_partial": "awk '$9 ~ /^5/' /var/log/nginx/access.log ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-008",
+      "type": "single",
+      "scenario": "Önceki açılışın (crash öncesi) journal log'larını göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl -b -1",
+          "accepted_answers": [
+            "journalctl -b -1",
+            "sudo journalctl -b -1",
+            "journalctl --boot=-1",
+            "sudo journalctl --boot=-1"
+          ],
+          "hint_text": "Boot filtresine bir önceki boot'u gösteren offset'i ver.",
+          "hint_partial": "journalctl -b ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-009",
+      "type": "single",
+      "scenario": "Kernel'in OOM killer ile process öldürdüğü olayları bul.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl -k | grep -i \"out of memory\"",
+          "accepted_answers": [
+            "journalctl -k | grep -i \"out of memory\"",
+            "sudo journalctl -k | grep -i \"out of memory\"",
+            "journalctl -k | grep -i 'out of memory'",
+            "sudo journalctl -k | grep -i 'out of memory'",
+            "dmesg -T | grep -i \"out of memory\"",
+            "sudo dmesg -T | grep -i \"out of memory\"",
+            "dmesg -T | grep -i 'out of memory'",
+            "sudo dmesg -T | grep -i 'out of memory'"
+          ],
+          "hint_text": "Kernel mesajlarını filtrele, 'out of memory' ara.",
+          "hint_partial": "journalctl -k | ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-010",
+      "type": "single",
+      "scenario": "nginx'in include'lar dahil çalışan config'inin tamamını ekrana dök.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "nginx -T",
+          "accepted_answers": [
+            "nginx -T",
+            "sudo nginx -T"
+          ],
+          "hint_text": "Büyük harfli test bayrağı config'i de basar.",
+          "hint_partial": "nginx -..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-011",
+      "type": "single",
+      "scenario": "Let's Encrypt sertifikasının bitiş tarihini dosyadan oku.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "openssl x509 -enddate -noout -in /etc/letsencrypt/live/example.com/cert.pem",
+          "accepted_answers": [
+            "openssl x509 -enddate -noout -in /etc/letsencrypt/live/example.com/cert.pem",
+            "sudo openssl x509 -enddate -noout -in /etc/letsencrypt/live/example.com/cert.pem",
+            "openssl x509 -noout -enddate -in /etc/letsencrypt/live/example.com/cert.pem",
+            "sudo openssl x509 -noout -enddate -in /etc/letsencrypt/live/example.com/cert.pem"
+          ],
+          "hint_text": "openssl x509 ile sadece bitiş tarihini yazdır.",
+          "hint_partial": "openssl x509 -enddate ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-012",
+      "type": "single",
+      "scenario": "nginx servisinin Restart politikasını göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl show nginx -p Restart",
+          "accepted_answers": [
+            "systemctl show nginx -p Restart",
+            "sudo systemctl show nginx -p Restart",
+            "systemctl show nginx --property=Restart",
+            "sudo systemctl show nginx --property=Restart",
+            "systemctl show -p Restart nginx",
+            "sudo systemctl show -p Restart nginx"
+          ],
+          "hint_text": "systemctl show ile tek property sorgula.",
+          "hint_partial": "systemctl show nginx ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-013",
+      "type": "single",
+      "scenario": "Kullanılmayan apache2'nin elle ya da bağımlılıkla başlatılmasını tamamen engelle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl mask apache2",
+          "accepted_answers": [
+            "systemctl mask apache2",
+            "sudo systemctl mask apache2"
+          ],
+          "hint_text": "disable'dan güçlüsü: unit'i /dev/null'a bağlar.",
+          "hint_partial": "systemctl mask ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-014",
+      "type": "single",
+      "scenario": "Açılışı en çok yavaşlatan servisleri süreye göre sırala.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemd-analyze blame",
+          "accepted_answers": [
+            "systemd-analyze blame",
+            "sudo systemd-analyze blame"
+          ],
+          "hint_text": "systemd-analyze'ın servis sürelerini gösteren alt komutu.",
+          "hint_partial": "systemd-analyze bl..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-015",
+      "type": "single",
+      "scenario": "nginx'in bağlı olduğu unit'leri ağaç olarak göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl list-dependencies nginx",
+          "accepted_answers": [
+            "systemctl list-dependencies nginx",
+            "sudo systemctl list-dependencies nginx"
+          ],
+          "hint_text": "Bağımlılık ağacını listeleyen systemctl aksiyonu.",
+          "hint_partial": "systemctl list-dependencies ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-016",
+      "type": "single",
+      "scenario": "SSH'a brute-force'a karşı UFW ile rate limit uygula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ufw limit ssh",
+          "accepted_answers": [
+            "ufw limit ssh",
+            "sudo ufw limit ssh",
+            "ufw limit 22/tcp",
+            "sudo ufw limit 22/tcp",
+            "ufw limit 22",
+            "sudo ufw limit 22"
+          ],
+          "hint_text": "allow yerine kısa sürede çok bağlantıyı reddeden aksiyon.",
+          "hint_partial": "ufw limit ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-017",
+      "type": "single",
+      "scenario": "Başarısız giriş denemelerinin son 20 kaydını göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "lastb -n 20",
+          "accepted_answers": [
+            "lastb -n 20",
+            "sudo lastb -n 20",
+            "lastb | head -n 20",
+            "sudo lastb | head -n 20",
+            "lastb | head -20",
+            "sudo lastb | head -20"
+          ],
+          "hint_text": "last'in başarısız girişleri okuyan kardeşi.",
+          "hint_partial": "lastb -n ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-018",
+      "type": "single",
+      "scenario": "logrotate'in her log dosyasını en son ne zaman rotate ettiğini göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "cat /var/lib/logrotate/status",
+          "accepted_answers": [
+            "cat /var/lib/logrotate/status",
+            "sudo cat /var/lib/logrotate/status",
+            "cat /var/lib/logrotate/logrotate.status",
+            "sudo cat /var/lib/logrotate/logrotate.status"
+          ],
+          "hint_text": "logrotate durum dosyası /var/lib/logrotate altında.",
+          "hint_partial": "cat /var/lib/log..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-019",
+      "type": "single",
+      "scenario": "Belirli bir zaman aralığında (09:00-10:00) nginx log'larını göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl -u nginx --since \"09:00\" --until \"10:00\"",
+          "accepted_answers": [
+            "journalctl -u nginx --since \"09:00\" --until \"10:00\"",
+            "sudo journalctl -u nginx --since \"09:00\" --until \"10:00\"",
+            "journalctl -u nginx --since 09:00 --until 10:00",
+            "sudo journalctl -u nginx --since 09:00 --until 10:00",
+            "journalctl -u nginx --since '09:00' --until '10:00'",
+            "sudo journalctl -u nginx --since '09:00' --until '10:00'"
+          ],
+          "hint_text": "--since ve --until birlikte kullanılır.",
+          "hint_partial": "journalctl -u nginx --since ..."
+        }
+      ]
+    },
+    {
+      "id": "ssrv-020",
+      "type": "single",
+      "scenario": "Kütüphane güncellemesinden sonra yeniden başlatılması gereken servisleri listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "needrestart -r l",
+          "accepted_answers": [
+            "needrestart -r l",
+            "sudo needrestart -r l"
+          ],
+          "hint_text": "needrestart'a sadece listeleme modunu seçtir.",
+          "hint_partial": "needrestart -r ..."
+        }
+      ]
+    }
+  ]
+}
