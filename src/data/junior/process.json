@@ -419,19 +419,6 @@
       ]
     },
     {
-      "id": "proc-033",
-      "type": "single",
-      "scenario": "PID 1234 process'inin komut adını göster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "ps -p 1234 -o comm=",
-          "hint_text": "Belirli bir PID için sadece komut adını görmek istiyorsan `-o` ile alan seç.",
-          "hint_partial": "ps -p 1234 -..."
-        }
-      ]
-    },
-    {
       "id": "proc-034",
       "type": "single",
       "scenario": "PID 1234 process'inin parent PID bilgisini göster.",
@@ -978,19 +965,6 @@
       ]
     },
     {
-      "id": "proc-076",
-      "type": "single",
-      "scenario": "5432 portunu hangi process'in dinlediğini `ss` ile bul.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "ss -tlnp | grep 5432",
-          "hint_text": "Dinleyen soketleri process bilgisiyle görmek için `ss` kullan.",
-          "hint_partial": "ss -tlnp | g..."
-        }
-      ]
-    },
-    {
       "id": "proc-077",
       "type": "single",
       "scenario": "3000 portunu kullanan process'i `lsof` ile bul.",
@@ -1225,19 +1199,6 @@
       ]
     },
     {
-      "id": "proc-095",
-      "type": "single",
-      "scenario": "PID 4321 process'in canlı olup olmadığını signal göndermeden kontrol et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "kill -0 4321",
-          "hint_text": "Sinyal göndermeden varlık kontrolü için `kill -0` kullan.",
-          "hint_partial": "kill -0 ..."
-        }
-      ]
-    },
-    {
       "id": "proc-096",
       "type": "single",
       "scenario": "Desteklenen signal isimlerini listele.",
@@ -1273,71 +1234,6 @@
           "answer": "pkill tail",
           "hint_text": "İsme göre sonlandırma için `pkill` kullan.",
           "hint_partial": "pkill ta..."
-        }
-      ]
-    },
-    {
-      "id": "proc-099",
-      "type": "single",
-      "scenario": "PID 2222 olan process'e yeniden yükleme amacıyla HUP gönder.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "kill -HUP 2222",
-          "hint_text": "Yeniden okuma/reload için sık kullanılan signal HUP'tur.",
-          "hint_partial": "kill -HUP ..."
-        }
-      ]
-    },
-    {
-      "id": "proc-100",
-      "type": "single",
-      "scenario": "PID 3333 olan process'i durdur.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "kill -STOP 3333",
-          "hint_text": "Process'i geçici olarak durdurmak için `SIGSTOP` gönder.",
-          "hint_partial": "kill -STOP 3..."
-        }
-      ]
-    },
-    {
-      "id": "proc-101",
-      "type": "single",
-      "scenario": "PID 3333 olan durmuş process'i devam ettir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "kill -CONT 3333",
-          "hint_text": "Durdurulmuş process'i sürdürmek için `SIGCONT` gönder.",
-          "hint_partial": "kill -CONT 3..."
-        }
-      ]
-    },
-    {
-      "id": "proc-102",
-      "type": "single",
-      "scenario": "PID 4444 olan process'i kesme sinyaliyle durdur.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "kill -INT 4444",
-          "hint_text": "Kesme sinyali için `SIGINT` gönder.",
-          "hint_partial": "kill -INT ..."
-        }
-      ]
-    },
-    {
-      "id": "proc-103",
-      "type": "single",
-      "scenario": "PID 5555 olan process'i zorla kapat.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "kill -9 5555",
-          "hint_text": "Zorla kapatma için `SIGKILL`/signal 9 kullan.",
-          "hint_partial": "kill -9 ..."
         }
       ]
     },
@@ -1429,19 +1325,6 @@
           "answer": "kill -USR1 6666",
           "hint_text": "Uygulama özel sinyalleri için `USR1` veya `USR2` kullanabilirsin.",
           "hint_partial": "kill -USR1 6..."
-        }
-      ]
-    },
-    {
-      "id": "proc-111",
-      "type": "single",
-      "scenario": "PID 6666 olan process'e USR2 signal'i gönder.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "kill -USR2 6666",
-          "hint_text": "Uygulama özel sinyalleri için `USR1` veya `USR2` kullanabilirsin.",
-          "hint_partial": "kill -USR2 6..."
         }
       ]
     },
@@ -1572,19 +1455,6 @@
           "answer": "sleep 30 &",
           "hint_text": "Bir komutu arka planda başlatmak için satır sonuna `&` ekle.",
           "hint_partial": "sleep 30 ..."
-        }
-      ]
-    },
-    {
-      "id": "proc-122",
-      "type": "single",
-      "scenario": "Bir `sleep 60` job'unu arka planda başlat.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sleep 60 &",
-          "hint_text": "Bir komutu arka planda başlatmak için satır sonuna `&` ekle.",
-          "hint_partial": "sleep 60 ..."
         }
       ]
     },
@@ -1861,25 +1731,6 @@
       ]
     },
     {
-      "id": "proc-143",
-      "type": "multi-step",
-      "scenario": "Önce `sleep 300` komutunu arka planda başlat, sonra job listesini göster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sleep 300 &",
-          "hint_text": "İlk adımda komutu background'da başlat.",
-          "hint_partial": "sleep 300 ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "jobs",
-          "hint_text": "Sonra shell job listesini göster.",
-          "hint_partial": "jo..."
-        }
-      ]
-    },
-    {
       "id": "proc-144",
       "type": "multi-step",
       "scenario": "Önce `sleep 60` komutunu arka planda başlat, sonra PID bilgisini ada göre bul.",
@@ -2024,51 +1875,6 @@
           "answer": "sleep 10 & wait",
           "hint_text": "Background job'u başlatıp tüm job'ların bitmesini `wait` ile bekleyebilirsin.",
           "hint_partial": "sleep 10 & w..."
-        }
-      ]
-    },
-    {
-      "id": "proc-154",
-      "type": "single",
-      "scenario": "Bir `sleep 25` job'unu arka planda başlatıp son background PID'sini yazdır.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sleep 25 & echo $!",
-          "hint_text": "Tek satırda hem başlatıp hem de son background PID bilgisini yazdırabilirsin.",
-          "hint_partial": "sleep 25 & e..."
-        }
-      ]
-    },
-    {
-      "id": "proc-155",
-      "type": "single",
-      "scenario": "Bir `sleep 70` job'unu arka planda başlatıp job listesini göster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sleep 70 & jobs",
-          "hint_text": "Tek satırda hem background başlatıp hem de job listesini gösterebilirsin.",
-          "hint_partial": "sleep 70 & j..."
-        }
-      ]
-    },
-    {
-      "id": "proc-156",
-      "type": "multi-step",
-      "scenario": "Önce `sleep 80` komutunu arka planda başlat, sonra job numarasıyla sonlandır.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sleep 80 &",
-          "hint_text": "İlk adımda komutu background'da başlat.",
-          "hint_partial": "sleep 80 ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "kill %1",
-          "hint_text": "Sonra job numarasına signal gönder.",
-          "hint_partial": "kill %..."
         }
       ]
     },
@@ -2234,38 +2040,6 @@
       ]
     },
     {
-      "id": "proc-168",
-      "type": "single",
-      "scenario": "1 numaralı job'u shell'den ayır.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "disown %1",
-          "hint_text": "Shell kapanınca job ile ilişkinin kopması için `disown` kullan.",
-          "hint_partial": "disown %..."
-        }
-      ]
-    },
-    {
-      "id": "proc-169",
-      "type": "multi-step",
-      "scenario": "Önce `sleep 300` komutunu arka planda başlat, sonra shell'den ayır.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sleep 300 &",
-          "hint_text": "İlk adımda komutu background'da başlat.",
-          "hint_partial": "sleep 300 ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "disown %1",
-          "hint_text": "Sonra job'u shell'den ayır.",
-          "hint_partial": "disown %..."
-        }
-      ]
-    },
-    {
       "id": "proc-170",
       "type": "single",
       "scenario": "`rsync -av src/ dest/` komutunu niceness değeri 19 ile başlat.",
@@ -2301,19 +2075,6 @@
           "answer": "ps aux --sort=ni",
           "hint_text": "Niceness değerine göre sıralamak için `ps` ile `--sort` kullan.",
           "hint_partial": "ps aux --sor..."
-        }
-      ]
-    },
-    {
-      "id": "proc-173",
-      "type": "single",
-      "scenario": "PID 1234 process'inin niceness değerini 15 yap.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "renice 15 -p 1234",
-          "hint_text": "Çalışan process'in niceness değerini değiştirmek için `renice` kullan.",
-          "hint_partial": "renice 15 -p..."
         }
       ]
     },

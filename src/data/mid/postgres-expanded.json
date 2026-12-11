@@ -3,25 +3,6 @@
   "topic": "postgres",
   "questions": [
     {
-      "id": "mpg-exp-001",
-      "type": "multi-step",
-      "scenario": "Gece vardiyasinda `app_user` adinda login role olustur ve owner'i bu rol olan `app` database'ini ac.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"CREATE ROLE app_user WITH LOGIN PASSWORD 'app_user_pw2026';\"",
-          "hint_text": "Login role olustururken CREATE ROLE ve WITH LOGIN PASSWORD kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "createdb -U postgres -O app_user app",
-          "hint_text": "Owner belirleyerek database acmak icin createdb -O kullan.",
-          "hint_partial": "createdb -U postgres -O ..."
-        }
-      ]
-    },
-    {
       "id": "mpg-exp-002",
       "type": "single",
       "scenario": "Gece vardiyasinda `app_user` rolune `app` database'i icin CONNECT izni ver.",
@@ -187,45 +168,6 @@
           "answer": "psql -U postgres -d app -c \"VACUUM ANALYZE users;\"",
           "hint_text": "Bakim ve istatistik icin VACUUM ANALYZE kullan.",
           "hint_partial": "psql -U postgres -d ..."
-        }
-      ]
-    },
-    {
-      "id": "mpg-exp-015",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` database'inin custom format backup'ini `app.dump` dosyasina al.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "pg_dump -U postgres -Fc app -f app.dump",
-          "hint_text": "Custom dump icin pg_dump'i -Fc ile calistir.",
-          "hint_partial": "pg_dump -U postgres -Fc ..."
-        }
-      ]
-    },
-    {
-      "id": "mpg-exp-016",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app.dump` dump dosyasini `app` database'ine clean restore et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "pg_restore -U postgres -d app --clean --if-exists app.dump",
-          "hint_text": "Temiz restore icin pg_restore'u --clean ve --if-exists ile calistir.",
-          "hint_partial": "pg_restore -U postgres -d ..."
-        }
-      ]
-    },
-    {
-      "id": "mpg-exp-017",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` database'indeki idle session'lari sonlandir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'app' AND state = 'idle';\"",
-          "hint_text": "Idle session kapatmak icin pg_stat_activity ve pg_terminate_backend kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
         }
       ]
     },

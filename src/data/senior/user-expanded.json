@@ -3,71 +3,6 @@
   "topic": "user",
   "questions": [
     {
-      "id": "susr-exp-001",
-      "type": "single",
-      "scenario": "Gece vardiyasinda UID degeri 0 olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$3 == 0 {print $1}' /etc/passwd",
-          "hint_text": "Root esdegeri hesaplari passwd verisinden filtrele.",
-          "hint_partial": "awk -F: ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-002",
-      "type": "single",
-      "scenario": "Gece vardiyasinda sahibi veya grubu bulunamayan dosyalari tara.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find / -nouser -o -nogroup 2>/dev/null",
-          "hint_text": "Silinmis hesaplardan kalan dosyalari `find` ile tespit et.",
-          "hint_partial": "find / ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-003",
-      "type": "single",
-      "scenario": "Gece vardiyasinda interaktif shell'i olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$7 !~ /(nologin|false)$/ {print $1 \":\" $7}' /etc/passwd",
-          "hint_text": "Gercek login shell kullanan hesaplari passwd alanlarindan ayikla.",
-          "hint_partial": "awk -F: ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-004",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `deploy` kullanicisinin sudo yetkilerini audit et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sudo -l -U deploy",
-          "hint_text": "Sudo kapsam denetimi icin `sudo -l -U` kullan.",
-          "hint_partial": "sudo -l -U ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-005",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `deploy` kullanicisinin son login bilgisini gor.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "lastlog -u deploy",
-          "hint_text": "En son login kaydini `lastlog` ile denetle.",
-          "hint_partial": "lastlog -u ..."
-        }
-      ]
-    },
-    {
       "id": "susr-exp-006",
       "type": "single",
       "scenario": "Gece vardiyasinda `deploy` kullanicisinin parola durumunu audit et.",
@@ -81,58 +16,6 @@
       ]
     },
     {
-      "id": "susr-exp-007",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `deploy` kullanicisinin aging politikasini gor.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "chage -l deploy",
-          "hint_text": "Expiry ve warning politikasini `chage -l` ile denetle.",
-          "hint_partial": "chage -l ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-008",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `deploy` kullanicisinin shell'ini `nologin` yap.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "usermod -s /usr/sbin/nologin deploy",
-          "hint_text": "Interaktif erisimi kapatmak icin shell'i degistir.",
-          "hint_partial": "usermod -s ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-009",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `deploy` ve `docker` sahibi olacak sekilde `750` izinli `/srv/deploy` dizinini olustur.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "install -d -o deploy -g docker -m 750 /srv/deploy",
-          "hint_text": "Sahiplik ve izin vererek dizin hazirla.",
-          "hint_partial": "install -d ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-010",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `deploy` kullanicisinin passwd alanlarindan kullanici, uid, gid, home ve shell bilgisini goster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "getent passwd deploy | cut -d: -f1,3,4,6,7",
-          "hint_text": "Passwd kaydindan secili alanlari ayiklamak icin ayirici kullan.",
-          "hint_partial": "getent passwd deploy | ..."
-        }
-      ]
-    },
-    {
       "id": "susr-exp-011",
       "type": "single",
       "scenario": "Gece vardiyasinda `deploy` kullanicisinin sahip oldugu `/srv` altindaki dizinleri listele.",
@@ -142,19 +25,6 @@
           "answer": "find /srv -maxdepth 2 -type d -user deploy -printf '%u:%g %p\\n'",
           "hint_text": "Belirli bir hesabin sahipligini dizin bazinda audit et.",
           "hint_partial": "find /srv ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-012",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `/home` altindaki dizinleri birinci seviyede listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find /home -maxdepth 1 -mindepth 1 -type d -printf '%f\\n'",
-          "hint_text": "Home dizinlerini ilk seviyede filtreleyerek gor.",
-          "hint_partial": "find /home ..."
         }
       ]
     },
@@ -246,58 +116,6 @@
           "answer": "getent passwd deploy",
           "hint_text": "Passwd kaydi ile home ve shell alanlarini kontrol et.",
           "hint_partial": "getent passwd ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-020",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `deploy` kullanicisi icin sudo erisimi audit etmek amaciyla `sudo -l -U` calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sudo -l -U deploy",
-          "hint_text": "Yetki kapsam audit'inde `sudo -l -U` kullanilir.",
-          "hint_partial": "sudo -l -U ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-021",
-      "type": "single",
-      "scenario": "Bakim penceresinde UID degeri 0 olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$3 == 0 {print $1}' /etc/passwd",
-          "hint_text": "Root esdegeri hesaplari passwd verisinden filtrele.",
-          "hint_partial": "awk -F: ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-022",
-      "type": "single",
-      "scenario": "Bakim penceresinde sahibi veya grubu bulunamayan dosyalari tara.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find / -nouser -o -nogroup 2>/dev/null",
-          "hint_text": "Silinmis hesaplardan kalan dosyalari `find` ile tespit et.",
-          "hint_partial": "find / ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-023",
-      "type": "single",
-      "scenario": "Bakim penceresinde interaktif shell'i olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$7 !~ /(nologin|false)$/ {print $1 \":\" $7}' /etc/passwd",
-          "hint_text": "Gercek login shell kullanan hesaplari passwd alanlarindan ayikla.",
-          "hint_partial": "awk -F: ..."
         }
       ]
     },
@@ -406,19 +224,6 @@
       ]
     },
     {
-      "id": "susr-exp-032",
-      "type": "single",
-      "scenario": "Bakim penceresinde `/home` altindaki dizinleri birinci seviyede listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find /home -maxdepth 1 -mindepth 1 -type d -printf '%f\\n'",
-          "hint_text": "Home dizinlerini ilk seviyede filtreleyerek gor.",
-          "hint_partial": "find /home ..."
-        }
-      ]
-    },
-    {
       "id": "susr-exp-033",
       "type": "single",
       "scenario": "Bakim penceresinde `app` kullanicisinin hesap bitis tarihini `2026-11-30` yap.",
@@ -506,58 +311,6 @@
           "answer": "getent passwd app",
           "hint_text": "Passwd kaydi ile home ve shell alanlarini kontrol et.",
           "hint_partial": "getent passwd ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-040",
-      "type": "single",
-      "scenario": "Bakim penceresinde `app` kullanicisi icin sudo erisimi audit etmek amaciyla `sudo -l -U` calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sudo -l -U app",
-          "hint_text": "Yetki kapsam audit'inde `sudo -l -U` kullanilir.",
-          "hint_partial": "sudo -l -U ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-041",
-      "type": "single",
-      "scenario": "Incident sonrasinda UID degeri 0 olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$3 == 0 {print $1}' /etc/passwd",
-          "hint_text": "Root esdegeri hesaplari passwd verisinden filtrele.",
-          "hint_partial": "awk -F: ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-042",
-      "type": "single",
-      "scenario": "Incident sonrasinda sahibi veya grubu bulunamayan dosyalari tara.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find / -nouser -o -nogroup 2>/dev/null",
-          "hint_text": "Silinmis hesaplardan kalan dosyalari `find` ile tespit et.",
-          "hint_partial": "find / ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-043",
-      "type": "single",
-      "scenario": "Incident sonrasinda interaktif shell'i olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$7 !~ /(nologin|false)$/ {print $1 \":\" $7}' /etc/passwd",
-          "hint_text": "Gercek login shell kullanan hesaplari passwd alanlarindan ayikla.",
-          "hint_partial": "awk -F: ..."
         }
       ]
     },
@@ -666,19 +419,6 @@
       ]
     },
     {
-      "id": "susr-exp-052",
-      "type": "single",
-      "scenario": "Incident sonrasinda `/home` altindaki dizinleri birinci seviyede listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find /home -maxdepth 1 -mindepth 1 -type d -printf '%f\\n'",
-          "hint_text": "Home dizinlerini ilk seviyede filtreleyerek gor.",
-          "hint_partial": "find /home ..."
-        }
-      ]
-    },
-    {
       "id": "susr-exp-053",
       "type": "single",
       "scenario": "Incident sonrasinda `backup` kullanicisinin hesap bitis tarihini `2026-10-31` yap.",
@@ -766,58 +506,6 @@
           "answer": "getent passwd backup",
           "hint_text": "Passwd kaydi ile home ve shell alanlarini kontrol et.",
           "hint_partial": "getent passwd ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-060",
-      "type": "single",
-      "scenario": "Incident sonrasinda `backup` kullanicisi icin sudo erisimi audit etmek amaciyla `sudo -l -U` calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sudo -l -U backup",
-          "hint_text": "Yetki kapsam audit'inde `sudo -l -U` kullanilir.",
-          "hint_partial": "sudo -l -U ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-061",
-      "type": "single",
-      "scenario": "Deploy oncesi UID degeri 0 olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$3 == 0 {print $1}' /etc/passwd",
-          "hint_text": "Root esdegeri hesaplari passwd verisinden filtrele.",
-          "hint_partial": "awk -F: ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-062",
-      "type": "single",
-      "scenario": "Deploy oncesi sahibi veya grubu bulunamayan dosyalari tara.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find / -nouser -o -nogroup 2>/dev/null",
-          "hint_text": "Silinmis hesaplardan kalan dosyalari `find` ile tespit et.",
-          "hint_partial": "find / ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-063",
-      "type": "single",
-      "scenario": "Deploy oncesi interaktif shell'i olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$7 !~ /(nologin|false)$/ {print $1 \":\" $7}' /etc/passwd",
-          "hint_text": "Gercek login shell kullanan hesaplari passwd alanlarindan ayikla.",
-          "hint_partial": "awk -F: ..."
         }
       ]
     },
@@ -926,19 +614,6 @@
       ]
     },
     {
-      "id": "susr-exp-072",
-      "type": "single",
-      "scenario": "Deploy oncesi `/home` altindaki dizinleri birinci seviyede listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find /home -maxdepth 1 -mindepth 1 -type d -printf '%f\\n'",
-          "hint_text": "Home dizinlerini ilk seviyede filtreleyerek gor.",
-          "hint_partial": "find /home ..."
-        }
-      ]
-    },
-    {
       "id": "susr-exp-073",
       "type": "single",
       "scenario": "Deploy oncesi `reporting` kullanicisinin hesap bitis tarihini `2026-09-30` yap.",
@@ -1026,58 +701,6 @@
           "answer": "getent passwd reporting",
           "hint_text": "Passwd kaydi ile home ve shell alanlarini kontrol et.",
           "hint_partial": "getent passwd ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-080",
-      "type": "single",
-      "scenario": "Deploy oncesi `reporting` kullanicisi icin sudo erisimi audit etmek amaciyla `sudo -l -U` calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sudo -l -U reporting",
-          "hint_text": "Yetki kapsam audit'inde `sudo -l -U` kullanilir.",
-          "hint_partial": "sudo -l -U ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-081",
-      "type": "single",
-      "scenario": "Audit sirasinda UID degeri 0 olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$3 == 0 {print $1}' /etc/passwd",
-          "hint_text": "Root esdegeri hesaplari passwd verisinden filtrele.",
-          "hint_partial": "awk -F: ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-082",
-      "type": "single",
-      "scenario": "Audit sirasinda sahibi veya grubu bulunamayan dosyalari tara.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find / -nouser -o -nogroup 2>/dev/null",
-          "hint_text": "Silinmis hesaplardan kalan dosyalari `find` ile tespit et.",
-          "hint_partial": "find / ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-083",
-      "type": "single",
-      "scenario": "Audit sirasinda interaktif shell'i olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$7 !~ /(nologin|false)$/ {print $1 \":\" $7}' /etc/passwd",
-          "hint_text": "Gercek login shell kullanan hesaplari passwd alanlarindan ayikla.",
-          "hint_partial": "awk -F: ..."
         }
       ]
     },
@@ -1186,19 +809,6 @@
       ]
     },
     {
-      "id": "susr-exp-092",
-      "type": "single",
-      "scenario": "Audit sirasinda `/home` altindaki dizinleri birinci seviyede listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find /home -maxdepth 1 -mindepth 1 -type d -printf '%f\\n'",
-          "hint_text": "Home dizinlerini ilk seviyede filtreleyerek gor.",
-          "hint_partial": "find /home ..."
-        }
-      ]
-    },
-    {
       "id": "susr-exp-093",
       "type": "single",
       "scenario": "Audit sirasinda `analytics` kullanicisinin hesap bitis tarihini `2026-08-31` yap.",
@@ -1286,58 +896,6 @@
           "answer": "getent passwd analytics",
           "hint_text": "Passwd kaydi ile home ve shell alanlarini kontrol et.",
           "hint_partial": "getent passwd ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-100",
-      "type": "single",
-      "scenario": "Audit sirasinda `analytics` kullanicisi icin sudo erisimi audit etmek amaciyla `sudo -l -U` calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sudo -l -U analytics",
-          "hint_text": "Yetki kapsam audit'inde `sudo -l -U` kullanilir.",
-          "hint_partial": "sudo -l -U ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-101",
-      "type": "single",
-      "scenario": "Troubleshooting sirasinda UID degeri 0 olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$3 == 0 {print $1}' /etc/passwd",
-          "hint_text": "Root esdegeri hesaplari passwd verisinden filtrele.",
-          "hint_partial": "awk -F: ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-102",
-      "type": "single",
-      "scenario": "Troubleshooting sirasinda sahibi veya grubu bulunamayan dosyalari tara.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find / -nouser -o -nogroup 2>/dev/null",
-          "hint_text": "Silinmis hesaplardan kalan dosyalari `find` ile tespit et.",
-          "hint_partial": "find / ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-103",
-      "type": "single",
-      "scenario": "Troubleshooting sirasinda interaktif shell'i olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$7 !~ /(nologin|false)$/ {print $1 \":\" $7}' /etc/passwd",
-          "hint_text": "Gercek login shell kullanan hesaplari passwd alanlarindan ayikla.",
-          "hint_partial": "awk -F: ..."
         }
       ]
     },
@@ -1446,19 +1004,6 @@
       ]
     },
     {
-      "id": "susr-exp-112",
-      "type": "single",
-      "scenario": "Troubleshooting sirasinda `/home` altindaki dizinleri birinci seviyede listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find /home -maxdepth 1 -mindepth 1 -type d -printf '%f\\n'",
-          "hint_text": "Home dizinlerini ilk seviyede filtreleyerek gor.",
-          "hint_partial": "find /home ..."
-        }
-      ]
-    },
-    {
       "id": "susr-exp-113",
       "type": "single",
       "scenario": "Troubleshooting sirasinda `ops` kullanicisinin hesap bitis tarihini `2026-07-31` yap.",
@@ -1546,58 +1091,6 @@
           "answer": "getent passwd ops",
           "hint_text": "Passwd kaydi ile home ve shell alanlarini kontrol et.",
           "hint_partial": "getent passwd ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-120",
-      "type": "single",
-      "scenario": "Troubleshooting sirasinda `ops` kullanicisi icin sudo erisimi audit etmek amaciyla `sudo -l -U` calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sudo -l -U ops",
-          "hint_text": "Yetki kapsam audit'inde `sudo -l -U` kullanilir.",
-          "hint_partial": "sudo -l -U ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-121",
-      "type": "single",
-      "scenario": "Release kontrolunde UID degeri 0 olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$3 == 0 {print $1}' /etc/passwd",
-          "hint_text": "Root esdegeri hesaplari passwd verisinden filtrele.",
-          "hint_partial": "awk -F: ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-122",
-      "type": "single",
-      "scenario": "Release kontrolunde sahibi veya grubu bulunamayan dosyalari tara.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find / -nouser -o -nogroup 2>/dev/null",
-          "hint_text": "Silinmis hesaplardan kalan dosyalari `find` ile tespit et.",
-          "hint_partial": "find / ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-123",
-      "type": "single",
-      "scenario": "Release kontrolunde interaktif shell'i olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$7 !~ /(nologin|false)$/ {print $1 \":\" $7}' /etc/passwd",
-          "hint_text": "Gercek login shell kullanan hesaplari passwd alanlarindan ayikla.",
-          "hint_partial": "awk -F: ..."
         }
       ]
     },
@@ -1706,19 +1199,6 @@
       ]
     },
     {
-      "id": "susr-exp-132",
-      "type": "single",
-      "scenario": "Release kontrolunde `/home` altindaki dizinleri birinci seviyede listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find /home -maxdepth 1 -mindepth 1 -type d -printf '%f\\n'",
-          "hint_text": "Home dizinlerini ilk seviyede filtreleyerek gor.",
-          "hint_partial": "find /home ..."
-        }
-      ]
-    },
-    {
       "id": "susr-exp-133",
       "type": "single",
       "scenario": "Release kontrolunde `api` kullanicisinin hesap bitis tarihini `2026-06-30` yap.",
@@ -1806,58 +1286,6 @@
           "answer": "getent passwd api",
           "hint_text": "Passwd kaydi ile home ve shell alanlarini kontrol et.",
           "hint_partial": "getent passwd ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-140",
-      "type": "single",
-      "scenario": "Release kontrolunde `api` kullanicisi icin sudo erisimi audit etmek amaciyla `sudo -l -U` calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sudo -l -U api",
-          "hint_text": "Yetki kapsam audit'inde `sudo -l -U` kullanilir.",
-          "hint_partial": "sudo -l -U ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-141",
-      "type": "single",
-      "scenario": "Ops handover'da UID degeri 0 olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$3 == 0 {print $1}' /etc/passwd",
-          "hint_text": "Root esdegeri hesaplari passwd verisinden filtrele.",
-          "hint_partial": "awk -F: ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-142",
-      "type": "single",
-      "scenario": "Ops handover'da sahibi veya grubu bulunamayan dosyalari tara.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find / -nouser -o -nogroup 2>/dev/null",
-          "hint_text": "Silinmis hesaplardan kalan dosyalari `find` ile tespit et.",
-          "hint_partial": "find / ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-143",
-      "type": "single",
-      "scenario": "Ops handover'da interaktif shell'i olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$7 !~ /(nologin|false)$/ {print $1 \":\" $7}' /etc/passwd",
-          "hint_text": "Gercek login shell kullanan hesaplari passwd alanlarindan ayikla.",
-          "hint_partial": "awk -F: ..."
         }
       ]
     },
@@ -1966,19 +1394,6 @@
       ]
     },
     {
-      "id": "susr-exp-152",
-      "type": "single",
-      "scenario": "Ops handover'da `/home` altindaki dizinleri birinci seviyede listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find /home -maxdepth 1 -mindepth 1 -type d -printf '%f\\n'",
-          "hint_text": "Home dizinlerini ilk seviyede filtreleyerek gor.",
-          "hint_partial": "find /home ..."
-        }
-      ]
-    },
-    {
       "id": "susr-exp-153",
       "type": "single",
       "scenario": "Ops handover'da `worker` kullanicisinin hesap bitis tarihini `2026-05-31` yap.",
@@ -2066,58 +1481,6 @@
           "answer": "getent passwd worker",
           "hint_text": "Passwd kaydi ile home ve shell alanlarini kontrol et.",
           "hint_partial": "getent passwd ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-160",
-      "type": "single",
-      "scenario": "Ops handover'da `worker` kullanicisi icin sudo erisimi audit etmek amaciyla `sudo -l -U` calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sudo -l -U worker",
-          "hint_text": "Yetki kapsam audit'inde `sudo -l -U` kullanilir.",
-          "hint_partial": "sudo -l -U ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-161",
-      "type": "single",
-      "scenario": "On-call gorevinde UID degeri 0 olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$3 == 0 {print $1}' /etc/passwd",
-          "hint_text": "Root esdegeri hesaplari passwd verisinden filtrele.",
-          "hint_partial": "awk -F: ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-162",
-      "type": "single",
-      "scenario": "On-call gorevinde sahibi veya grubu bulunamayan dosyalari tara.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find / -nouser -o -nogroup 2>/dev/null",
-          "hint_text": "Silinmis hesaplardan kalan dosyalari `find` ile tespit et.",
-          "hint_partial": "find / ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-163",
-      "type": "single",
-      "scenario": "On-call gorevinde interaktif shell'i olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$7 !~ /(nologin|false)$/ {print $1 \":\" $7}' /etc/passwd",
-          "hint_text": "Gercek login shell kullanan hesaplari passwd alanlarindan ayikla.",
-          "hint_partial": "awk -F: ..."
         }
       ]
     },
@@ -2226,19 +1589,6 @@
       ]
     },
     {
-      "id": "susr-exp-172",
-      "type": "single",
-      "scenario": "On-call gorevinde `/home` altindaki dizinleri birinci seviyede listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find /home -maxdepth 1 -mindepth 1 -type d -printf '%f\\n'",
-          "hint_text": "Home dizinlerini ilk seviyede filtreleyerek gor.",
-          "hint_partial": "find /home ..."
-        }
-      ]
-    },
-    {
       "id": "susr-exp-173",
       "type": "single",
       "scenario": "On-call gorevinde `support` kullanicisinin hesap bitis tarihini `2026-04-30` yap.",
@@ -2326,58 +1676,6 @@
           "answer": "getent passwd support",
           "hint_text": "Passwd kaydi ile home ve shell alanlarini kontrol et.",
           "hint_partial": "getent passwd ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-180",
-      "type": "single",
-      "scenario": "On-call gorevinde `support` kullanicisi icin sudo erisimi audit etmek amaciyla `sudo -l -U` calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sudo -l -U support",
-          "hint_text": "Yetki kapsam audit'inde `sudo -l -U` kullanilir.",
-          "hint_partial": "sudo -l -U ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-181",
-      "type": "single",
-      "scenario": "Kesinti sonrasinda UID degeri 0 olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$3 == 0 {print $1}' /etc/passwd",
-          "hint_text": "Root esdegeri hesaplari passwd verisinden filtrele.",
-          "hint_partial": "awk -F: ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-182",
-      "type": "single",
-      "scenario": "Kesinti sonrasinda sahibi veya grubu bulunamayan dosyalari tara.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find / -nouser -o -nogroup 2>/dev/null",
-          "hint_text": "Silinmis hesaplardan kalan dosyalari `find` ile tespit et.",
-          "hint_partial": "find / ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-183",
-      "type": "single",
-      "scenario": "Kesinti sonrasinda interaktif shell'i olan tum hesaplari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "awk -F: '$7 !~ /(nologin|false)$/ {print $1 \":\" $7}' /etc/passwd",
-          "hint_text": "Gercek login shell kullanan hesaplari passwd alanlarindan ayikla.",
-          "hint_partial": "awk -F: ..."
         }
       ]
     },
@@ -2486,19 +1784,6 @@
       ]
     },
     {
-      "id": "susr-exp-192",
-      "type": "single",
-      "scenario": "Kesinti sonrasinda `/home` altindaki dizinleri birinci seviyede listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "find /home -maxdepth 1 -mindepth 1 -type d -printf '%f\\n'",
-          "hint_text": "Home dizinlerini ilk seviyede filtreleyerek gor.",
-          "hint_partial": "find /home ..."
-        }
-      ]
-    },
-    {
       "id": "susr-exp-193",
       "type": "single",
       "scenario": "Kesinti sonrasinda `build` kullanicisinin hesap bitis tarihini `2026-03-31` yap.",
@@ -2586,19 +1871,6 @@
           "answer": "getent passwd build",
           "hint_text": "Passwd kaydi ile home ve shell alanlarini kontrol et.",
           "hint_partial": "getent passwd ..."
-        }
-      ]
-    },
-    {
-      "id": "susr-exp-200",
-      "type": "single",
-      "scenario": "Kesinti sonrasinda `build` kullanicisi icin sudo erisimi audit etmek amaciyla `sudo -l -U` calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "sudo -l -U build",
-          "hint_text": "Yetki kapsam audit'inde `sudo -l -U` kullanilir.",
-          "hint_partial": "sudo -l -U ..."
         }
       ]
     }

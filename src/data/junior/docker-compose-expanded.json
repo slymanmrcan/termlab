@@ -3,162 +3,6 @@
   "topic": "docker-compose",
   "questions": [
     {
-      "id": "jdc-exp-001",
-      "type": "single",
-      "scenario": "Gece vardiyasinda compose servislerinin sadece servis adlarini listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose ps --services",
-          "hint_text": "Sadece servis isimleri lazimsa `ps --services` kullan.",
-          "hint_partial": "docker compose ps ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-002",
-      "type": "single",
-      "scenario": "Audit sirasinda calisan ve duran tum compose container'larini goster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose ps --all",
-          "hint_text": "Duranlari da dahil etmek icin `--all` kullan.",
-          "hint_partial": "docker compose ps ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-003",
-      "type": "single",
-      "scenario": "Bakim penceresinde stack'i detached modda kaldir ve eski yetim container'lari da temizle.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose up -d --remove-orphans",
-          "hint_text": "Yetim container temizligi icin `--remove-orphans` kullan.",
-          "hint_partial": "docker compose up ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-004",
-      "type": "single",
-      "scenario": "Incident triajinda stack'i zorunlu olarak yeniden olusturarak detached modda kaldir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose up -d --force-recreate",
-          "hint_text": "Mevcut container'lari yeniden yaratmak icin `--force-recreate` kullan.",
-          "hint_partial": "docker compose up ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-005",
-      "type": "single",
-      "scenario": "Release kontrolunde stack'i var olan container'lari yeniden olusturmadan detached modda kaldir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose up -d --no-recreate",
-          "hint_text": "Mevcut container'i korumak icin `--no-recreate` kullan.",
-          "hint_partial": "docker compose up ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-006",
-      "type": "single",
-      "scenario": "Ops handover'da sadece `api` servisini dependency'lerini atlayarak detached modda kaldir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose up -d --no-deps api",
-          "hint_text": "Bagimli servisleri baslatma istemiyorsan `--no-deps` kullan.",
-          "hint_partial": "docker compose up ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-007",
-      "type": "single",
-      "scenario": "On-call gorevinde `worker` servisini 4 replica ile detached modda kaldir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose up -d --scale worker=4",
-          "hint_text": "Replica sayisi icin `--scale SERVICE=N` kullan.",
-          "hint_partial": "docker compose up ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-008",
-      "type": "single",
-      "scenario": "Kesinti sonrasi `api` ve `worker` servislerini birlikte detached modda kaldir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose up -d api worker",
-          "hint_text": "Birden fazla servis ayni komutta verilebilir.",
-          "hint_partial": "docker compose up ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-009",
-      "type": "single",
-      "scenario": "Gece vardiyasinda sadece `db` ve `redis` servislerini durdur.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose stop db redis",
-          "hint_text": "Birden fazla servisi `stop` ile ayni satirda durdurabilirsin.",
-          "hint_partial": "docker compose stop ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-010",
-      "type": "single",
-      "scenario": "Audit sirasinda sadece `api` servisini 15 saniye timeout ile durdur.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose stop -t 15 api",
-          "hint_text": "Stop timeout'u icin `-t` kullan.",
-          "hint_partial": "docker compose stop ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-011",
-      "type": "single",
-      "scenario": "Bakim penceresinde sadece `api` ve `worker` servislerini yeniden baslat.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose restart api worker",
-          "hint_text": "Birden fazla servis icin `restart` kullan.",
-          "hint_partial": "docker compose restart ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-012",
-      "type": "single",
-      "scenario": "Incident triajinda `api` servisini 5 saniye timeout ile yeniden baslat.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose restart -t 5 api",
-          "hint_text": "Restart timeout'u icin `-t` parametresi kullan.",
-          "hint_partial": "docker compose restart ..."
-        }
-      ]
-    },
-    {
       "id": "jdc-exp-013",
       "type": "single",
       "scenario": "Release kontrolunde `api` servis loglarini timestamp'siz ama canli takip et.",
@@ -167,32 +11,6 @@
           "prompt": "$ ",
           "answer": "docker compose logs -f --no-log-prefix api",
           "hint_text": "Prefix istemiyorsan `--no-log-prefix` kullan.",
-          "hint_partial": "docker compose logs ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-014",
-      "type": "single",
-      "scenario": "Ops handover'da `api` loglarinin sadece son 10 satirini canli takip et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose logs -f --tail 10 api",
-          "hint_text": "Takip ve tail birlikte kullanilabilir.",
-          "hint_partial": "docker compose logs ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-015",
-      "type": "single",
-      "scenario": "On-call gorevinde `worker` servisinin 2 numarali replica loglarini goster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose logs --index 2 worker",
-          "hint_text": "Replica secmek icin `--index` kullan.",
           "hint_partial": "docker compose logs ..."
         }
       ]
@@ -211,19 +29,6 @@
       ]
     },
     {
-      "id": "jdc-exp-017",
-      "type": "single",
-      "scenario": "Gece vardiyasinda compose config icindeki servisleri listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose config --services",
-          "hint_text": "Servis listesini config uzerinden gormek icin `--services` kullan.",
-          "hint_partial": "docker compose config ..."
-        }
-      ]
-    },
-    {
       "id": "jdc-exp-018",
       "type": "single",
       "scenario": "Audit sirasinda compose config icindeki network'leri listele.",
@@ -233,32 +38,6 @@
           "answer": "docker compose config --networks",
           "hint_text": "Network adlarini gormek icin `config --networks` kullan.",
           "hint_partial": "docker compose config ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-019",
-      "type": "single",
-      "scenario": "Bakim penceresinde compose config'i sessizce dogrula.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose config -q",
-          "hint_text": "Hata yoksa sessiz donmesi icin `config -q` kullan.",
-          "hint_partial": "docker compose config ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-020",
-      "type": "single",
-      "scenario": "Incident triajinda `compose.prod.yml` dosyasini kullanarak stack'i detached modda kaldir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose -f compose.prod.yml up -d",
-          "hint_text": "Belirli compose dosyasi secmek icin `-f` kullan.",
-          "hint_partial": "docker compose -f ..."
         }
       ]
     },
@@ -302,19 +81,6 @@
       ]
     },
     {
-      "id": "jdc-exp-024",
-      "type": "single",
-      "scenario": "Kesinti sonrasi `debug` profilindeki servisleri de acarak stack'i detached modda kaldir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose --profile debug up -d",
-          "hint_text": "Profil aktif etmek icin `--profile` kullan.",
-          "hint_partial": "docker compose --profile ..."
-        }
-      ]
-    },
-    {
       "id": "jdc-exp-025",
       "type": "single",
       "scenario": "Gece vardiyasinda tum servis image'larini cek ama build edilebilir olanlari atla.",
@@ -324,32 +90,6 @@
           "answer": "docker compose pull --ignore-buildable",
           "hint_text": "Build'le gelen servisleri atlamak icin `--ignore-buildable` kullan.",
           "hint_partial": "docker compose pull ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-026",
-      "type": "single",
-      "scenario": "Audit sirasinda sadece `web` ve `api` image'larini cek.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose pull web api",
-          "hint_text": "Birden fazla servisi `pull` ile birlikte verebilirsin.",
-          "hint_partial": "docker compose pull ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-027",
-      "type": "single",
-      "scenario": "Bakim penceresinde tum servisleri paralel build et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose build --parallel",
-          "hint_text": "Build surecini hizlandirmak icin `--parallel` kullan.",
-          "hint_partial": "docker compose build ..."
         }
       ]
     },
@@ -393,32 +133,6 @@
       ]
     },
     {
-      "id": "jdc-exp-031",
-      "type": "single",
-      "scenario": "On-call gorevinde `api` servisine shell ile baglan.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose exec api sh",
-          "hint_text": "Calisan container icinde shell acmak icin `exec` kullan.",
-          "hint_partial": "docker compose exec ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-032",
-      "type": "single",
-      "scenario": "Kesinti sonrasi `worker` servisinin 2 numarali replica'sina shell ile baglan.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose exec --index 2 worker sh",
-          "hint_text": "Replica secmek icin `exec --index` kullan.",
-          "hint_partial": "docker compose exec ..."
-        }
-      ]
-    },
-    {
       "id": "jdc-exp-033",
       "type": "single",
       "scenario": "Gece vardiyasinda `api` servisi icinde `/app` altini listele.",
@@ -427,19 +141,6 @@
           "prompt": "$ ",
           "answer": "docker compose exec api ls /app",
           "hint_text": "Servis icinde tek komut icin `exec SERVICE COMMAND` kullan.",
-          "hint_partial": "docker compose exec ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-034",
-      "type": "single",
-      "scenario": "Audit sirasinda `api` servisi icinde `APP_ENV=prod` ile komut calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose exec -e APP_ENV=prod api printenv APP_ENV",
-          "hint_text": "`exec` sirasinda env vermek icin `-e` kullan.",
           "hint_partial": "docker compose exec ..."
         }
       ]
@@ -454,58 +155,6 @@
           "answer": "docker compose exec -T api python manage.py showmigrations",
           "hint_text": "TTY istemiyorsan `-T` kullan.",
           "hint_partial": "docker compose exec ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-036",
-      "type": "single",
-      "scenario": "Incident triajinda `api` servisi uzerinde tek seferlik shell container'i calistir ve bitince sil.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose run --rm api sh",
-          "hint_text": "Tek seferlik container icin `run --rm` kullan.",
-          "hint_partial": "docker compose run ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-037",
-      "type": "single",
-      "scenario": "Release kontrolunde dependency'leri atlayarak `api` uzerinde tek seferlik shell ac.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose run --rm --no-deps api sh",
-          "hint_text": "Bagimliliklari atlamak icin `--no-deps` kullan.",
-          "hint_partial": "docker compose run ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-038",
-      "type": "single",
-      "scenario": "Ops handover'da `web` servisini kendi portlariyla birlikte tek seferlik bash ile calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose run --service-ports web bash",
-          "hint_text": "Servis portlarini acmak icin `--service-ports` kullan.",
-          "hint_partial": "docker compose run ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-039",
-      "type": "single",
-      "scenario": "On-call gorevinde `api` icin entrypoint'i `sh` yapip tek seferlik container calistir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose run --rm --entrypoint sh api",
-          "hint_text": "Varsayilan entrypoint'i ezmek icin `--entrypoint` kullan.",
-          "hint_partial": "docker compose run ..."
         }
       ]
     },
@@ -549,71 +198,6 @@
       ]
     },
     {
-      "id": "jdc-exp-043",
-      "type": "single",
-      "scenario": "Bakim penceresinde `web` servisinin hostta hangi porta map edildigini goster (container port 443).",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose port web 443",
-          "hint_text": "Port eslemesini gormek icin `port SERVICE CONTAINER_PORT` kullan.",
-          "hint_partial": "docker compose port ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-044",
-      "type": "single",
-      "scenario": "Incident triajinda compose olaylarini gercek zamanli izle.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose events",
-          "hint_text": "Gercek zamanli olaylari gormek icin `events` kullan.",
-          "hint_partial": "docker compose ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-045",
-      "type": "single",
-      "scenario": "Release kontrolunde `api` servisini zorla sonlandir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose kill api",
-          "hint_text": "Aninda sonlandirmak icin `kill` kullan.",
-          "hint_partial": "docker compose kill ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-046",
-      "type": "single",
-      "scenario": "Ops handover'da durdurulmus `api` one-off container'larini sormadan sil.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose rm -f api",
-          "hint_text": "Durdurulmus servis container'larini `rm -f` ile silebilirsin.",
-          "hint_partial": "docker compose rm ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-047",
-      "type": "single",
-      "scenario": "On-call gorevinde tum servisler icin container olustur ama baslatma.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose create",
-          "hint_text": "Sadece olusturmak icin `create` kullan.",
-          "hint_partial": "docker compose ..."
-        }
-      ]
-    },
-    {
       "id": "jdc-exp-048",
       "type": "single",
       "scenario": "Kesinti sonrasi sadece `worker` icin container olustur ama baslatma.",
@@ -627,58 +211,6 @@
       ]
     },
     {
-      "id": "jdc-exp-049",
-      "type": "single",
-      "scenario": "Gece vardiyasinda compose project listesini goster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose ls",
-          "hint_text": "Project listesi icin `ls` kullan.",
-          "hint_partial": "docker compose ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-050",
-      "type": "single",
-      "scenario": "Audit sirasinda compose tarafindan kullanilan image'lari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose images",
-          "hint_text": "Image listesini gormek icin `images` kullan.",
-          "hint_partial": "docker compose ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-051",
-      "type": "single",
-      "scenario": "Bakim penceresinde calisan servis icindeki process'leri goster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose top",
-          "hint_text": "Servis icindeki process'ler icin `top` kullan.",
-          "hint_partial": "docker compose ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-052",
-      "type": "single",
-      "scenario": "Incident triajinda tum servisler durana kadar bekle.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose wait",
-          "hint_text": "Tum servislerin sonlanmasini beklemek icin `wait` kullan.",
-          "hint_partial": "docker compose ..."
-        }
-      ]
-    },
-    {
       "id": "jdc-exp-053",
       "type": "single",
       "scenario": "Release kontrolunde sadece `worker` ve `api` servisleri durana kadar bekle.",
@@ -688,45 +220,6 @@
           "answer": "docker compose wait worker api",
           "hint_text": "Belirli servisleri `wait` ile siralayabilirsin.",
           "hint_partial": "docker compose wait ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-054",
-      "type": "single",
-      "scenario": "Ops handover'da stack'i volume'lerle birlikte kapat.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose down -v",
-          "hint_text": "Volume'leri de silmek icin `down -v` kullan.",
-          "hint_partial": "docker compose down ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-055",
-      "type": "single",
-      "scenario": "On-call gorevinde stack'i local image'lari da temizleyerek kapat.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose down --rmi local",
-          "hint_text": "Local image temizligi icin `--rmi local` kullan.",
-          "hint_partial": "docker compose down ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-056",
-      "type": "single",
-      "scenario": "Kesinti sonrasi stack'i 25 saniye timeout ile kapat.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose down -t 25",
-          "hint_text": "Kapanis timeout'u icin `-t` kullan.",
-          "hint_partial": "docker compose down ..."
         }
       ]
     },
@@ -752,19 +245,6 @@
           "prompt": "$ ",
           "answer": "docker compose logs -t --tail 100 api",
           "hint_text": "Timestamp ve tail birlikte kullanilabilir.",
-          "hint_partial": "docker compose logs ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-059",
-      "type": "single",
-      "scenario": "Bakim penceresinde `api` loglarinda sadece son 30 dakikayi getir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose logs --since 30m api",
-          "hint_text": "Zaman filtresi icin `--since` kullan.",
           "hint_partial": "docker compose logs ..."
         }
       ]
@@ -822,19 +302,6 @@
       ]
     },
     {
-      "id": "jdc-exp-064",
-      "type": "single",
-      "scenario": "Kesinti sonrasi `api` servisini detached modda kaldir ama bagimliliklari baslatma.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose up -d --no-deps api",
-          "hint_text": "Bagimliliklari atlamak icin `--no-deps` kullan.",
-          "hint_partial": "docker compose up ..."
-        }
-      ]
-    },
-    {
       "id": "jdc-exp-065",
       "type": "single",
       "scenario": "Gece vardiyasinda `api` servisini detached modda kaldir ve anonymous volume'leri yenile.",
@@ -870,19 +337,6 @@
           "answer": "docker compose up --attach api",
           "hint_text": "One alarak sadece secili servise attach olmak icin `--attach` kullan.",
           "hint_partial": "docker compose up ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-068",
-      "type": "single",
-      "scenario": "Incident triajinda compose versiyon bilgisini goster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose version",
-          "hint_text": "Surum kontrolu icin `version` kullan.",
-          "hint_partial": "docker compose ..."
         }
       ]
     },
@@ -989,31 +443,6 @@
       ]
     },
     {
-      "id": "jdc-exp-075",
-      "type": "multi-step",
-      "scenario": "`api` servisi icine shell ile gir, `/app` dizinini listele ve container'dan cik.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose exec api sh",
-          "hint_text": "Shell ac.",
-          "hint_partial": "docker compose exec ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "ls /app",
-          "hint_text": "Container icinde dizini listele.",
-          "hint_partial": "ls /a..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "exit",
-          "hint_text": "Shell'den cik.",
-          "hint_partial": "ex..."
-        }
-      ]
-    },
-    {
       "id": "jdc-exp-076",
       "type": "multi-step",
       "scenario": "`worker` servisini 2 replica ile kaldir, sonra ilk replica logunu takip et.",
@@ -1111,25 +540,6 @@
           "answer": "ls -l ./app.log",
           "hint_text": "Lokalde dosyayi dogrula.",
           "hint_partial": "ls -l ..."
-        }
-      ]
-    },
-    {
-      "id": "jdc-exp-081",
-      "type": "multi-step",
-      "scenario": "Stack'i volume'lerle birlikte kapat, sonra temiz bir sekilde yeniden detached modda kaldir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "docker compose down -v",
-          "hint_text": "Stack ve volume'leri indir.",
-          "hint_partial": "docker compose down ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "docker compose up -d",
-          "hint_text": "Temiz sekilde yeniden kaldir.",
-          "hint_partial": "docker compose up ..."
         }
       ]
     },

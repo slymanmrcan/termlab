@@ -3,19 +3,6 @@
   "topic": "postgres",
   "questions": [
     {
-      "id": "jpg-exp-001",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` database'ine baglan.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d app",
-          "hint_text": "psql ile dogrudan ilgili database'e baglan.",
-          "hint_partial": "psql -U postgres -d ..."
-        }
-      ]
-    },
-    {
       "id": "jpg-exp-002",
       "type": "single",
       "scenario": "Gece vardiyasinda cluster'da `app` adli database var mi kontrol et.",
@@ -42,32 +29,6 @@
       ]
     },
     {
-      "id": "jpg-exp-004",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` database'inde PostgreSQL surum bilgisini goster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d app -c \"SELECT version();\"",
-          "hint_text": "Sunucu surum bilgisini SQL tarafindan donduren yerlesik fonksiyonla oku.",
-          "hint_partial": "psql -U postgres -d ..."
-        }
-      ]
-    },
-    {
-      "id": "jpg-exp-005",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` tarafinda aktif search_path degerini goster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d app -c \"SHOW search_path;\"",
-          "hint_text": "Oturumun schema arama yolunu gormek icin ilgili ayari dogrudan oku.",
-          "hint_partial": "psql -U postgres -d ..."
-        }
-      ]
-    },
-    {
       "id": "jpg-exp-006",
       "type": "single",
       "scenario": "Gece vardiyasinda `app` database'inde public schema altindaki tablo adlarini listele.",
@@ -76,19 +37,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
           "hint_text": "Public tablolari pg_tables view'u uzerinden filtrele.",
-          "hint_partial": "psql -U postgres -d ..."
-        }
-      ]
-    },
-    {
-      "id": "jpg-exp-007",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` database'inde psql meta-komutuyla `users` tablosunun kolon ve index bilgisini gor.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d app -c \"\\d users\"",
-          "hint_text": "Tek komutla tablo yapisini gormek icin psql'in describe meta-komutunu kullan.",
           "hint_partial": "psql -U postgres -d ..."
         }
       ]
@@ -120,19 +68,6 @@
       ]
     },
     {
-      "id": "jpg-exp-010",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` database'inde `users` tablosundan ilk 5 satiri getir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d app -c \"SELECT * FROM users LIMIT 5;\"",
-          "hint_text": "Satir sayisini sinirlamak icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
-        }
-      ]
-    },
-    {
       "id": "jpg-exp-011",
       "type": "single",
       "scenario": "Gece vardiyasinda `app` database'inde `users` tablosundan `status = pending` olan ilk 5 satiri getir.",
@@ -141,19 +76,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT * FROM users WHERE status = 'pending' LIMIT 5;\"",
           "hint_text": "Filtreli veri icin WHERE, satir siniri icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
-        }
-      ]
-    },
-    {
-      "id": "jpg-exp-012",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` database'inde `users` tablosunu CSV header ile `users.csv` dosyasina aktar.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d app -c \"\\copy users TO 'users.csv' CSV HEADER\"",
-          "hint_text": "Terminalden dosyaya export icin psql'in client-side copy meta-komutunu kullan.",
           "hint_partial": "psql -U postgres -d ..."
         }
       ]
@@ -204,19 +126,6 @@
       ]
     },
     {
-      "id": "jpg-exp-016",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` database'inde kurulu extension'lari listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d app -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
-          "hint_text": "Kurulu extension'lar icin pg_extension view'unu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
-        }
-      ]
-    },
-    {
       "id": "jpg-exp-017",
       "type": "single",
       "scenario": "Gece vardiyasinda `app` tarafinda aktif `max_connections` degerini goster.",
@@ -239,19 +148,6 @@
           "answer": "pg_isready -U postgres -d app",
           "hint_text": "Hazirlik kontrolu icin pg_isready komutunu kullan.",
           "hint_partial": "pg_isready -U postgres -d ..."
-        }
-      ]
-    },
-    {
-      "id": "jpg-exp-019",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` database'inin plain SQL backup'ini `app.sql` dosyasina al.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "pg_dump -U postgres app > app.sql",
-          "hint_text": "Plain SQL export icin pg_dump ciktisini dosyaya yonlendir.",
-          "hint_partial": "pg_dump -U postgres ..."
         }
       ]
     },
@@ -290,19 +186,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'app';\"",
           "hint_text": "Aktif baglantilar icin pg_stat_activity view'unu database filtresiyle kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
-      "id": "jpg-exp-023",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` database'ine acik toplam session sayisini goster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'app';\"",
-          "hint_text": "Baglanti yogunlugunu hizli gormek icin pg_stat_activity uzerinde sayim yap.",
           "hint_partial": "psql -U postgres -d postgres -c ..."
         }
       ]
@@ -2120,19 +2003,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
           "hint_text": "Kurulu extension'lar icin pg_extension view'unu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
-        }
-      ]
-    },
-    {
-      "id": "jpg-exp-161",
-      "type": "single",
-      "scenario": "Release kontrolunde `crm` tarafinda aktif `search_path` degerini goster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d crm -c \"SHOW search_path;\"",
-          "hint_text": "Bir PostgreSQL ayarini okumak icin SHOW kullan.",
           "hint_partial": "psql -U postgres -d ..."
         }
       ]

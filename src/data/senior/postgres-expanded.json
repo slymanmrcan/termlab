@@ -29,19 +29,6 @@
       ]
     },
     {
-      "id": "spg-exp-003",
-      "type": "single",
-      "scenario": "Gece vardiyasinda bakim oncesi `app` database'indeki tum session'lari kendi session'in haric sonlandir.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'app' AND pid <> pg_backend_pid();\"",
-          "hint_text": "Kendi session'ini korumak icin pg_backend_pid filtresi ekle.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
       "id": "spg-exp-004",
       "type": "single",
       "scenario": "Gece vardiyasinda `app` database'inde bekleyen backend'leri wait event bilgileriyle goster.",
@@ -94,19 +81,6 @@
       ]
     },
     {
-      "id": "spg-exp-008",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` database'inde en fazla dead tuple birikmis ilk 10 tabloyu goster.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d app -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
-          "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ..."
-        }
-      ]
-    },
-    {
       "id": "spg-exp-009",
       "type": "single",
       "scenario": "Gece vardiyasinda `users` tablosunda `status = pending` filtresini buffer istatistikleriyle analiz et.",
@@ -115,19 +89,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM users WHERE status = 'pending';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
-        }
-      ]
-    },
-    {
-      "id": "spg-exp-010",
-      "type": "single",
-      "scenario": "Gece vardiyasinda `app` database'indeki en buyuk 10 user tablosunu boyutlariyla listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d app -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
-          "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
           "hint_partial": "psql -U postgres -d ..."
         }
       ]
@@ -438,19 +399,6 @@
       ]
     },
     {
-      "id": "spg-exp-034",
-      "type": "single",
-      "scenario": "Bakim penceresinde 10 dakikadan daha eski prepared transaction kayitlarini listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT gid, prepared, owner FROM pg_prepared_xacts WHERE prepared < now() - interval '10 minutes';\"",
-          "hint_text": "Hazir bekleyen transaction'lar icin pg_prepared_xacts view'unu zaman filtresiyle tara.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
       "id": "spg-exp-035",
       "type": "single",
       "scenario": "Bakim penceresinde `billing` database'inde 10 dakikadan eski idle in transaction session'lari listele.",
@@ -459,25 +407,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'billing' AND state = 'idle in transaction' AND now() - xact_start > interval '10 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
-      "id": "spg-exp-036",
-      "type": "multi-step",
-      "scenario": "Bakim penceresinde global ayarda work_mem degerini `48MB` yap ve config'i reload et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"ALTER SYSTEM SET work_mem = '48MB';\"",
-          "hint_text": "Kalici ayar icin ALTER SYSTEM SET work_mem kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
-          "hint_text": "Degisiklikleri yeniden okutmak icin pg_reload_conf cagir.",
           "hint_partial": "psql -U postgres -d postgres -c ..."
         }
       ]
@@ -691,19 +620,6 @@
       ]
     },
     {
-      "id": "spg-exp-053",
-      "type": "single",
-      "scenario": "Incident sonrasinda 15 dakikadan daha eski prepared transaction kayitlarini listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT gid, prepared, owner FROM pg_prepared_xacts WHERE prepared < now() - interval '15 minutes';\"",
-          "hint_text": "Hazir bekleyen transaction'lar icin pg_prepared_xacts view'unu zaman filtresiyle tara.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
       "id": "spg-exp-054",
       "type": "single",
       "scenario": "Incident sonrasinda `analytics` database'inde 15 dakikadan eski idle in transaction session'lari listele.",
@@ -712,25 +628,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'analytics' AND state = 'idle in transaction' AND now() - xact_start > interval '15 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
-      "id": "spg-exp-055",
-      "type": "multi-step",
-      "scenario": "Incident sonrasinda global ayarda work_mem degerini `64MB` yap ve config'i reload et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"ALTER SYSTEM SET work_mem = '64MB';\"",
-          "hint_text": "Kalici ayar icin ALTER SYSTEM SET work_mem kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
-          "hint_text": "Degisiklikleri yeniden okutmak icin pg_reload_conf cagir.",
           "hint_partial": "psql -U postgres -d postgres -c ..."
         }
       ]
@@ -944,19 +841,6 @@
       ]
     },
     {
-      "id": "spg-exp-072",
-      "type": "single",
-      "scenario": "Deploy oncesi 20 dakikadan daha eski prepared transaction kayitlarini listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT gid, prepared, owner FROM pg_prepared_xacts WHERE prepared < now() - interval '20 minutes';\"",
-          "hint_text": "Hazir bekleyen transaction'lar icin pg_prepared_xacts view'unu zaman filtresiyle tara.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
       "id": "spg-exp-073",
       "type": "single",
       "scenario": "Deploy oncesi `inventory` database'inde 20 dakikadan eski idle in transaction session'lari listele.",
@@ -965,25 +849,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'inventory' AND state = 'idle in transaction' AND now() - xact_start > interval '20 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
-      "id": "spg-exp-074",
-      "type": "multi-step",
-      "scenario": "Deploy oncesi global ayarda work_mem degerini `80MB` yap ve config'i reload et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"ALTER SYSTEM SET work_mem = '80MB';\"",
-          "hint_text": "Kalici ayar icin ALTER SYSTEM SET work_mem kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
-          "hint_text": "Degisiklikleri yeniden okutmak icin pg_reload_conf cagir.",
           "hint_partial": "psql -U postgres -d postgres -c ..."
         }
       ]
@@ -1197,19 +1062,6 @@
       ]
     },
     {
-      "id": "spg-exp-091",
-      "type": "single",
-      "scenario": "Audit sirasinda 30 dakikadan daha eski prepared transaction kayitlarini listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT gid, prepared, owner FROM pg_prepared_xacts WHERE prepared < now() - interval '30 minutes';\"",
-          "hint_text": "Hazir bekleyen transaction'lar icin pg_prepared_xacts view'unu zaman filtresiyle tara.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
       "id": "spg-exp-092",
       "type": "single",
       "scenario": "Audit sirasinda `reporting` database'inde 30 dakikadan eski idle in transaction session'lari listele.",
@@ -1218,25 +1070,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'reporting' AND state = 'idle in transaction' AND now() - xact_start > interval '30 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
-      "id": "spg-exp-093",
-      "type": "multi-step",
-      "scenario": "Audit sirasinda global ayarda work_mem degerini `96MB` yap ve config'i reload et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"ALTER SYSTEM SET work_mem = '96MB';\"",
-          "hint_text": "Kalici ayar icin ALTER SYSTEM SET work_mem kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
-          "hint_text": "Degisiklikleri yeniden okutmak icin pg_reload_conf cagir.",
           "hint_partial": "psql -U postgres -d postgres -c ..."
         }
       ]
@@ -1450,19 +1283,6 @@
       ]
     },
     {
-      "id": "spg-exp-110",
-      "type": "single",
-      "scenario": "Troubleshooting sirasinda 45 dakikadan daha eski prepared transaction kayitlarini listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT gid, prepared, owner FROM pg_prepared_xacts WHERE prepared < now() - interval '45 minutes';\"",
-          "hint_text": "Hazir bekleyen transaction'lar icin pg_prepared_xacts view'unu zaman filtresiyle tara.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
       "id": "spg-exp-111",
       "type": "single",
       "scenario": "Troubleshooting sirasinda `warehouse` database'inde 45 dakikadan eski idle in transaction session'lari listele.",
@@ -1471,25 +1291,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'warehouse' AND state = 'idle in transaction' AND now() - xact_start > interval '45 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
-      "id": "spg-exp-112",
-      "type": "multi-step",
-      "scenario": "Troubleshooting sirasinda global ayarda work_mem degerini `128MB` yap ve config'i reload et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"ALTER SYSTEM SET work_mem = '128MB';\"",
-          "hint_text": "Kalici ayar icin ALTER SYSTEM SET work_mem kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
-          "hint_text": "Degisiklikleri yeniden okutmak icin pg_reload_conf cagir.",
           "hint_partial": "psql -U postgres -d postgres -c ..."
         }
       ]
@@ -1703,19 +1504,6 @@
       ]
     },
     {
-      "id": "spg-exp-129",
-      "type": "single",
-      "scenario": "Release kontrolunde 60 dakikadan daha eski prepared transaction kayitlarini listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT gid, prepared, owner FROM pg_prepared_xacts WHERE prepared < now() - interval '60 minutes';\"",
-          "hint_text": "Hazir bekleyen transaction'lar icin pg_prepared_xacts view'unu zaman filtresiyle tara.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
       "id": "spg-exp-130",
       "type": "single",
       "scenario": "Release kontrolunde `crm` database'inde 60 dakikadan eski idle in transaction session'lari listele.",
@@ -1724,25 +1512,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'crm' AND state = 'idle in transaction' AND now() - xact_start > interval '60 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
-      "id": "spg-exp-131",
-      "type": "multi-step",
-      "scenario": "Release kontrolunde global ayarda work_mem degerini `160MB` yap ve config'i reload et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"ALTER SYSTEM SET work_mem = '160MB';\"",
-          "hint_text": "Kalici ayar icin ALTER SYSTEM SET work_mem kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
-          "hint_text": "Degisiklikleri yeniden okutmak icin pg_reload_conf cagir.",
           "hint_partial": "psql -U postgres -d postgres -c ..."
         }
       ]
@@ -1956,19 +1725,6 @@
       ]
     },
     {
-      "id": "spg-exp-148",
-      "type": "single",
-      "scenario": "Ops handover'da 90 dakikadan daha eski prepared transaction kayitlarini listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT gid, prepared, owner FROM pg_prepared_xacts WHERE prepared < now() - interval '90 minutes';\"",
-          "hint_text": "Hazir bekleyen transaction'lar icin pg_prepared_xacts view'unu zaman filtresiyle tara.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
       "id": "spg-exp-149",
       "type": "single",
       "scenario": "Ops handover'da `support` database'inde 90 dakikadan eski idle in transaction session'lari listele.",
@@ -1977,25 +1733,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'support' AND state = 'idle in transaction' AND now() - xact_start > interval '90 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
-      "id": "spg-exp-150",
-      "type": "multi-step",
-      "scenario": "Ops handover'da global ayarda work_mem degerini `192MB` yap ve config'i reload et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"ALTER SYSTEM SET work_mem = '192MB';\"",
-          "hint_text": "Kalici ayar icin ALTER SYSTEM SET work_mem kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
-          "hint_text": "Degisiklikleri yeniden okutmak icin pg_reload_conf cagir.",
           "hint_partial": "psql -U postgres -d postgres -c ..."
         }
       ]
@@ -2209,19 +1946,6 @@
       ]
     },
     {
-      "id": "spg-exp-167",
-      "type": "single",
-      "scenario": "On-call gorevinde 120 dakikadan daha eski prepared transaction kayitlarini listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT gid, prepared, owner FROM pg_prepared_xacts WHERE prepared < now() - interval '120 minutes';\"",
-          "hint_text": "Hazir bekleyen transaction'lar icin pg_prepared_xacts view'unu zaman filtresiyle tara.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
       "id": "spg-exp-168",
       "type": "single",
       "scenario": "On-call gorevinde `events` database'inde 120 dakikadan eski idle in transaction session'lari listele.",
@@ -2230,25 +1954,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'events' AND state = 'idle in transaction' AND now() - xact_start > interval '120 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
-      "id": "spg-exp-169",
-      "type": "multi-step",
-      "scenario": "On-call gorevinde global ayarda work_mem degerini `224MB` yap ve config'i reload et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"ALTER SYSTEM SET work_mem = '224MB';\"",
-          "hint_text": "Kalici ayar icin ALTER SYSTEM SET work_mem kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
-          "hint_text": "Degisiklikleri yeniden okutmak icin pg_reload_conf cagir.",
           "hint_partial": "psql -U postgres -d postgres -c ..."
         }
       ]
@@ -2462,19 +2167,6 @@
       ]
     },
     {
-      "id": "spg-exp-186",
-      "type": "single",
-      "scenario": "Kesinti sonrasinda 180 dakikadan daha eski prepared transaction kayitlarini listele.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT gid, prepared, owner FROM pg_prepared_xacts WHERE prepared < now() - interval '180 minutes';\"",
-          "hint_text": "Hazir bekleyen transaction'lar icin pg_prepared_xacts view'unu zaman filtresiyle tara.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
       "id": "spg-exp-187",
       "type": "single",
       "scenario": "Kesinti sonrasinda `core` database'inde 180 dakikadan eski idle in transaction session'lari listele.",
@@ -2483,25 +2175,6 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'core' AND state = 'idle in transaction' AND now() - xact_start > interval '180 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        }
-      ]
-    },
-    {
-      "id": "spg-exp-188",
-      "type": "multi-step",
-      "scenario": "Kesinti sonrasinda global ayarda work_mem degerini `256MB` yap ve config'i reload et.",
-      "steps": [
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"ALTER SYSTEM SET work_mem = '256MB';\"",
-          "hint_text": "Kalici ayar icin ALTER SYSTEM SET work_mem kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
-        },
-        {
-          "prompt": "$ ",
-          "answer": "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
-          "hint_text": "Degisiklikleri yeniden okutmak icin pg_reload_conf cagir.",
           "hint_partial": "psql -U postgres -d postgres -c ..."
         }
       ]

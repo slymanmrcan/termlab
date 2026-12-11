@@ -87,6 +87,46 @@ describe("quiz data integrity", () => {
     expect(missing).toEqual([]);
   });
 
+  it("does not repeat the same command within a level/topic pool", () => {
+    // Same rule as the dedupe pass: generated `-87` suffixes and plain numbers
+    // (ports, PIDs, counts) are ignored, but command names and permission modes
+    // keep their digits (sha1sum vs sha256sum, chmod 600 vs chmod 644).
+    const generatedSuffix = /(?<=[A-Za-z])(?:-\d+)+(?![\d.])/g;
+    const separators = new Set(["|", "&&", "||", ";", "sudo"]);
+    const digitSensitive = new Set(["chmod", "umask", "-m", "--mode", "sudo"]);
+
+    const keyOf = (answers: string[]) =>
+      answers
+        .map((answer) => {
+          const tokens = normalizeAnswer(answer).replace(generatedSuffix, "").split(" ");
+          let commandPosition = true;
+          return tokens
+            .map((token, index) => {
+              const keep = commandPosition || digitSensitive.has(tokens[index - 1] ?? "");
+              commandPosition = separators.has(token);
+              return keep ? token : token.replace(/\d+/g, "#");
+            })
+            .join(" ");
+        })
+        .join("\n");
+
+    const pools = new Map<string, Map<string, string>>();
+    const repeats: string[] = [];
+    for (const { path, question } of allQuestions) {
+      const pool = path.replace(/-expanded\.json$/, ".json");
+      const seen = pools.get(pool) ?? new Map<string, string>();
+      pools.set(pool, seen);
+      const key = keyOf(question.steps.map((step) => step.answer));
+      const firstId = seen.get(key);
+      if (firstId) {
+        repeats.push(`${question.id} = ${firstId}`);
+      } else {
+        seen.set(key, question.id);
+      }
+    }
+    expect(repeats).toEqual([]);
+  });
+
   it("has no generator artifacts in commands or text", () => {
     const corruptedIp = /\d+:\d{3,}\.0\.0\.1(?<!127\.0\.0\.1)/;
     const numberedCommand = /^[a-z][\w.-]*-\d+$/;
