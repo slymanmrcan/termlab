@@ -73,11 +73,15 @@ function normalizeQuizFile(modulePath: string, value: unknown): QuizQuestionFile
   return value;
 }
 
-function resolveQuizModulePaths(level: QuizLevel, topic: QuizTopic) {
+function resolveQuizModulePaths(level: QuizLevel, topic: QuizTopic, includeExpanded: boolean) {
   const fileStems = TOPIC_FILE_STEMS[topic] ?? [topic];
 
   return fileStems
-    .flatMap((fileStem) => [`../data/${level}/${fileStem}.json`, `../data/${level}/${fileStem}-expanded.json`])
+    .flatMap((fileStem) =>
+      includeExpanded
+        ? [`../data/${level}/${fileStem}.json`, `../data/${level}/${fileStem}-expanded.json`]
+        : [`../data/${level}/${fileStem}.json`],
+    )
     .filter((modulePath) => modulePath in quizModules)
     .sort((leftPath, rightPath) => leftPath.localeCompare(rightPath));
 }
@@ -92,8 +96,12 @@ function normalizeQuizTopicFile(modulePath: string, value: unknown, level: QuizL
   return file;
 }
 
-export function loadQuizTopicData(level: QuizLevel, topic: QuizTopic): Promise<QuizQuestionFile> {
-  const cacheKey = `${level}:${topic}`;
+export function loadQuizTopicData(
+  level: QuizLevel,
+  topic: QuizTopic,
+  includeExpanded = false,
+): Promise<QuizQuestionFile> {
+  const cacheKey = `${level}:${topic}:${includeExpanded ? "expanded" : "base"}`;
   const cachedLoad = quizTopicCache.get(cacheKey);
 
   if (cachedLoad) {
@@ -101,7 +109,7 @@ export function loadQuizTopicData(level: QuizLevel, topic: QuizTopic): Promise<Q
   }
 
   const nextLoad = (async () => {
-    const modulePaths = resolveQuizModulePaths(level, topic);
+    const modulePaths = resolveQuizModulePaths(level, topic, includeExpanded);
 
     if (modulePaths.length === 0) {
       return createEmptyQuizDataset()[level][topic];

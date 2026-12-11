@@ -1,0 +1,50 @@
+[
+  {
+    "id": "disk-full",
+    "title": "Disk Full Incident",
+    "summary": "Root partition %95 dolu. Servisi kesmeden sorun kaynagini bul ve azalt.",
+    "commandFlow": [
+      "df -h",
+      "du -sh /* | sort -rh | head",
+      "find /var/log -type f -size +100M",
+      "find /tmp -type f -mtime +7 -delete"
+    ],
+    "relatedTags": [
+      "disk",
+      "find",
+      "maintenance"
+    ]
+  },
+  {
+    "id": "nginx-down",
+    "title": "Nginx Outage",
+    "summary": "Nginx alarmi geldi. Servis, port ve log ucgeniyle durum tespiti yap.",
+    "commandFlow": [
+      "systemctl status nginx",
+      "ss -tlnp | grep 80",
+      "journalctl -u nginx -n 100",
+      "nginx -t && systemctl reload nginx"
+    ],
+    "relatedTags": [
+      "services",
+      "nginx",
+      "ports",
+      "logs"
+    ]
+  },
+  {
+    "id": "cpu-spike",
+    "title": "CPU Spike",
+    "summary": "Uygulama yavas. Ilk 2 dakikadaki triage adimlarini uygula.",
+    "commandFlow": [
+      "uptime",
+      "ps aux | sort -k3 -rn | head -5",
+      "free -h"
+    ],
+    "relatedTags": [
+      "process",
+      "triage",
+      "memory"
+    ]
+  }
+]

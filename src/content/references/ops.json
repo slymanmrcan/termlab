@@ -1,0 +1,236 @@
+[
+  {
+    "id": "cmd-3",
+    "command": "whoami",
+    "category": "Kullanici",
+    "purpose": "Aktif kullanici adini goster.",
+    "params": [
+      "parametre yok"
+    ],
+    "tags": [
+      "users",
+      "basics"
+    ]
+  },
+  {
+    "id": "cmd-4",
+    "command": "cat /etc/os-release",
+    "category": "Sistem",
+    "purpose": "OS surum bilgisi.",
+    "params": [
+      "dosya yolu"
+    ],
+    "tags": [
+      "system",
+      "basics"
+    ]
+  },
+  {
+    "id": "cmd-14",
+    "command": "find /tmp -type f -mtime +7 -delete",
+    "category": "Bakim",
+    "purpose": "7 gunden eski tmp dosyalarini temizle.",
+    "params": [
+      "-mtime +7",
+      "-delete"
+    ],
+    "tags": [
+      "maintenance",
+      "find"
+    ]
+  },
+  {
+    "id": "cmd-21",
+    "command": "systemctl status nginx",
+    "category": "Servis",
+    "purpose": "Servis durumu.",
+    "params": [
+      "status"
+    ],
+    "tags": [
+      "services",
+      "systemctl"
+    ]
+  },
+  {
+    "id": "cmd-22",
+    "command": "systemctl start nginx",
+    "category": "Servis",
+    "purpose": "Servis baslat.",
+    "params": [
+      "start"
+    ],
+    "tags": [
+      "services",
+      "systemctl"
+    ]
+  },
+  {
+    "id": "cmd-23",
+    "command": "systemctl enable nginx",
+    "category": "Servis",
+    "purpose": "Boot'ta otomatik baslat.",
+    "params": [
+      "enable"
+    ],
+    "tags": [
+      "services",
+      "systemctl"
+    ]
+  },
+  {
+    "id": "cmd-24",
+    "command": "journalctl -u nginx -n 100 -f",
+    "category": "Servis",
+    "purpose": "Servis loglarini izle.",
+    "params": [
+      "-u",
+      "-n 100",
+      "-f"
+    ],
+    "tags": [
+      "services",
+      "logs"
+    ]
+  },
+  {
+    "id": "cmd-25",
+    "command": "nginx -t && systemctl reload nginx",
+    "category": "Servis",
+    "purpose": "Config test + reload.",
+    "params": [
+      "-t",
+      "reload",
+      "&&"
+    ],
+    "tags": [
+      "services",
+      "nginx",
+      "deploy"
+    ]
+  },
+  {
+    "id": "cmd-26",
+    "command": "ps aux | sort -k3 -rn | head -5",
+    "category": "Process",
+    "purpose": "CPU en yuksek process listesi.",
+    "params": [
+      "-k3",
+      "-rn",
+      "head -5"
+    ],
+    "tags": [
+      "process",
+      "triage"
+    ]
+  },
+  {
+    "id": "cmd-27",
+    "command": "free -h",
+    "category": "Process",
+    "purpose": "RAM kullanimi.",
+    "params": [
+      "-h"
+    ],
+    "tags": [
+      "process",
+      "memory"
+    ]
+  },
+  {
+    "id": "cmd-28",
+    "command": "uptime",
+    "category": "Process",
+    "purpose": "Load average + uptime.",
+    "params": [
+      "parametre yok"
+    ],
+    "tags": [
+      "process",
+      "triage"
+    ]
+  },
+  {
+    "id": "cmd-29",
+    "command": "chmod 600 ~/.ssh/id_rsa",
+    "category": "Yetki",
+    "purpose": "SSH private key guvenli izin.",
+    "params": [
+      "600"
+    ],
+    "tags": [
+      "permissions",
+      "security"
+    ]
+  },
+  {
+    "id": "cmd-30",
+    "command": "chown -R deploy:deploy /app",
+    "category": "Yetki",
+    "purpose": "Ownership recursive degisimi.",
+    "params": [
+      "-R",
+      "user:group"
+    ],
+    "tags": [
+      "permissions",
+      "deploy"
+    ]
+  },
+  {
+    "id": "cmd-31",
+    "command": "tar -czf /backup/etc-$(date +%F).tar.gz /etc",
+    "category": "Arsiv",
+    "purpose": "Gzip tar backup.",
+    "params": [
+      "-c",
+      "-z",
+      "-f"
+    ],
+    "tags": [
+      "backup",
+      "archives"
+    ]
+  },
+  {
+    "id": "cmd-32",
+    "command": "rsync -avz /app/ deploy@10.0.0.7:/srv/app/",
+    "category": "Arsiv",
+    "purpose": "Uzak sunucuya deploy senkronu.",
+    "params": [
+      "-a",
+      "-v",
+      "-z"
+    ],
+    "tags": [
+      "deploy",
+      "rsync"
+    ]
+  },
+  {
+    "id": "cmd-33",
+    "command": "*/5 * * * * /usr/local/bin/healthcheck.sh",
+    "category": "Otomasyon",
+    "purpose": "Her 5 dakikada healthcheck.",
+    "params": [
+      "cron expression"
+    ],
+    "tags": [
+      "automation",
+      "cron"
+    ]
+  },
+  {
+    "id": "cmd-34",
+    "command": "useradd deploy && usermod -aG sudo deploy",
+    "category": "Kullanici",
+    "purpose": "Yeni user + sudo grubu.",
+    "params": [
+      "-aG"
+    ],
+    "tags": [
+      "users",
+      "security"
+    ]
+  }
+]

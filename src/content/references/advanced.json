@@ -1,0 +1,210 @@
+[
+  {
+    "id": "cmd-35",
+    "command": "dig +short api.example.com",
+    "category": "Network",
+    "purpose": "DNS cevabini kisa formatta goster.",
+    "params": ["+short"],
+    "tags": ["network", "dns"]
+  },
+  {
+    "id": "cmd-36",
+    "command": "ip route get 8.8.8.8",
+    "category": "Network",
+    "purpose": "Belirli hedefe route kararini goster.",
+    "params": ["route get"],
+    "tags": ["network", "routing"]
+  },
+  {
+    "id": "cmd-37",
+    "command": "hostname -I",
+    "category": "Network",
+    "purpose": "Sunucunun aktif IP'lerini gor.",
+    "params": ["-I"],
+    "tags": ["network", "basics"]
+  },
+  {
+    "id": "cmd-38",
+    "command": "ss -tnp | grep ESTAB",
+    "category": "Network",
+    "purpose": "Established TCP baglantilarini filtrele.",
+    "params": ["-t", "-n", "-p", "grep ESTAB"],
+    "tags": ["network", "debug"]
+  },
+  {
+    "id": "cmd-39",
+    "command": "journalctl -u nginx --since \"1 hour ago\"",
+    "category": "Servis",
+    "purpose": "Son 1 saatlik unit loglarini al.",
+    "params": ["-u", "--since"],
+    "tags": ["services", "logs"]
+  },
+  {
+    "id": "cmd-40",
+    "command": "journalctl -u myapp -n 200 --no-pager | grep -i error",
+    "category": "Servis",
+    "purpose": "Servis logunda son 200 satirdan error filtrele.",
+    "params": ["-n 200", "--no-pager", "grep -i"],
+    "tags": ["services", "logs", "debug"]
+  },
+  {
+    "id": "cmd-41",
+    "command": "kill -9 2152",
+    "category": "Process",
+    "purpose": "Belirli PID'yi zorla sonlandir.",
+    "params": ["-9", "PID"],
+    "tags": ["process", "debug"]
+  },
+  {
+    "id": "cmd-42",
+    "command": "ps aux --sort=-%mem | head -5",
+    "category": "Process",
+    "purpose": "Memory kullanimina gore en agir processleri goster.",
+    "params": ["--sort=-%mem", "head -5"],
+    "tags": ["process", "memory", "triage"]
+  },
+  {
+    "id": "cmd-43",
+    "command": "df -ih",
+    "category": "Disk",
+    "purpose": "Inode doluluklarini kontrol et.",
+    "params": ["-i", "-h"],
+    "tags": ["disk", "triage"]
+  },
+  {
+    "id": "cmd-44",
+    "command": "find /var/log -name \"*.log\" -mtime +7 -exec gzip {} \\\\;",
+    "category": "Disk",
+    "purpose": "Eski log dosyalarini sikistir.",
+    "params": ["-mtime +7", "-exec gzip {} \\;"],
+    "tags": ["logs", "maintenance", "disk"]
+  },
+  {
+    "id": "cmd-45",
+    "command": "wc -l /var/log/nginx/access.log",
+    "category": "Log",
+    "purpose": "Log satir sayisini bul.",
+    "params": ["-l"],
+    "tags": ["logs", "triage"]
+  },
+  {
+    "id": "cmd-46",
+    "command": "tar -tzf backup.tar.gz | head",
+    "category": "Arsiv",
+    "purpose": "Arsivi acmadan icerigini gor.",
+    "params": ["-t", "-z", "-f", "head"],
+    "tags": ["backup", "archives"]
+  },
+  {
+    "id": "cmd-47",
+    "command": "lsof -p 1420 | head",
+    "category": "Debug",
+    "purpose": "Process open file listesini incele.",
+    "params": ["-p", "PID"],
+    "tags": ["debug", "process"]
+  },
+  {
+    "id": "cmd-48",
+    "command": "crontab -l",
+    "category": "Otomasyon",
+    "purpose": "Mevcut cron kayitlarini listele.",
+    "params": ["-l"],
+    "tags": ["automation", "cron"]
+  },
+  {
+    "id": "cmd-49",
+    "command": "crontab -e",
+    "category": "Otomasyon",
+    "purpose": "Cron kaydi duzenle.",
+    "params": ["-e"],
+    "tags": ["automation", "cron"]
+  },
+  {
+    "id": "cmd-50",
+    "command": "chmod -R u=rwX,go=rX /srv/app",
+    "category": "Yetki",
+    "purpose": "Dizin agacinda kontrollu izin seti uygula.",
+    "params": ["-R", "u=rwX", "go=rX"],
+    "tags": ["permissions", "deploy", "security"]
+  },
+  {
+    "id": "cmd-51",
+    "command": "ss -ulnp",
+    "category": "Network",
+    "purpose": "Dinleyen UDP soketlerini process bilgisiyle goster.",
+    "params": ["-u", "-l", "-n", "-p"],
+    "tags": ["network", "ports"]
+  },
+  {
+    "id": "cmd-52",
+    "command": "find /var/log -type f -mtime +30",
+    "category": "Log",
+    "purpose": "30 gunden eski regular log dosyalarini bul.",
+    "params": ["-type f", "-mtime +30"],
+    "tags": ["logs", "find", "maintenance"]
+  },
+  {
+    "id": "cmd-53",
+    "command": "grep -n \"error\" app.log",
+    "category": "Metin",
+    "purpose": "Pattern'i satir numarasi ile birlikte filtrele.",
+    "params": ["-n", "pattern", "dosya"],
+    "tags": ["text", "grep", "debug"]
+  },
+  {
+    "id": "cmd-54",
+    "command": "lsof -p 1420",
+    "category": "Debug",
+    "purpose": "Belirli bir process'in acik dosyalarini tam listele.",
+    "params": ["-p", "PID"],
+    "tags": ["process", "debug", "triage"]
+  },
+  {
+    "id": "cmd-55",
+    "command": "uname -r",
+    "category": "Sistem",
+    "purpose": "Calisan kernel versiyonunu goster.",
+    "params": ["-r"],
+    "tags": ["system", "basics"]
+  },
+  {
+    "id": "cmd-56",
+    "command": "id",
+    "category": "Kullanici",
+    "purpose": "Aktif kullanicinin uid, gid ve grup bilgisini ver.",
+    "params": ["tek komut"],
+    "tags": ["users", "basics"]
+  },
+  {
+    "id": "cmd-57",
+    "command": "lsblk",
+    "category": "Disk",
+    "purpose": "Blok aygit, partition ve mount iliskisini goster.",
+    "params": ["tek komut"],
+    "tags": ["disk", "files"]
+  },
+  {
+    "id": "cmd-58",
+    "command": "mount | grep /data",
+    "category": "Disk",
+    "purpose": "Belirli mount noktasini mount cikti icinden filtrele.",
+    "params": ["|", "grep /data"],
+    "tags": ["disk", "pipes", "system"]
+  },
+  {
+    "id": "cmd-59",
+    "command": "getent passwd deploy",
+    "category": "Kullanici",
+    "purpose": "deploy kullanicisinin passwd kaydini sistem veritabanindan getir.",
+    "params": ["passwd", "kullanici"],
+    "tags": ["users", "security", "system"]
+  },
+  {
+    "id": "cmd-60",
+    "command": "stat /etc/passwd",
+    "category": "Dosya",
+    "purpose": "Dosyanin metadata bilgisini detayli goster.",
+    "params": ["dosya yolu"],
+    "tags": ["files", "permissions", "debug"]
+  }
+]

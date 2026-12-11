@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { buildSuccessText, hashSeed, isAnswerCorrect, normalizeAnswer, shuffle } from "./quizUtils";
+import {
+  buildSuccessText,
+  canonicalizeCommand,
+  evaluateCommand,
+  hashSeed,
+  isAnswerCorrect,
+  normalizeAnswer,
+  shuffle,
+} from "./quizUtils";
 
 describe("hashSeed", () => {
   it("returns a positive integer for any string", () => {
@@ -110,5 +118,36 @@ describe("buildSuccessText", () => {
 
   it("returns 'command accepted' for single-step questions", () => {
     expect(buildSuccessText(1, 1)).toBe("command accepted");
+  });
+});
+
+
+describe("canonicalizeCommand & flexible matching", () => {
+  it("treats reordered short combined flags as equivalent", () => {
+    expect(isAnswerCorrect("ls -al", { answer: "ls -la" })).toBe(true);
+    expect(isAnswerCorrect("ss -tln", { answer: "ss -ltn" })).toBe(true);
+    expect(isAnswerCorrect("ls -l -a", { answer: "ls -la" })).toBe(true);
+  });
+
+  it("strips unnecessary quotes around single-word arguments", () => {
+    expect(isAnswerCorrect('grep "error" app.log', { answer: "grep error app.log" })).toBe(true);
+  });
+
+  it("canonicalizes piped commands cleanly", () => {
+    expect(canonicalizeCommand("ps aux | sort -nr -k3")).toBe(canonicalizeCommand("ps aux | sort -rn -k3"));
+  });
+
+  it("provides educational feedback and syntax hints on wrong commands", () => {
+    const sysRes = evaluateCommand("systemctl nginx status", { answer: "systemctl status nginx" });
+    expect(sysRes.correct).toBe(false);
+    expect(sysRes.syntaxHint).toContain("systemctl");
+
+    const flagRes = evaluateCommand("ls", { answer: "ls -la" });
+    expect(flagRes.correct).toBe(false);
+    expect(flagRes.feedback).toContain("flag");
+
+    const eqRes = evaluateCommand("ls -al", { answer: "ls -la" });
+    expect(eqRes.correct).toBe(true);
+    expect(eqRes.matchKind).toBe("equivalent");
   });
 });

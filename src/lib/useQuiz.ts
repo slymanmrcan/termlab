@@ -1,13 +1,35 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createEmptyQuizDataset } from "./quizData";
 import { loadQuizTopicData } from "./quizLoader";
-import { buildSuccessText, isAnswerCorrect, shuffle } from "./quizUtils";
+import { buildSuccessText, evaluateCommand, shuffle } from "./quizUtils";
 import { loadPreference, savePreference } from "./storage";
-import { LEVELS, TOPICS, type QuizDataset, type QuizLevel, type QuizTopic, type TerminalLine } from "../types/quiz";
+import { simulateTerminalCommand } from "./terminalSimulator";
+import {
+  LEVELS,
+  TOPICS,
+  type QuizDataset,
+  type QuizLevel,
+  type QuizQuestion,
+  type QuizTopic,
+  type SessionSize,
+  type TerminalLine,
+} from "../types/quiz";
 
-const ADVANCE_DELAY = 700;
+const ADVANCE_DELAY = 1100;
 
-export function useQuiz() {
+interface UseQuizOptions {
+  onQuestionSolved?: (question: QuizQuestion, level: QuizLevel, topic: QuizTopic) => void;
+  onFlagForReview?: (
+    question: QuizQuestion,
+    level: QuizLevel,
+    topic: QuizTopic,
+    reason: "revealed" | "skipped" | "wrong" | "saved",
+  ) => void;
+}
+
+export function useQuiz(options: UseQuizOptions = {}) {
+  const { onQuestionSolved, onFlagForReview } = options;
+
   const [dataset, setDataset] = useState<QuizDataset>(createEmptyQuizDataset);
   const [level, setLevel] = useState<QuizLevel>(() => {
     const saved = loadPreference<QuizLevel>("level", "junior");
@@ -17,12 +39,20 @@ export function useQuiz() {
     const saved = loadPreference<QuizTopic>("topic", "filesystem");
     return TOPICS.includes(saved) ? saved : "filesystem";
   });
-  const [sessionSeed, setSessionSeed] = useState(() => Date.now()); ////linepoint
+  const [sessionSize, setSessionSizeState] = useState<SessionSize>(() => {
+    const saved = loadPreference<SessionSize>("sessionSize", 10);
+    return saved === 10 || saved === 25 || saved === "all" ? saved : 10;
+  });
+  const [includeExpanded, setIncludeExpandedState] = useState<boolean>(() =>
+    loadPreference<boolean>("includeExpanded", false),
+  );
+  const [sessionSeed, setSessionSeed] = useState(() => Date.now());
   const [questionIndex, setQuestionIndex] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [skipped, setSkipped] = useState(0);
   const [wrongAttempts, setWrongAttempts] = useState(0);
+  const [questionWrongCount, setQuestionWrongCount] = useState(0);
   const [input, setInput] = useState("");
   const [hintStage, setHintStage] = useState(0);
   const [transcript, setTranscript] = useState<TerminalLine[]>([]);
@@ -54,8 +84,17 @@ export function useQuiz() {
   }, [topic]);
 
   useEffect(() => {
+    savePreference("sessionSize", sessionSize);
+  }, [sessionSize]);
+
+  useEffect(() => {
+    savePreference("includeExpanded", includeExpanded);
+  }, [includeExpanded]);
+
+  const selectionKey = `${level}:${topic}:${includeExpanded ? "expanded" : "base"}`;
+
+  useEffect(() => {
     let cancelled = false;
-    const selectionKey = `${level}:${topic}`;
 
     if (loadedTopicKeysRef.current.has(selectionKey)) {
       setIsLoading(false);
@@ -68,7 +107,7 @@ export function useQuiz() {
         setIsLoading(true);
         setLoadError(null);
 
-        const nextQuestionFile = await loadQuizTopicData(level, topic);
+        const nextQuestionFile = await loadQuizTopicData(level, topic, includeExpanded);
 
         if (!cancelled) {
           loadedTopicKeysRef.current.add(selectionKey);
@@ -85,7 +124,7 @@ export function useQuiz() {
           return;
         }
 
-        setLoadError(error instanceof Error ? error.message : "Quiz data could not be loaded.");
+        setLoadError(error instanceof Error ? error.message : "Quiz verisi yuklenemedi.");
       } finally {
         if (!cancelled) {
           setIsLoading(false);
@@ -98,7 +137,7 @@ export function useQuiz() {
     return () => {
       cancelled = true;
     };
-  }, [level, topic]);
+  }, [level, topic, includeExpanded, selectionKey]);
 
   const resetRunState = useCallback(() => {
     clearPendingAdvance();
@@ -108,26 +147,36 @@ export function useQuiz() {
     setScore(0);
     setSkipped(0);
     setWrongAttempts(0);
+    setQuestionWrongCount(0);
     setInput("");
     setHintStage(0);
     setTranscript([]);
     setIsAdvancing(false);
   }, [clearPendingAdvance]);
 
-  /////linebreak 2
-  const questionSet = useMemo(() => {
-    return shuffle(dataset[level][topic].questions, `${level}:${topic}:${sessionSeed}`);
-  }, [dataset, level, topic, sessionSeed]);
+  const allTopicQuestions = useMemo(
+    () => shuffle(dataset[level][topic].questions, `${level}:${topic}:${sessionSeed}`),
+    [dataset, level, topic, sessionSeed],
+  );
 
+  const questionSet = useMemo(() => {
+    if (sessionSize === "all") {
+      return allTopicQuestions;
+    }
+    return allTopicQuestions.slice(0, sessionSize);
+  }, [allTopicQuestions, sessionSize]);
+
+  const totalAvailableQuestions = allTopicQuestions.length;
   const totalQuestions = questionSet.length;
   const finished = totalQuestions > 0 && questionIndex >= totalQuestions;
   const currentQuestion = finished ? null : questionSet[questionIndex] ?? null;
   const currentStep = currentQuestion?.steps[stepIndex] ?? null;
   const sessionClockKey = `${level}:${topic}:${sessionSeed}`;
   const questionClockKey = `${level}:${topic}:${sessionSeed}:${questionIndex}`;
-  const questionCursorKey = currentQuestion && currentStep
-    ? `${level}:${topic}:${sessionSeed}:${questionIndex}:${stepIndex}:${currentStep.answer}`
-    : null;
+  const questionCursorKey =
+    currentQuestion && currentStep
+      ? `${level}:${topic}:${sessionSeed}:${questionIndex}:${stepIndex}:${currentStep.answer}`
+      : null;
 
   const hintMessage =
     hintStage === 1
@@ -147,6 +196,7 @@ export function useQuiz() {
         if (mode === "step") {
           setStepIndex((value) => value + 1);
           setHintStage(0);
+          setQuestionWrongCount(0);
           setInput("");
           setIsAdvancing(false);
           return;
@@ -155,6 +205,7 @@ export function useQuiz() {
         setQuestionIndex((value) => value + 1);
         setStepIndex(0);
         setHintStage(0);
+        setQuestionWrongCount(0);
         setInput("");
         setTranscript([]);
         setIsAdvancing(false);
@@ -177,44 +228,70 @@ export function useQuiz() {
     historyRef.current.push(submittedValue);
     historyCursorRef.current = -1;
 
-    const baseLineId = lineIdRef.current;
-    lineIdRef.current += 2;
+    const evaluation = evaluateCommand(submittedValue, currentStep);
+    const nextLines: TerminalLine[] = [];
+    const pushLine = (kind: TerminalLine["kind"], text: string, prompt?: string) => {
+      lineIdRef.current += 1;
+      nextLines.push({ id: lineIdRef.current, kind, text, prompt });
+    };
 
-    if (isAnswerCorrect(submittedValue, currentStep)) {
+    pushLine("command", submittedValue, currentStep.prompt);
+
+    if (evaluation.correct) {
       const isQuestionComplete = stepIndex === currentQuestion.steps.length - 1;
+      const sim = simulateTerminalCommand(submittedValue);
 
-      setTranscript((currentTranscript) => [
-        ...currentTranscript,
-        { id: baseLineId + 1, kind: "command", prompt: currentStep.prompt, text: submittedValue },
-        {
-          id: baseLineId + 2,
-          kind: "output",
-          text: buildSuccessText(stepIndex + 1, currentQuestion.steps.length),
-        },
-      ]);
+      if (sim.recognized && sim.lines.length > 0) {
+        for (const simLine of sim.lines.slice(0, 4)) {
+          pushLine("sim", simLine);
+        }
+      }
 
+      const successNote =
+        evaluation.matchKind === "equivalent"
+          ? evaluation.feedback
+          : buildSuccessText(stepIndex + 1, currentQuestion.steps.length);
+      pushLine("output", successNote);
+
+      setTranscript((currentTranscript) => [...currentTranscript, ...nextLines]);
       setInput("");
 
       if (isQuestionComplete) {
         setScore((currentScore) => currentScore + 1);
+        onQuestionSolved?.(currentQuestion, level, topic);
       }
 
       scheduleAdvance(isQuestionComplete ? "question" : "step");
       return;
     }
 
-    setTranscript((currentTranscript) => [
-      ...currentTranscript,
-      { id: baseLineId + 1, kind: "command", prompt: currentStep.prompt, text: submittedValue },
-      {
-        id: baseLineId + 2,
-        kind: "error",
-        text: "bash: command not found - try again",
-      },
-    ]);
+    pushLine("error", evaluation.feedback);
+    if (evaluation.syntaxHint) {
+      pushLine("hint", evaluation.syntaxHint);
+    }
+
+    setTranscript((currentTranscript) => [...currentTranscript, ...nextLines]);
     setInput("");
     setWrongAttempts((current) => current + 1);
-  }, [currentQuestion, currentStep, input, isAdvancing, scheduleAdvance, stepIndex]);
+
+    const nextWrong = questionWrongCount + 1;
+    setQuestionWrongCount(nextWrong);
+    if (nextWrong === 2) {
+      onFlagForReview?.(currentQuestion, level, topic, "wrong");
+    }
+  }, [
+    currentQuestion,
+    currentStep,
+    input,
+    isAdvancing,
+    level,
+    onFlagForReview,
+    onQuestionSolved,
+    questionWrongCount,
+    scheduleAdvance,
+    stepIndex,
+    topic,
+  ]);
 
   const historyUp = useCallback(() => {
     const history = historyRef.current;
@@ -223,7 +300,8 @@ export function useQuiz() {
       return;
     }
 
-    const nextCursor = historyCursorRef.current === -1 ? history.length - 1 : Math.max(0, historyCursorRef.current - 1);
+    const nextCursor =
+      historyCursorRef.current === -1 ? history.length - 1 : Math.max(0, historyCursorRef.current - 1);
     historyCursorRef.current = nextCursor;
     setInput(history[nextCursor]);
   }, []);
@@ -246,25 +324,26 @@ export function useQuiz() {
   }, []);
 
   const skipQuestion = useCallback(() => {
-    if (!currentStep || isAdvancing) {
+    if (!currentQuestion || !currentStep || isAdvancing) {
       return;
     }
 
-    const lineId = lineIdRef.current + 1;
     lineIdRef.current += 1;
+    const lineId = lineIdRef.current;
 
     setTranscript((currentTranscript) => [
       ...currentTranscript,
       {
         id: lineId,
         kind: "skip",
-        text: `answer: ${currentStep.answer}`,
+        text: `cevap: ${currentStep.answer}`,
       },
     ]);
 
+    onFlagForReview?.(currentQuestion, level, topic, "skipped");
     scheduleAdvance("question");
     setSkipped((current) => current + 1);
-  }, [currentStep, isAdvancing, scheduleAdvance]);
+  }, [currentQuestion, currentStep, isAdvancing, level, onFlagForReview, scheduleAdvance, topic]);
 
   const revealHint = useCallback(() => {
     if (!currentStep) {
@@ -298,20 +377,36 @@ export function useQuiz() {
     [resetRunState],
   );
 
+  const changeSessionSize = useCallback(
+    (nextSize: SessionSize) => {
+      resetRunState();
+      setSessionSizeState(nextSize);
+    },
+    [resetRunState],
+  );
+
+  const toggleIncludeExpanded = useCallback(() => {
+    resetRunState();
+    setIncludeExpandedState((prev) => !prev);
+  }, [resetRunState]);
+
   const restartSession = useCallback(() => {
     resetRunState();
     setSessionSeed((currentSeed) => currentSeed + 1);
   }, [resetRunState]);
 
-  const selectionKey = `${level}:${topic}`;
   const selectionLoaded = loadedTopicKeysRef.current.has(selectionKey);
   const displayLoading = isLoading || (!selectionLoaded && !loadError);
 
   return {
     level,
     topic,
+    sessionSize,
+    includeExpanded,
     setLevel: changeLevel,
     setTopic: changeTopic,
+    setSessionSize: changeSessionSize,
+    toggleIncludeExpanded,
     cycleTopic,
     restartSession,
     input,
@@ -335,6 +430,7 @@ export function useQuiz() {
     skipped,
     wrongAttempts,
     totalQuestions,
+    totalAvailableQuestions,
     progressCurrent: totalQuestions === 0 ? 0 : finished ? totalQuestions : questionIndex + 1,
     questionNumber: questionIndex + 1,
     stepNumber: stepIndex + 1,

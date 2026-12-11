@@ -6,6 +6,7 @@ export const LEVELS = ["junior", "mid", "senior"] as const;
 
 export type QuizLevel = (typeof LEVELS)[number];
 export type QuizQuestionType = "single" | "multi-step";
+export type SessionSize = 10 | 25 | "all";
 
 export interface QuizStep {
   prompt: string;
@@ -32,7 +33,7 @@ export type QuizDataset = Record<QuizLevel, Record<QuizTopic, QuizQuestionFile>>
 
 export interface TerminalLine {
   id: number;
-  kind: "command" | "output" | "error" | "skip";
+  kind: "command" | "output" | "sim" | "hint" | "error" | "skip";
   text: string;
   prompt?: string;
 }

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "bad-release",
+    "title": "Bad Release Rollout",
+    "summary": "Release sonrasi 500 hatalari artti. Log ve config tarafini dogrula.",
+    "commandFlow": [
+      "journalctl -u nginx -n 100",
+      "grep \"error\" /var/log/nginx/error.log | tail -n 20",
+      "nginx -t",
+      "systemctl reload nginx"
+    ],
+    "relatedTags": [
+      "logs",
+      "nginx",
+      "services",
+      "text"
+    ]
+  },
+  {
+    "id": "security-check",
+    "title": "Security Hardening Check",
+    "summary": "SSH key izinleri ve kritik dizin ownership ayarlarini denetle.",
+    "commandFlow": [
+      "ls -l ~/.ssh/id_rsa",
+      "chmod 600 ~/.ssh/id_rsa",
+      "chown -R deploy:deploy /app"
+    ],
+    "relatedTags": [
+      "security",
+      "permissions",
+      "users"
+    ]
+  },
+  {
+    "id": "deploy-sync",
+    "title": "Deploy Sync Validation",
+    "summary": "Yeni release dosyalarini hedef sunucuya gonder ve servis durumunu kontrol et.",
+    "commandFlow": [
+      "rsync -avz /app/ deploy@10.0.0.7:/srv/app/",
+      "systemctl status nginx",
+      "curl -I https://example.com/health"
+    ],
+    "relatedTags": [
+      "deploy",
+      "rsync",
+      "services",
+      "http"
+    ]
+  }
+]

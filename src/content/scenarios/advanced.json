@@ -1,0 +1,112 @@
+[
+  {
+    "id": "dns-instability",
+    "title": "DNS Instability",
+    "summary": "API cagrilarinda aralikli timeout var. DNS cozumleme ve route tarafini kontrol et.",
+    "commandFlow": [
+      "dig +short api.example.com",
+      "ip route get 8.8.8.8",
+      "ss -tnp | grep ESTAB"
+    ],
+    "relatedTags": ["dns", "network", "routing"]
+  },
+  {
+    "id": "memory-pressure",
+    "title": "Memory Pressure",
+    "summary": "Sunucuda OOM alarmlari var. Memory kullanimini ve agir processleri tespit et.",
+    "commandFlow": [
+      "free -h",
+      "ps aux --sort=-%mem | head -5",
+      "journalctl -u myapp -n 200 --no-pager | grep -i error"
+    ],
+    "relatedTags": ["process", "memory", "logs", "debug"]
+  },
+  {
+    "id": "log-bloat-cleanup",
+    "title": "Log Bloat Cleanup",
+    "summary": "Loglar diskte asiri yer kapliyor. Buyuk dosya tespiti ve eski log sikistirma akisi kur.",
+    "commandFlow": [
+      "du -sh /var/log/* | sort -rh | head",
+      "find /var/log -type f -size +100M",
+      "find /var/log -name \"*.log\" -mtime +7 -exec gzip {} \\;"
+    ],
+    "relatedTags": ["disk", "logs", "maintenance"]
+  },
+  {
+    "id": "cron-missed-runs",
+    "title": "Cron Missed Runs",
+    "summary": "Healthcheck calismiyor. Cron kaydini ve script erisilebilirligini dogrula.",
+    "commandFlow": [
+      "crontab -l",
+      "ls -l /usr/local/bin/healthcheck.sh",
+      "tail -n 50 -f /var/log/syslog"
+    ],
+    "relatedTags": ["cron", "automation", "logs", "permissions"]
+  },
+  {
+    "id": "udp-socket-audit",
+    "title": "UDP Socket Audit",
+    "summary": "DNS/DHCP tarafinda servis cevabi yok. Once UDP listener'lari ve route'u dogrula.",
+    "commandFlow": [
+      "ss -ulnp",
+      "dig +short api.example.com",
+      "ip route get 8.8.8.8"
+    ],
+    "relatedTags": ["network", "ports", "dns", "routing"]
+  },
+  {
+    "id": "descriptor-pressure",
+    "title": "Descriptor Pressure",
+    "summary": "Nginx worker'lari fazla dosya tanimlayicisi tutuyor olabilir. FD ve log akisina bak.",
+    "commandFlow": [
+      "lsof -p 1420 | head",
+      "systemctl status nginx",
+      "journalctl -u nginx --since \"1 hour ago\""
+    ],
+    "relatedTags": ["process", "debug", "services", "logs", "nginx"]
+  },
+  {
+    "id": "retention-audit",
+    "title": "Retention Audit",
+    "summary": "Syslog retention akisi belirsiz. Eski loglari, ilk satirlari ve canli akis davranisini birlikte incele.",
+    "commandFlow": [
+      "find /var/log -type f -mtime +30",
+      "head -n 20 /var/log/syslog",
+      "tail -n 50 -f /var/log/syslog"
+    ],
+    "relatedTags": ["logs", "find", "maintenance", "head", "tail"]
+  },
+  {
+    "id": "storage-layout-check",
+    "title": "Storage Layout Check",
+    "summary": "Disk yapisini ve /data mount iliskisini netlestirmen gerekiyor. Aygit, mount ve doluluk tablosunu birlikte oku.",
+    "commandFlow": [
+      "lsblk",
+      "mount | grep /data",
+      "df -h"
+    ],
+    "relatedTags": ["disk", "files", "system", "pipes", "triage"]
+  },
+  {
+    "id": "identity-audit",
+    "title": "Identity Audit",
+    "summary": "Kullanici yetkisi ve hesap kaydi supheli. Aktif kimligi ve deploy kaydini sistem uzerinden dogrula.",
+    "commandFlow": [
+      "id",
+      "getent passwd deploy",
+      "stat /etc/passwd"
+    ],
+    "relatedTags": ["users", "security", "system", "permissions", "debug"]
+  },
+  {
+    "id": "kernel-baseline",
+    "title": "Kernel Baseline",
+    "summary": "Host'un temel sistem profilini hizla cikarman isteniyor. Kernel, IP ve load bilgisini tek akista topla.",
+    "commandFlow": [
+      "uname -r",
+      "hostname -I",
+      "uptime"
+    ],
+    "relatedTags": ["system", "basics", "network", "triage"]
+  }
+]
