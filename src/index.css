@@ -1,16 +1,18 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
   --font-space-grotesk: "Space Grotesk";
-  --font-ibm-plex-mono: "IBM Plex Mono";
-  --background: #070b0d;
-  --foreground: #dce2e6;
-  --panel: #0d1115;
-  --terminal-grid: rgba(94, 234, 212, 0.036);
-  --terminal-green: #9ae6b4;
-  --terminal-green-strong: #34d399;
-  --terminal-muted: #7f8592;
+  --font-jetbrains-mono: "JetBrains Mono", "IBM Plex Mono";
+  --background: #090b10;
+  --foreground: #eef2f9;
+  --panel: #0f131d;
+  --panel-elevated: #121723;
+  --composer: #0a0d15;
+  --accent-sky: #38bdf8;
+  --accent-indigo: #818cf8;
+  --terminal-green: #34d399;
+  --terminal-muted: #7c89a3;
   --terminal-amber: #f5c96c;
 }
 
@@ -18,7 +20,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-space-grotesk);
-  --font-mono: var(--font-ibm-plex-mono);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 * {
@@ -31,101 +33,156 @@ html {
 
 body {
   margin: 0;
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-space-grotesk), sans-serif;
+  font-family: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
   background-image:
-    radial-gradient(circle at top left, rgba(16, 185, 129, 0.16), transparent 20%),
-    radial-gradient(circle at top right, rgba(56, 189, 248, 0.11), transparent 18%),
-    radial-gradient(circle at bottom, rgba(15, 23, 42, 0.28), transparent 30%),
-    linear-gradient(180deg, rgba(11, 15, 18, 0.98), rgba(7, 10, 12, 1));
+    radial-gradient(880px circle at 30% -8%, rgba(99, 102, 241, 0.12), transparent 56%),
+    radial-gradient(760px circle at 82% -4%, rgba(56, 189, 248, 0.09), transparent 54%),
+    linear-gradient(180deg, rgba(11, 14, 21, 0.98), rgba(9, 11, 16, 1));
+  background-attachment: fixed;
 }
 
 code,
 pre,
 .font-mono {
-  font-family: var(--font-ibm-plex-mono), monospace;
+  font-family: var(--font-jetbrains-mono), ui-monospace, Menlo, monospace;
+  font-variant-ligatures: none;
 }
 
 ::selection {
-  background: rgba(34, 197, 94, 0.35);
-  color: #f0fdf4;
+  background: rgba(56, 189, 248, 0.32);
+  color: #f0f9ff;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgba(63, 63, 70, 0.95);
+  background: rgba(148, 163, 184, 0.22);
 }
 
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.backface-hidden {
-  backface-visibility: hidden;
-}
-
-.terminal-cursor {
-  animation: blink 1s step-end infinite;
-}
-
-.terminal-grid {
-  background-image:
-    linear-gradient(rgba(52, 211, 153, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(125, 211, 252, 0.02) 1px, transparent 1px);
-  background-position: center;
-  background-size: 100% 30px, 32px 100%;
-}
-
-.terminal-shell {
-  position: relative;
-}
-
-.terminal-shell::before {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  content: "";
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    inset 0 0 0 1px rgba(16, 185, 129, 0.03),
-    inset 0 -80px 100px rgba(0, 0, 0, 0.22);
-}
-
-.terminal-shell::after {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  content: "";
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.03),
-    transparent 12%,
-    transparent 88%,
-    rgba(16, 185, 129, 0.05)
-  );
-  opacity: 0.9;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.36);
 }
 
 #root {
   min-height: 100vh;
 }
 
-@keyframes blink {
-  50% {
-    opacity: 0;
+/* Elevated Warp-style Focal Command Block */
+.sky-focal-card {
+  background: linear-gradient(180deg, rgba(18, 22, 33, 0.96), rgba(13, 16, 24, 0.99));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 28px 72px -24px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sky-focal-card.is-focused {
+  border-color: rgba(56, 189, 248, 0.52);
+  box-shadow:
+    0 0 0 4px rgba(56, 189, 248, 0.13),
+    0 28px 72px -24px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(56, 189, 248, 0.14);
+}
+
+/* Collapsible Desktop Drawers */
+.cockpit-drawer-left {
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-right: 0 solid rgba(255, 255, 255, 0.07);
+  transition:
+    width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    border-right-width 0.2s ease;
+}
+
+.cockpit-drawer-left.is-open {
+  width: 256px;
+  opacity: 1;
+  pointer-events: auto;
+  border-right-width: 1px;
+}
+
+.cockpit-drawer-right {
+  width: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-left: 0 solid rgba(255, 255, 255, 0.07);
+  transition:
+    width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    border-left-width 0.2s ease;
+}
+
+.cockpit-drawer-right.is-open {
+  width: 316px;
+  opacity: 1;
+  pointer-events: auto;
+  border-left-width: 1px;
+}
+
+@keyframes shakeX {
+  0%,
+  100% {
+    transform: translateX(0);
   }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-shake {
+  animation: shakeX 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 0.2s ease-out both;
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 1.8s ease-in-out infinite;
 }

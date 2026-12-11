@@ -51,12 +51,12 @@ export function ScenariosWorkspace({
   return (
     <div className="mx-auto grid w-full max-w-5xl gap-4 lg:grid-cols-[260px_1fr]">
       {/* Scenario list */}
-      <div className="space-y-2 rounded-2xl border border-white/[0.06] bg-[#0c1115]/90 p-3">
+      <div className="space-y-2 rounded-2xl border border-white/[0.08] bg-[#0e121b]/95 p-3">
         <div className="flex items-center justify-between px-1">
           <span className="font-mono text-[0.68rem] uppercase tracking-wider text-zinc-500">
             Olaylar ({scenarios.length})
           </span>
-          <span className="font-mono text-[0.65rem] text-emerald-400">
+          <span className="font-mono text-[0.65rem] text-sky-300">
             {completedScenarioIds.length}/{scenarios.length}
           </span>
         </div>
@@ -72,7 +72,7 @@ export function ScenariosWorkspace({
                 onClick={() => selectScenario(sc.id)}
                 className={`w-full rounded-lg border px-2.5 py-2 text-left transition-colors ${
                   active
-                    ? "border-emerald-400/30 bg-emerald-400/10 text-zinc-100"
+                    ? "border-sky-400/35 bg-sky-400/12 text-zinc-100"
                     : "border-transparent bg-white/[0.02] text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200"
                 }`}
               >
@@ -88,7 +88,7 @@ export function ScenariosWorkspace({
 
       {/* Scenario detail + live sandbox terminal */}
       <div className="flex flex-col gap-4">
-        <div className="space-y-3 rounded-2xl border border-white/[0.06] bg-[#0c1115]/90 p-5">
+        <div className="space-y-3 rounded-2xl border border-white/[0.08] bg-[#0e121b]/95 p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="font-mono text-[0.65rem] uppercase tracking-wider text-amber-400">
@@ -103,7 +103,7 @@ export function ScenariosWorkspace({
               className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors ${
                 isCompleted
                   ? "border-emerald-400/40 bg-emerald-400/15 text-emerald-200"
-                  : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-emerald-400/30"
+                  : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-sky-400/35"
               }`}
             >
               {isCompleted ? "✓ Cozuldu" : "Cozdum"}
@@ -143,16 +143,16 @@ export function ScenariosWorkspace({
               {activeScenario.commandFlow.slice(0, revealedSteps).map((cmd, idx) => (
                 <div
                   key={`${activeScenario.id}-${idx}`}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-slate-950/60 px-3 py-2 font-mono text-xs"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#0a0d15] px-3 py-2 font-mono text-xs"
                 >
                   <div className="flex items-center gap-2 overflow-x-auto">
                     <span className="text-zinc-600">{idx + 1}.</span>
-                    <code className="text-emerald-300">{cmd}</code>
+                    <code className="text-sky-300">{cmd}</code>
                   </div>
                   <button
                     type="button"
                     onClick={() => runSandboxCommand(cmd)}
-                    className="shrink-0 rounded border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 text-[0.65rem] text-emerald-200 hover:bg-emerald-400/20"
+                    className="shrink-0 rounded border border-sky-400/30 bg-sky-400/12 px-2 py-0.5 text-[0.65rem] text-sky-200 hover:bg-sky-400/20"
                   >
                     Calistir ↵
                   </button>
@@ -163,8 +163,8 @@ export function ScenariosWorkspace({
         </div>
 
         {/* Interactive Sandbox Terminal */}
-        <section className="flex min-h-[18rem] flex-col overflow-hidden rounded-2xl border border-emerald-400/15 bg-[#0b1014]/95">
-          <div className="flex items-center justify-between border-b border-white/[0.06] bg-slate-950/50 px-4 py-2 font-mono text-[0.7rem]">
+        <section className="sky-focal-card flex min-h-[18rem] flex-col overflow-hidden rounded-2xl">
+          <div className="flex items-center justify-between border-b border-white/[0.07] bg-[#0a0d15] px-4 py-2 font-mono text-[0.7rem]">
             <span className="text-zinc-300">Canli Sandbox Terminal (ops@prod)</span>
             <button
               type="button"
@@ -184,7 +184,7 @@ export function ScenariosWorkspace({
                 key={i}
                 className={
                   line.startsWith("ops@prod:~$")
-                    ? "pt-1 text-emerald-300"
+                    ? "pt-1 text-sky-300"
                     : line.startsWith("[termlab]")
                       ? "text-zinc-500"
                       : "text-zinc-300"
@@ -201,17 +201,17 @@ export function ScenariosWorkspace({
               runSandboxCommand(terminalInput);
               setTerminalInput("");
             }}
-            className="border-t border-white/[0.06] bg-slate-950/40 px-4 py-2.5"
+            className="border-t border-white/[0.07] bg-[#0a0d15] px-4 py-3"
           >
             <label className="flex items-center gap-2 font-mono text-xs">
-              <span className="text-emerald-400">ops@prod:~$</span>
+              <span className="text-sky-400">ops@prod:~$</span>
               <input
                 type="text"
                 value={terminalInput}
                 onChange={(e) => setTerminalInput(e.target.value)}
                 spellCheck={false}
                 placeholder="Komut dene (ss -tlnp, df -h, journalctl -u nginx, help...)"
-                className="flex-1 bg-transparent text-zinc-100 outline-none placeholder:text-zinc-600"
+                className="flex-1 bg-transparent text-zinc-100 caret-sky-400 outline-none placeholder:text-zinc-600"
               />
             </label>
           </form>

@@ -96,7 +96,7 @@ export function LearnWorkspace({
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4">
       {/* Sub-navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.06] bg-[#0c1115]/90 px-3.5 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0e121b]/95 px-3.5 py-2.5">
         <div className="flex items-center gap-1 font-mono text-xs">
           {(
             [
@@ -111,7 +111,7 @@ export function LearnWorkspace({
               onClick={() => setSubTab(tab.id)}
               className={`rounded-lg px-3 py-1.5 transition-colors ${
                 subTab === tab.id
-                  ? "bg-emerald-400/15 text-emerald-200 font-medium"
+                  ? "bg-sky-400/15 font-medium text-sky-200"
                   : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200"
               }`}
             >
@@ -130,7 +130,7 @@ export function LearnWorkspace({
       {subTab === "lessons" && activeLesson ? (
         <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
           {/* Lesson list */}
-          <div className="space-y-2.5 rounded-2xl border border-white/[0.06] bg-[#0c1115]/90 p-3">
+          <div className="space-y-2.5 rounded-2xl border border-white/[0.08] bg-[#0e121b]/95 p-3">
             <div className="flex flex-wrap gap-1 font-mono text-[0.68rem]">
               <button
                 type="button"
@@ -147,7 +147,7 @@ export function LearnWorkspace({
                   type="button"
                   onClick={() => setLessonLevel(lv)}
                   className={`rounded-md px-2 py-1 ${
-                    lessonLevel === lv ? "bg-emerald-400/15 text-emerald-200" : "text-zinc-500 hover:text-zinc-300"
+                    lessonLevel === lv ? "bg-sky-400/15 text-sky-200" : "text-zinc-500 hover:text-zinc-300"
                   }`}
                 >
                   {LEARNING_LEVEL_LABELS[lv]}
@@ -166,7 +166,7 @@ export function LearnWorkspace({
                     onClick={() => selectLesson(lesson.id)}
                     className={`w-full rounded-lg border px-2.5 py-2 text-left transition-colors ${
                       isSelected
-                        ? "border-emerald-400/30 bg-emerald-400/10 text-zinc-100"
+                        ? "border-sky-400/35 bg-sky-400/12 text-zinc-100"
                         : "border-transparent bg-white/[0.02] text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200"
                     }`}
                   >
@@ -186,11 +186,11 @@ export function LearnWorkspace({
           </div>
 
           {/* Lesson detail */}
-          <div className="space-y-4 rounded-2xl border border-white/[0.06] bg-[#0c1115]/90 p-5">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.06] pb-4">
+          <div className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#0e121b]/95 p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.07] pb-4">
               <div>
                 <div className="mb-1.5 flex items-center gap-2 font-mono text-[0.68rem] text-zinc-500">
-                  <span className="rounded bg-emerald-400/10 px-2 py-0.5 text-emerald-300">
+                  <span className="rounded bg-sky-400/12 px-2 py-0.5 text-sky-300">
                     {LEARNING_LEVEL_LABELS[activeLesson.level]}
                   </span>
                   <span>{LEARNING_TRACK_LABELS[activeLesson.track]}</span>
@@ -205,7 +205,7 @@ export function LearnWorkspace({
                 className={`rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors ${
                   completedLessonIds.includes(activeLesson.id)
                     ? "border-emerald-400/40 bg-emerald-400/15 text-emerald-200"
-                    : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-emerald-400/30"
+                    : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-sky-400/35"
                 }`}
               >
                 {completedLessonIds.includes(activeLesson.id) ? "✓ Tamamlandi" : "Tamamladim"}
@@ -213,11 +213,11 @@ export function LearnWorkspace({
             </div>
 
             {/* Mental model */}
-            <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.05] p-3.5">
-              <p className="font-mono text-[0.65rem] uppercase tracking-wider text-emerald-400">
+            <div className="rounded-xl border border-sky-400/20 bg-sky-400/[0.06] p-3.5">
+              <p className="font-mono text-[0.65rem] uppercase tracking-wider text-sky-300">
                 Mental Model
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-emerald-100">{activeLesson.mentalModel}</p>
+              <p className="mt-1 text-sm leading-relaxed text-sky-50">{activeLesson.mentalModel}</p>
             </div>
 
             {/* Command examples */}
@@ -232,7 +232,7 @@ export function LearnWorkspace({
                     type="button"
                     onClick={() => handleCopy(cmd, cmd)}
                     title="Kopyalamak icin tikla"
-                    className="group flex items-center gap-2 rounded-lg border border-white/[0.08] bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-emerald-300 hover:border-emerald-400/30"
+                    className="group flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#0a0d15] px-3 py-1.5 font-mono text-xs text-sky-300 hover:border-sky-400/40"
                   >
                     <code>{cmd}</code>
                     <span className="text-[0.6rem] text-zinc-500 group-hover:text-zinc-300">
@@ -245,21 +245,21 @@ export function LearnWorkspace({
 
             {/* When to use & common mistakes */}
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/[0.06] bg-slate-950/40 p-3.5">
+              <div className="rounded-xl border border-white/[0.06] bg-[#0a0d15] p-3.5">
                 <p className="mb-2 font-mono text-[0.68rem] uppercase tracking-wider text-zinc-400">
                   Ne Zaman Kullanilir?
                 </p>
                 <ul className="space-y-1.5 text-sm text-zinc-300">
                   {activeLesson.whenToUse.map((item) => (
                     <li key={item} className="flex gap-2">
-                      <span className="text-emerald-400">•</span>
+                      <span className="text-sky-400">•</span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-white/[0.06] bg-slate-950/40 p-3.5">
+              <div className="rounded-xl border border-white/[0.06] bg-[#0a0d15] p-3.5">
                 <p className="mb-2 font-mono text-[0.68rem] uppercase tracking-wider text-rose-300/80">
                   Sik Yapilan Hatalar
                 </p>
@@ -275,7 +275,7 @@ export function LearnWorkspace({
             </div>
 
             {/* Mini Interactive Check */}
-            <div className="space-y-3 rounded-xl border border-white/[0.08] bg-slate-950/60 p-4">
+            <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0a0d15] p-4">
               <p className="font-mono text-[0.68rem] uppercase tracking-wider text-sky-300">
                 Hizli Pekiştirme
               </p>
@@ -340,11 +340,11 @@ export function LearnWorkspace({
                     onChange={(e) => setGuidedInput(e.target.value)}
                     placeholder="Komutu yaz..."
                     spellCheck={false}
-                    className="flex-1 rounded-lg border border-white/10 bg-black/30 px-3 py-1.5 font-mono text-xs text-zinc-100 outline-none focus:border-emerald-400/40"
+                    className="flex-1 rounded-lg border border-white/10 bg-[#0a0d15] px-3 py-1.5 font-mono text-xs text-zinc-100 outline-none focus:border-sky-400/50"
                   />
                   <button
                     type="submit"
-                    className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 py-1.5 font-mono text-xs text-emerald-200 hover:bg-emerald-400/20"
+                    className="rounded-lg border border-sky-400/35 bg-sky-400/15 px-3 py-1.5 font-mono text-xs text-sky-200 hover:bg-sky-400/25"
                   >
                     Kontrol Et
                   </button>
@@ -367,7 +367,7 @@ export function LearnWorkspace({
       {/* TAB 2: COMMAND REFERENCES */}
       {subTab === "references" ? (
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.06] bg-[#0c1115]/90 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0e121b]/95 p-3">
             <div className="flex flex-wrap gap-1 font-mono text-xs">
               {categories.map((cat) => (
                 <button
@@ -376,7 +376,7 @@ export function LearnWorkspace({
                   onClick={() => setRefCategory(cat)}
                   className={`rounded-md px-2.5 py-1 transition-colors ${
                     refCategory === cat
-                      ? "bg-emerald-400/15 text-emerald-200"
+                      ? "bg-sky-400/15 text-sky-200"
                       : "text-zinc-500 hover:text-zinc-200"
                   }`}
                 >
@@ -389,7 +389,7 @@ export function LearnWorkspace({
               value={refQuery}
               onChange={(e) => setRefQuery(e.target.value)}
               placeholder="Komut veya aciklama ara..."
-              className="w-full rounded-lg border border-white/10 bg-slate-950/70 px-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-600 outline-none focus:border-emerald-400/40 sm:w-64"
+              className="w-full rounded-lg border border-white/10 bg-[#0a0d15] px-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-600 outline-none focus:border-sky-400/45 sm:w-64"
             />
           </div>
 
@@ -397,11 +397,11 @@ export function LearnWorkspace({
             {filteredRefs.map((ref) => (
               <div
                 key={ref.id}
-                className="flex flex-col justify-between rounded-xl border border-white/[0.06] bg-[#0c1115]/90 p-3.5"
+                className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0e121b]/95 p-3.5"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <code className="font-mono text-sm font-medium text-emerald-300">{ref.command}</code>
+                    <code className="font-mono text-sm font-medium text-sky-300">{ref.command}</code>
                     <button
                       type="button"
                       onClick={() => handleCopy(ref.id, ref.command)}
@@ -447,7 +447,7 @@ export function LearnWorkspace({
                   setCardIndex(0);
                   setFlipped(false);
                 }}
-                className="accent-emerald-400"
+                className="accent-sky-400"
               />
               <span>Sadece bilmediklerim</span>
             </label>
@@ -458,13 +458,13 @@ export function LearnWorkspace({
               <button
                 type="button"
                 onClick={() => setFlipped((f) => !f)}
-                className="flex min-h-[15rem] w-full flex-col items-center justify-center rounded-2xl border border-emerald-400/20 bg-[#0c1115]/95 p-8 text-center transition-colors hover:border-emerald-400/35"
+                className="sky-focal-card flex min-h-[15rem] w-full flex-col items-center justify-center rounded-2xl p-8 text-center transition-colors hover:border-sky-400/40"
               >
                 <span className="mb-3 font-mono text-[0.65rem] uppercase tracking-widest text-zinc-500">
                   {flipped ? "Cevap (cevirmek icin tikla)" : "Soru (cevabi gormek icin tikla)"}
                 </span>
                 {flipped ? (
-                  <code className="font-mono text-lg text-emerald-300">{currentCard.back}</code>
+                  <code className="font-mono text-lg text-sky-300">{currentCard.back}</code>
                 ) : (
                   <p className="text-lg font-medium leading-relaxed text-zinc-100">{currentCard.front}</p>
                 )}
@@ -488,7 +488,7 @@ export function LearnWorkspace({
                   className={`rounded-lg border px-3.5 py-2 transition-colors ${
                     masteredFlashcardIds.includes(currentCard.id)
                       ? "border-emerald-400/40 bg-emerald-400/15 text-emerald-200"
-                      : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-emerald-400/30"
+                      : "border-white/10 bg-white/[0.03] text-zinc-300 hover:border-sky-400/35"
                   }`}
                 >
                   {masteredFlashcardIds.includes(currentCard.id) ? "✓ Biliyorum" : "Biliyorum olarak isaretle"}
@@ -507,7 +507,7 @@ export function LearnWorkspace({
               </div>
             </>
           ) : (
-            <div className="rounded-2xl border border-emerald-400/20 bg-[#0c1115]/90 p-8 text-center">
+            <div className="sky-focal-card rounded-2xl p-8 text-center">
               <p className="text-base text-emerald-200">Tum kartlari biliyorum olarak isaretledin!</p>
               <button
                 type="button"

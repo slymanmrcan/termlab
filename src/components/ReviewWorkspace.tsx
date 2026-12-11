@@ -29,8 +29,8 @@ export function ReviewWorkspace({
 
   if (items.length === 0) {
     return (
-      <div className="mx-auto flex max-w-xl flex-col items-center justify-center rounded-2xl border border-white/[0.06] bg-[#0c1115]/90 p-10 text-center">
-        <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">Liste Temiz</p>
+      <div className="sky-focal-card mx-auto flex max-w-xl flex-col items-center justify-center rounded-2xl p-10 text-center">
+        <p className="font-mono text-xs uppercase tracking-widest text-sky-400">Liste Temiz</p>
         <h2 className="mt-2 text-lg font-semibold text-zinc-100">Tekrar edilecek komut yok</h2>
         <p className="mt-1.5 text-sm text-zinc-400">
           Pratik yaparken cevabina baktigin, gectigin veya yildizladigin komutlar otomatik olarak burada birikir.
@@ -38,7 +38,7 @@ export function ReviewWorkspace({
         <button
           type="button"
           onClick={onGoToPractice}
-          className="mt-4 rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 font-mono text-xs text-emerald-200 hover:bg-emerald-400/20"
+          className="mt-4 rounded-xl bg-sky-400 px-4 py-2 font-mono text-xs font-semibold text-slate-950 hover:opacity-90"
         >
           Pratige Don
         </button>
@@ -48,7 +48,7 @@ export function ReviewWorkspace({
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-3">
-      <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-[#0c1115]/90 px-4 py-2.5">
+      <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0e121b]/95 px-4 py-2.5">
         <div>
           <h2 className="text-sm font-semibold text-zinc-100">
             Tekrar Listem ({items.length})
@@ -75,12 +75,12 @@ export function ReviewWorkspace({
           return (
             <div
               key={item.id}
-              className="space-y-3 rounded-xl border border-white/[0.06] bg-[#0c1115]/90 p-4"
+              className="space-y-3 rounded-xl border border-white/[0.08] bg-[#0e121b]/95 p-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-1.5 font-mono text-[0.65rem]">
-                    <span className="rounded bg-emerald-400/10 px-2 py-0.5 text-emerald-300">
+                    <span className="rounded bg-sky-400/12 px-2 py-0.5 text-sky-300">
                       {TOPIC_LABELS[item.topic]}
                     </span>
                     <span className="rounded bg-white/[0.05] px-2 py-0.5 text-zinc-400">
@@ -99,14 +99,14 @@ export function ReviewWorkspace({
                     onClick={() =>
                       setRevealedIds((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
                     }
-                    className="rounded-md border border-white/10 px-2.5 py-1 text-zinc-300 hover:border-emerald-400/30"
+                    className="rounded-md border border-white/10 px-2.5 py-1 text-zinc-300 hover:border-sky-400/35"
                   >
                     {isShown ? "Gizle" : "Cevap"}
                   </button>
                   <button
                     type="button"
                     onClick={() => onRemoveItem(item.id)}
-                    className="rounded-md border border-white/10 px-2.5 py-1 text-zinc-400 hover:border-emerald-400/30 hover:text-emerald-200"
+                    className="rounded-md border border-white/10 px-2.5 py-1 text-zinc-400 hover:border-sky-400/35 hover:text-emerald-200"
                   >
                     Ogrendim ✓
                   </button>
@@ -139,11 +139,11 @@ export function ReviewWorkspace({
                   }
                   spellCheck={false}
                   placeholder="Hatirladigin komutu yazip test et..."
-                  className="flex-1 rounded-lg border border-white/[0.08] bg-slate-950/60 px-3 py-1.5 font-mono text-xs text-zinc-100 outline-none focus:border-emerald-400/40"
+                  className="flex-1 rounded-lg border border-white/[0.08] bg-[#0a0d15] px-3 py-1.5 font-mono text-xs text-zinc-100 caret-sky-400 outline-none focus:border-sky-400/45"
                 />
                 <button
                   type="submit"
-                  className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-zinc-200 hover:border-emerald-400/30"
+                  className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-zinc-200 hover:border-sky-400/35"
                 >
                   Dene
                 </button>
