@@ -111,6 +111,182 @@
           "hint_partial": "seq 1 5 | ..."
         }
       ]
+    },
+    {
+      "id": "msh-031",
+      "type": "single",
+      "scenario": "Standart çıktıyı hem ekranda göster hem de `build.log` dosyasına yaz.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "./build.sh | tee build.log",
+          "accepted_answers": [
+            "./build.sh | tee build.log"
+          ],
+          "hint_text": "Akışı ikiye bölüp hem terminale hem dosyaya yazmak için `tee` kullan.",
+          "hint_partial": "./build.sh | tee ...",
+          "explanation": "`tee` pipe üzerinden gelen çıktıyı hem `stdout`'a basar hem belirtilen dosyaya kaydeder."
+        }
+      ]
+    },
+    {
+      "id": "msh-032",
+      "type": "single",
+      "scenario": "`./healthcheck.sh` çıktısını hem terminale yaz hem de mevcut `health.log` dosyasının sonuna ekle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "./healthcheck.sh | tee -a health.log",
+          "accepted_answers": [
+            "./healthcheck.sh | tee -a health.log",
+            "./healthcheck.sh | tee --append health.log"
+          ],
+          "hint_text": "Dosyayı ezmeden sonuna eklemek için `tee` komutuna `-a` bayrağını ver.",
+          "hint_partial": "./healthcheck.sh | tee ...",
+          "explanation": "`tee -a` önceki kayıtları silmeden yeni çıktıyı log dosyasının sonuna ekler."
+        }
+      ]
+    },
+    {
+      "id": "msh-033",
+      "type": "single",
+      "scenario": "Geçerli oturumdaki `DEBUG_MODE` ortam değişkenini tamamen kaldır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "unset DEBUG_MODE",
+          "accepted_answers": [
+            "unset DEBUG_MODE"
+          ],
+          "hint_text": "Bir kabuk veya ortam değişkenini silmek için `unset` yerleşik komutunu kullan.",
+          "hint_partial": "unset ...",
+          "explanation": "`unset` değişkeni ortamdan tamamen kaldırır; boş değere eşitlemekten farklı olarak tanımsız duruma getirir."
+        }
+      ]
+    },
+    {
+      "id": "msh-034",
+      "type": "single",
+      "scenario": "Aktif kabukta dışa aktarılmış (`export` edilmiş) tüm ortam değişkenlerini sıralı listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "printenv | sort",
+          "accepted_answers": [
+            "printenv | sort",
+            "env | sort"
+          ],
+          "hint_text": "Ortam değişkenlerini yazdırmak için `printenv` veya `env` çıktısını `sort` ile sırala.",
+          "hint_partial": "printenv | ...",
+          "explanation": "`printenv | sort` mevcut süreçteki tüm ortam değişkenlerini alfabetik sırada incelemeyi kolaylaştırır."
+        }
+      ]
+    },
+    {
+      "id": "msh-035",
+      "type": "single",
+      "scenario": "Tanımlı `ll` alias'ını geçerli oturumdan kaldır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "unalias ll",
+          "accepted_answers": [
+            "unalias ll"
+          ],
+          "hint_text": "Bir alias tanımını iptal etmek için `unalias` kullan.",
+          "hint_partial": "unalias ...",
+          "explanation": "`unalias` geçerli kabuk oturumundaki takma ad tanımını kaldırır."
+        }
+      ]
+    },
+    {
+      "id": "msh-036",
+      "type": "single",
+      "scenario": "`cd` komutunun yerleşik (builtin), alias veya harici ikili olup olmadığını sorgula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "type cd",
+          "accepted_answers": [
+            "type cd",
+            "type -a cd"
+          ],
+          "hint_text": "Bir komutun kabuk tarafından nasıl çözümlendiğini görmek için `type` kullan.",
+          "hint_partial": "type ...",
+          "explanation": "`type` bir adın shell builtin, fonksiyon, alias veya disk üzerindeki hangi ikili olduğunu net gösterir."
+        }
+      ]
+    },
+    {
+      "id": "msh-037",
+      "type": "single",
+      "scenario": "`./sync.sh` komutunu hem `stdout` hem `stderr` çıktısını bastırarak sessizce çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "./sync.sh >/dev/null 2>&1",
+          "accepted_answers": [
+            "./sync.sh >/dev/null 2>&1",
+            "./sync.sh &> /dev/null",
+            "./sync.sh &>/dev/null"
+          ],
+          "hint_text": "Standart çıktıyı `/dev/null` hedefine, hata akışını da `2>&1` ile aynı yere yönlendir.",
+          "hint_partial": "./sync.sh >/dev/null ...",
+          "explanation": "`>/dev/null 2>&1` tüm standart ve hata çıktısını atar; özellikle cron görevlerinde sessiz çalışma için kullanılır."
+        }
+      ]
+    },
+    {
+      "id": "msh-038",
+      "type": "single",
+      "scenario": "`backup.sh` komutunu yalnızca `build.sh` başarılı olursa (`&&`) çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "./build.sh && ./backup.sh",
+          "accepted_answers": [
+            "./build.sh && ./backup.sh"
+          ],
+          "hint_text": "İlk komutun 0 çıkış koduna bağlı zincirleme için `&&` operatörünü kullan.",
+          "hint_partial": "./build.sh && ...",
+          "explanation": "`&&` operatörü soldaki komut 0 çıkış kodu döndürdüğünde sağdaki komutu çalıştırır; hata halinde zinciri durdurur."
+        }
+      ]
+    },
+    {
+      "id": "msh-039",
+      "type": "single",
+      "scenario": "`release-2026` dizini altında tek komutla `bin`, `conf` ve `logs` alt klasörlerini brace expansion ile oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "mkdir -p release-2026/{bin,conf,logs}",
+          "accepted_answers": [
+            "mkdir -p release-2026/{bin,conf,logs}"
+          ],
+          "hint_text": "Süslü parantez genişletmesi `{a,b,c}` ve `mkdir -p` kullan.",
+          "hint_partial": "mkdir -p release-2026/...",
+          "explanation": "Brace expansion `{bin,conf,logs}` kabuk tarafından üç ayrı yol argümanına açılarak tek seferde dizin ağacı kurar."
+        }
+      ]
+    },
+    {
+      "id": "msh-040",
+      "type": "single",
+      "scenario": "`backup.sh` işlemini oturum kapansa bile arka planda çalışmaya devam edecek şekilde `nohup` ile başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "nohup ./backup.sh &",
+          "accepted_answers": [
+            "nohup ./backup.sh &",
+            "nohup ./backup.sh >/dev/null 2>&1 &"
+          ],
+          "hint_text": "SIGHUP sinyalini yok saymak için `nohup` ve arka plan için `&` kullan.",
+          "hint_partial": "nohup ./backup.sh ...",
+          "explanation": "`nohup` SSH oturumu kapandığında gelen SIGHUP sinyalini engeller; `&` süreci arka plana alır."
+        }
+      ]
     }
   ]
 }

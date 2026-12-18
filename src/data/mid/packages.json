@@ -105,6 +105,187 @@
           "hint_partial": "dnf install ..."
         }
       ]
+    },
+    {
+      "id": "mpkg-031",
+      "type": "single",
+      "scenario": "Ubuntu/Debian sisteminde artık hiçbir paketin bağımlı olmadığı gereksiz paketleri temizle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "apt autoremove -y",
+          "accepted_answers": [
+            "apt autoremove -y",
+            "sudo apt autoremove -y",
+            "apt-get autoremove -y"
+          ],
+          "hint_text": "Yetim bağımlılıkları kaldırmak için `apt autoremove` kullan.",
+          "hint_partial": "apt autoremove ...",
+          "explanation": "`apt autoremove` kaldırılan yazılımlardan geriye kalan kullanılmayan bağımlılıkları temizleyerek disk alanı açar."
+        }
+      ]
+    },
+    {
+      "id": "mpkg-032",
+      "type": "single",
+      "scenario": "`/usr/bin/jq` dosyasının hangi Debian/Ubuntu paketinden geldiğini bul.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "dpkg -S /usr/bin/jq",
+          "accepted_answers": [
+            "dpkg -S /usr/bin/jq",
+            "dpkg --search /usr/bin/jq"
+          ],
+          "hint_text": "Dosyadan paket adına ters arama için `dpkg -S` kullan.",
+          "hint_partial": "dpkg -S ...",
+          "explanation": "`dpkg -S` bir dosyanın veya ikilinin hangi kurulu paket tarafından sağlandığını gösterir."
+        }
+      ]
+    },
+    {
+      "id": "mpkg-033",
+      "type": "single",
+      "scenario": "Debian/Ubuntu sisteminde güncellenebilir paketlerin listesini yükseltme yapmadan görüntüle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "apt list --upgradable",
+          "accepted_answers": [
+            "apt list --upgradable"
+          ],
+          "hint_text": "`apt list` komutunu `--upgradable` filtresiyle çalıştır.",
+          "hint_partial": "apt list ...",
+          "explanation": "`apt list --upgradable` bakım penceresi öncesi hangi paketlerin yeni sürüme geçeceğini önceden incelemeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mpkg-034",
+      "type": "single",
+      "scenario": "`nginx` paketini yapılandırma dosyalarıyla birlikte tamamen sistemden sil (`purge`).",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "apt purge nginx",
+          "accepted_answers": [
+            "apt purge nginx",
+            "sudo apt purge nginx",
+            "apt-get purge nginx"
+          ],
+          "hint_text": "Config dosyalarını da kaldırmak için `remove` yerine `purge` alt komutunu kullan.",
+          "hint_partial": "apt purge ...",
+          "explanation": "`apt remove` `/etc/nginx` gibi yapılandırmaları bırakır; `apt purge` ise paketle birlikte yapılandırma dosyalarını da temizler."
+        }
+      ]
+    },
+    {
+      "id": "mpkg-035",
+      "type": "single",
+      "scenario": "`curl` paketinin bağımlı olduğu paket listesini `apt-cache` ile görüntüle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "apt-cache depends curl",
+          "accepted_answers": [
+            "apt-cache depends curl"
+          ],
+          "hint_text": "Paket bağımlılık ağacı için `apt-cache depends` kullan.",
+          "hint_partial": "apt-cache depends ...",
+          "explanation": "`apt-cache depends` bir paketin kurulumda ihtiyaç duyduğu kütüphane ve önerilen paketleri listeler."
+        }
+      ]
+    },
+    {
+      "id": "mpkg-036",
+      "type": "single",
+      "scenario": "`libssl3` paketine hangi diğer paketlerin bağımlı olduğunu ters yönde (`rdepends`) kontrol et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "apt-cache rdepends --installed libssl3",
+          "accepted_answers": [
+            "apt-cache rdepends --installed libssl3",
+            "apt-cache rdepends libssl3"
+          ],
+          "hint_text": "Ters bağımlılık sorgusu için `apt-cache rdepends` kullan.",
+          "hint_partial": "apt-cache rdepends ...",
+          "explanation": "`rdepends` bir kütüphaneyi kaldırmadan veya güncellemeden önce hangi kurulu paketlerin etkileneceğini gösterir."
+        }
+      ]
+    },
+    {
+      "id": "mpkg-037",
+      "type": "single",
+      "scenario": "APT önbelleğindeki indirilen `.deb` arşivlerini silerek `/var/cache/apt/archives` alanını boşalt.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "apt clean",
+          "accepted_answers": [
+            "apt clean",
+            "sudo apt clean",
+            "apt-get clean"
+          ],
+          "hint_text": "İndirilen paket önbelleğini temizlemek için `apt` ile `clean` alt komutunu kullan.",
+          "hint_partial": "apt cl...",
+          "explanation": "`apt clean` önbellekteki tüm `.deb` dosyalarını siler; özellikle Docker imaj boyutunu küçültmede ve disk doluluğunda kullanılır."
+        }
+      ]
+    },
+    {
+      "id": "mpkg-038",
+      "type": "single",
+      "scenario": "RHEL/Rocky sisteminde etkin paket depolarını (`repolist`) listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "dnf repolist",
+          "accepted_answers": [
+            "dnf repolist",
+            "dnf repolist enabled"
+          ],
+          "hint_text": "Etkin DNF kaynak depoları için `repolist` alt komutunu kullan.",
+          "hint_partial": "dnf repo...",
+          "explanation": "`dnf repolist` sistemde aktif repo ID'lerini ve isimlerini göstererek paket bulunamama sorunlarını teşhis etmeyi sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mpkg-039",
+      "type": "single",
+      "scenario": "DNF işlem önbelleğini ve meta verilerini tamamen temizle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "dnf clean all",
+          "accepted_answers": [
+            "dnf clean all",
+            "sudo dnf clean all"
+          ],
+          "hint_text": "Tüm DNF önbelleğini sıfırlamak için `clean all` kullan.",
+          "hint_partial": "dnf clean ...",
+          "explanation": "`dnf clean all` bozuk repo meta verilerini veya eski paket önbelleğini temizleyerek taze senkronizasyon sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mpkg-040",
+      "type": "single",
+      "scenario": "Debian/Ubuntu sisteminde kurulu tüm paketlerin özet listesini `dpkg -l` ile `nginx` için filtrele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "dpkg -l | grep nginx",
+          "accepted_answers": [
+            "dpkg -l | grep nginx",
+            "dpkg -l '*nginx*'"
+          ],
+          "hint_text": "Kurulu paket tablosu için `dpkg -l` çıktısını `grep` ile süz.",
+          "hint_partial": "dpkg -l ...",
+          "explanation": "`dpkg -l` paket durumunu (`ii` kurulu, `rc` config kalmış) ve tam sürüm numarasını gösterir."
+        }
+      ]
     }
   ]
 }

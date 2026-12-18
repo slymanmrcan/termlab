@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { normalizeAnswer } from "./quizUtils";
-import type { QuizQuestionFile } from "../types/quiz";
+import { commandReferences, flashcards, lessons, scenarios, TOPIC_RELATED_TAGS } from "../content";
+import { evaluateCommand, normalizeAnswer } from "./quizUtils";
+import { simulateTerminalCommand } from "./terminalSimulator";
+import { TOPICS, type QuizQuestionFile } from "../types/quiz";
 
 const quizFiles = import.meta.glob<QuizQuestionFile>("../data/**/*.json", {
   eager: true,
@@ -145,5 +147,218 @@ describe("quiz data integrity", () => {
 
     expect(bad).toEqual([]);
     expect(badText).toEqual([]);
+  });
+
+  it("keeps optional step explanations non-empty when present", () => {
+    const invalid = allSteps
+      .filter(({ step }) => step.explanation !== undefined && step.explanation.trim().length === 0)
+      .map(({ id }) => id);
+    expect(invalid).toEqual([]);
+  });
+
+  it("has no synthetic repeated numeric ID suffixes (e.g. cache-202-202-202)", () => {
+    // Matches repeated numeric suffixes like -202-202, -13-13, -6-6 while allowing semver like -1.0.0
+    const repeatedNumericSuffix = /(?<=[A-Za-z])(?:-(?!\d+\.\d)\d+){2,}(?!\d)/;
+    const expandedThreeDigitArtifact =
+      /(?<![A-Za-z0-9_-])(?:cache|queue|db|bastion|inventory|proxy|worker|web|redis|vault|app|site|prod|payments|postgres|traefik|haproxy|nginx|job|stage|dev|api|monitoring|ops|requirements|prometheus)-[23]\d{2}(?![\dA-Za-z_])/;
+
+    const repeatedHits: string[] = [];
+    const expandedHits: string[] = [];
+
+    for (const { path, question } of allQuestions) {
+      const fields = [
+        question.scenario,
+        ...question.steps.flatMap((step) => [
+          step.answer,
+          step.hint_text,
+          step.hint_partial,
+          step.explanation ?? "",
+          ...(step.accepted_answers ?? []),
+        ]),
+      ];
+      if (fields.some((value) => repeatedNumericSuffix.test(value))) {
+        repeatedHits.push(question.id);
+      }
+      if (path.endsWith("-expanded.json") && fields.some((value) => expandedThreeDigitArtifact.test(value))) {
+        expandedHits.push(question.id);
+      }
+    }
+
+    expect(repeatedHits).toEqual([]);
+    expect(expandedHits).toEqual([]);
+  });
+
+  it("has no mechanical template prefixes in quiz scenarios", () => {
+    const mechanicalPrefix =
+      /^(?:Incident sonras[ıi]nda|Troubleshooting s[ıi]ras[ıi]nda|Audit s[ıi]ras[ıi]nda|On-call g[öo]revinde|Release kontrol[üu]nde|Bak[ıi]m penceresinde|Ops handover'da|Deploy [öo]ncesi|Kesinti sonras[ıi]nda|Gece vardiyas[ıi]nda|Kesinti incelemesinde|Runbook ad[ıi]m[ıi]nda|Deploy sonras[ıi]|Yeni a[çc][ıi]lan hostta|Operasyon kontrol[üu]nde|Bak[ıi]m [öo]ncesi|Kesinti sonras[ıi]|Incident triaj[ıi]nda),?\s+/i;
+
+    const hits = allQuestions
+      .filter(({ question }) => mechanicalPrefix.test(question.scenario.trim()))
+      .map(({ question }) => question.id);
+
+    expect(hits).toEqual([]);
+  });
+});
+
+describe("command references integrity", () => {
+  it("uses unique IDs and valid non-empty fields for all command references", () => {
+    const seen = new Set<string>();
+    const duplicates: string[] = [];
+    const malformed: string[] = [];
+
+    for (const ref of commandReferences) {
+      if (seen.has(ref.id)) {
+        duplicates.push(ref.id);
+      } else {
+        seen.add(ref.id);
+      }
+      if (
+        !ref.id.trim() ||
+        !ref.command.trim() ||
+        !ref.category.trim() ||
+        !ref.purpose.trim() ||
+        !Array.isArray(ref.params) ||
+        ref.params.length === 0 ||
+        !Array.isArray(ref.tags) ||
+        ref.tags.length === 0
+      ) {
+        malformed.push(ref.id || "<missing-id>");
+      }
+    }
+
+    expect(duplicates).toEqual([]);
+    expect(malformed).toEqual([]);
+  });
+
+  it("covers all 26 topics in TOPIC_RELATED_TAGS with at least 3 matching references each", () => {
+    const missingTopics: string[] = [];
+    const underCovered: string[] = [];
+
+    for (const topic of TOPICS) {
+      const tags = TOPIC_RELATED_TAGS[topic];
+      if (!tags || tags.length === 0) {
+        missingTopics.push(topic);
+        continue;
+      }
+      const matched = commandReferences.filter((ref) =>
+        ref.tags.some((tag) => tags.includes(tag)),
+      );
+      if (matched.length < 3) {
+        underCovered.push(`${topic} (${matched.length})`);
+      }
+    }
+
+    expect(missingTopics).toEqual([]);
+    expect(underCovered).toEqual([]);
+  });
+});
+
+describe("lessons integrity", () => {
+  it("uses unique lesson IDs and valid interactive practice fields", () => {
+    const seen = new Set<string>();
+    const duplicates: string[] = [];
+    const invalid: string[] = [];
+
+    for (const lesson of lessons) {
+      if (seen.has(lesson.id)) {
+        duplicates.push(lesson.id);
+      } else {
+        seen.add(lesson.id);
+      }
+
+      const recognizeValid = lesson.practice.recognizeOptions.includes(lesson.practice.recognizeAnswer);
+      const guidedValid = evaluateCommand(lesson.practice.guidedAnswer, {
+        answer: lesson.practice.guidedAnswer,
+      }).correct;
+
+      if (
+        !lesson.title.trim() ||
+        !lesson.mentalModel.trim() ||
+        lesson.whenToUse.length === 0 ||
+        lesson.commandExamples.length === 0 ||
+        lesson.commonMistakes.length === 0 ||
+        lesson.takeaways.length === 0 ||
+        !recognizeValid ||
+        !guidedValid
+      ) {
+        invalid.push(lesson.id);
+      }
+    }
+
+    expect(duplicates).toEqual([]);
+    expect(invalid).toEqual([]);
+  });
+});
+
+describe("scenarios integrity", () => {
+  it("uses unique scenario IDs, valid fields, and simulator-supported command flows", () => {
+    const seen = new Set<string>();
+    const duplicates: string[] = [];
+    const malformed: string[] = [];
+    const unrecognizedCommands: string[] = [];
+
+    expect(scenarios.length).toBeGreaterThanOrEqual(26);
+
+    for (const scenario of scenarios) {
+      if (seen.has(scenario.id)) {
+        duplicates.push(scenario.id);
+      } else {
+        seen.add(scenario.id);
+      }
+
+      if (
+        !scenario.id.trim() ||
+        !scenario.title.trim() ||
+        !scenario.summary.trim() ||
+        !Array.isArray(scenario.commandFlow) ||
+        scenario.commandFlow.length === 0 ||
+        !Array.isArray(scenario.relatedTags) ||
+        scenario.relatedTags.length === 0
+      ) {
+        malformed.push(scenario.id || "<missing-id>");
+      }
+
+      for (const cmd of scenario.commandFlow) {
+        const result = simulateTerminalCommand(cmd);
+        if (!result.recognized || result.lines.length === 0) {
+          unrecognizedCommands.push(`${scenario.id}: ${cmd}`);
+        }
+      }
+    }
+
+    expect(duplicates).toEqual([]);
+    expect(malformed).toEqual([]);
+    expect(unrecognizedCommands).toEqual([]);
+  });
+});
+
+describe("flashcards integrity", () => {
+  it("uses unique flashcard IDs and valid non-empty fields", () => {
+    const seen = new Set<string>();
+    const duplicates: string[] = [];
+    const malformed: string[] = [];
+
+    expect(flashcards.length).toBeGreaterThanOrEqual(100);
+
+    for (const card of flashcards) {
+      if (seen.has(card.id)) {
+        duplicates.push(card.id);
+      } else {
+        seen.add(card.id);
+      }
+
+      if (
+        !card.id.trim() ||
+        !card.front.trim() ||
+        !card.back.trim() ||
+        !Array.isArray(card.tags) ||
+        card.tags.length === 0
+      ) {
+        malformed.push(card.id || "<missing-id>");
+      }
+    }
+
+    expect(duplicates).toEqual([]);
+    expect(malformed).toEqual([]);
   });
 });

@@ -31,18 +31,18 @@
     {
       "id": "smon-003",
       "type": "multi-step",
-      "scenario": "Kernel seviyesinde hotspot bulmak icin 10 saniyelik perf orneklemesi al, sonra stdio raporu ozetle.",
+      "scenario": "Kernel seviyesinde hotspot bulmak için 10 saniyelik perf orneklemesi al, sonra stdio raporu özetle.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "perf record -F 99 -a -g -- sleep 10",
-          "hint_text": "System-wide sample toplamak icin `perf ...` kullan.",
+          "hint_text": "System-wide sample toplamak için `perf ...` kullan.",
           "hint_partial": "perf record -F 99 -a -g -- ..."
         },
         {
           "prompt": "$ ",
           "answer": "perf report --stdio | head -40",
-          "hint_text": "Interaktif ekran yerine metin raporu icin `perf report --stdio` kullan.",
+          "hint_text": "Interaktif ekran yerine metin raporu için `perf report --stdio` kullan.",
           "hint_partial": "perf report --stdio ..."
         }
       ]
@@ -122,6 +122,167 @@
           "answer": "perf stat ls",
           "hint_text": "`perf stat` bir komutun sayac özetini verir.",
           "hint_partial": "perf stat ..."
+        }
+      ]
+    },
+    {
+      "id": "smon-031",
+      "type": "single",
+      "scenario": "Çekirdek PSI (Pressure Stall Information) CPU baskı metriklerini doğrudan `/proc` altından oku.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "cat /proc/pressure/cpu",
+          "accepted_answers": [
+            "cat /proc/pressure/cpu"
+          ],
+          "hint_text": "CPU kaynak bekleme yüzdelerini görmek için `/proc/pressure/cpu` dosyasını oku.",
+          "hint_partial": "cat /proc/pressure/...",
+          "explanation": "PSI metrikleri (`some avg10/60/300`) klasik load average'dan daha net biçimde süreçlerin CPU bekleyerek zaman kaybettiğini gösterir."
+        }
+      ]
+    },
+    {
+      "id": "smon-032",
+      "type": "single",
+      "scenario": "Disk I/O baskı (`PSI`) göstergelerini `/proc/pressure/io` dosyasından oku.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "cat /proc/pressure/io",
+          "accepted_answers": [
+            "cat /proc/pressure/io"
+          ],
+          "hint_text": "I/O darboğaz basıncını görmek için `/proc/pressure/io` dosyasını yazdır.",
+          "hint_partial": "cat /proc/pressure/...",
+          "explanation": "`/proc/pressure/io` disk beklemesi nedeniyle duraksayan görevlerin oranını 10s/60s/300s pencerelerinde raporlar."
+        }
+      ]
+    },
+    {
+      "id": "smon-033",
+      "type": "single",
+      "scenario": "Çalışan `4242` PID'li sürecin sistem çağrılarını özet istatistik (çağrı sayısı ve süre yüzdesi) olarak izle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "strace -c -p 4242",
+          "accepted_answers": [
+            "strace -c -p 4242",
+            "sudo strace -c -p 4242",
+            "strace -cp 4242"
+          ],
+          "hint_text": "Syscall özet tablosu için `-c` ve çalışan PID'e bağlanmak için `-p` bayrağını kullan.",
+          "hint_partial": "strace -c ...",
+          "explanation": "`strace -c` bir sürecin en çok hangi sistem çağrısında (`futex`, `read`, `epoll_wait`) vakit kaybettiğini özetler."
+        }
+      ]
+    },
+    {
+      "id": "smon-034",
+      "type": "single",
+      "scenario": "Çekirdek slab bellek önbelleklerinin (dentry, inode vb.) tüketimini en büyükten küçüğe tek seferlik (`-o`) raporla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "slabtop -o -s c",
+          "accepted_answers": [
+            "slabtop -o -s c",
+            "slabtop -o",
+            "sudo slabtop -o -s c"
+          ],
+          "hint_text": "Tek seferlik slab dökümü için `slabtop -o` ve önbellek boyutuna göre sıralama için `-s c` kullan.",
+          "hint_partial": "slabtop -o ...",
+          "explanation": "Uygulama belleği düşük görünürken RAM doluyorsa `slabtop` çekirdek içi slab cache büyümesini teşhis eder."
+        }
+      ]
+    },
+    {
+      "id": "smon-035",
+      "type": "single",
+      "scenario": "`systemd-cgtop` ile cgroup bazlı CPU ve bellek tüketimini 1 iterasyonluk (`-n 1`) batch modda listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemd-cgtop -b -n 1",
+          "accepted_answers": [
+            "systemd-cgtop -b -n 1",
+            "systemd-cgtop -n 1 -b"
+          ],
+          "hint_text": "Cgroup kaynak sıralaması için `systemd-cgtop` ile batch (`-b`) ve `-n 1` kullan.",
+          "hint_partial": "systemd-cgtop -b ...",
+          "explanation": "`systemd-cgtop` hangi systemd servisinin veya konteyner slice'ının toplam CPU/RAM tükettiğini cgroup düzeyinde gösterir."
+        }
+      ]
+    },
+    {
+      "id": "smon-036",
+      "type": "single",
+      "scenario": "Ağ arayüzlerinde paket düşüşü (`drop`) ve hata sayaçlarını `ip -s link` ile kontrol et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ip -s link show",
+          "accepted_answers": [
+            "ip -s link show",
+            "ip -s link",
+            "ip -s l"
+          ],
+          "hint_text": "Arayüz RX/TX hata ve drop sayaçları için `ip -s link` kullan.",
+          "hint_partial": "ip -s link ...",
+          "explanation": "`ip -s link` donanım veya ring buffer kaynaklı paket kayıplarını (RX/TX dropped, errors) anında gösterir."
+        }
+      ]
+    },
+    {
+      "id": "smon-037",
+      "type": "single",
+      "scenario": "Sistemdeki tüm soketlerin TCP durumlarına (`ESTABLISHED`, `TIME-WAIT`, `SYN-RECV`) göre dağılımını `ss` ve `awk` ile say.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ss -tan | awk 'NR>1 {print $1}' | sort | uniq -c | sort -nr",
+          "accepted_answers": [
+            "ss -tan | awk 'NR>1 {print $1}' | sort | uniq -c | sort -nr",
+            "ss -tan | awk 'NR>1 {count[$1]++} END {for (s in count) print count[s], s}'"
+          ],
+          "hint_text": "`ss -tan` çıktısının ilk sütununu `awk` ile alıp `sort | uniq -c | sort -nr` ile say.",
+          "hint_partial": "ss -tan | awk 'NR>1 {print $1}' ...",
+          "explanation": "Yüksek `TIME-WAIT` veya `CLOSE-WAIT` sayıları bağlantı havuzu sızıntısı ya da ephemeral port tükenmesinin erken işaretidir."
+        }
+      ]
+    },
+    {
+      "id": "smon-038",
+      "type": "single",
+      "scenario": "Çekirdekteki toplam açık dosya tanımlayıcı sayısını ve sistem sınırını `/proc/sys/fs/file-nr` üzerinden oku.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "cat /proc/sys/fs/file-nr",
+          "accepted_answers": [
+            "cat /proc/sys/fs/file-nr"
+          ],
+          "hint_text": "Sistem genelindeki FD kullanım ve maksimum limitini `/proc/sys/fs/file-nr` dosyasından oku.",
+          "hint_partial": "cat /proc/sys/fs/...",
+          "explanation": "Çıktıdaki üç sayı sırasıyla ayrılmış FD, boşta FD ve çekirdeğin izin verdiği maksimum FD limitini verir."
+        }
+      ]
+    },
+    {
+      "id": "smon-039",
+      "type": "single",
+      "scenario": "Çalışan `4242` PID'li sürecin etkin kaynak limitlerini (ör. Max open files) `/proc/4242/limits` dosyasından incele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "cat /proc/4242/limits",
+          "accepted_answers": [
+            "cat /proc/4242/limits"
+          ],
+          "hint_text": "Belirli bir sürecin çalışma zamanı limitleri için `/proc/<PID>/limits` dosyasını oku.",
+          "hint_partial": "cat /proc/4242/...",
+          "explanation": "`/proc/<PID>/limits` bir servisin gerçekten hangi soft/hard `NOFILE` ve `NPROC` limitleriyle çalıştığını doğrular."
         }
       ]
     }

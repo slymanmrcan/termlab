@@ -1,0 +1,122 @@
+[
+  {
+    "id": "docker-disk-crash",
+    "title": "Docker Disk Doluluğu ve Crash",
+    "summary": "Konteynerler log yazamıyor ve host disk kullanımı kritik eşikte. Docker disk dağılımını, durmuş konteynerleri ve crash loglarını inceleyip gereksiz imajları temizle.",
+    "commandFlow": [
+      "docker system df",
+      "docker ps -a",
+      "docker logs --tail 50 api-worker",
+      "docker image prune -f"
+    ],
+    "relatedTags": ["docker", "containers", "disk", "triage"]
+  },
+  {
+    "id": "docker-compose-unhealthy",
+    "title": "Docker Compose Servis Kopması",
+    "summary": "Compose stack ayakta görünüyor ancak API servisi veritabanına bağlanamıyor. Servis durumunu, log akışını ve tanımları doğrulayıp API konteynerini yeniden oluştur.",
+    "commandFlow": [
+      "docker compose ps",
+      "docker compose logs --tail 50 api",
+      "docker compose config --services",
+      "docker compose up -d --force-recreate api"
+    ],
+    "relatedTags": ["docker-compose", "docker", "containers", "debug"]
+  },
+  {
+    "id": "k8s-crashloopbackoff",
+    "title": "Kubernetes CrashLoopBackOff",
+    "summary": "Prod namespace'indeki ödeme servisi sürekli yeniden başlıyor. Pod durumunu, event geçmişini ve bir önceki çöken konteyner logunu inceleyip güvenli rollback uygula.",
+    "commandFlow": [
+      "kubectl get pods -n prod",
+      "kubectl describe pod payment-api-7d9f8b-x2k9 -n prod",
+      "kubectl logs payment-api-7d9f8b-x2k9 -n prod --previous",
+      "kubectl rollout undo deployment/payment-api -n prod"
+    ],
+    "relatedTags": ["kubernetes", "k8s", "containers", "triage"]
+  },
+  {
+    "id": "k8s-helm-bad-upgrade",
+    "title": "Helm Hatalı Sürüm Geri Alma",
+    "summary": "Son Helm upgrade sonrasında gateway 503 döndürmeye başladı. Release listesini, sürüm geçmişini ve mevcut durumu doğrulayıp kararlı revizyona geri dön.",
+    "commandFlow": [
+      "helm list -n prod",
+      "helm history api-gateway -n prod",
+      "helm status api-gateway -n prod",
+      "helm rollback api-gateway 3 -n prod"
+    ],
+    "relatedTags": ["helm", "kubernetes", "k8s", "deploy"]
+  },
+  {
+    "id": "git-wrong-merge-recovery",
+    "title": "Git Yanlış Merge Kurtarma",
+    "summary": "Deneysel bir dal yanlışlıkla main'e merge edildi. Çalışma ağacını, commit geçmişini ve reflog kayıtlarını kontrol edip geçmişi silmeden güvenli revert uygula.",
+    "commandFlow": [
+      "git status",
+      "git log --oneline -n 10",
+      "git reflog -n 10",
+      "git revert -m 1 HEAD"
+    ],
+    "relatedTags": ["git", "recovery", "history"]
+  },
+  {
+    "id": "postgres-lock-slow-query",
+    "title": "PostgreSQL Lock ve Yavaş Sorgu",
+    "summary": "Veritabanı bağlantı havuzu doluyor ve ödeme sorguları kilit bekliyor. Servisi, aktif sorguları ve kilit tutan oturumu inceleyip sağlıklı bağlantıyı doğrula.",
+    "commandFlow": [
+      "systemctl status postgresql",
+      "psql -U postgres -d app_prod -c \"SELECT pid, state, wait_event_type, query FROM pg_stat_activity WHERE state != 'idle';\"",
+      "psql -U postgres -d app_prod -c \"SELECT pg_terminate_backend(4182);\"",
+      "pg_isready -h 127.0.0.1 -p 5432"
+    ],
+    "relatedTags": ["postgres", "database", "triage", "process"]
+  },
+  {
+    "id": "ssh-permission-agent-fix",
+    "title": "SSH Yetki ve Agent Hatası",
+    "summary": "Prod sunucuya SSH bağlantısı Permission denied (publickey) hatasıyla kesiliyor. Anahtar dosya izinlerini sıkılaştır, agent anahtarlarını ve ayrıntılı el sıkışmayı doğrula.",
+    "commandFlow": [
+      "ls -la ~/.ssh",
+      "chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_ed25519",
+      "ssh-add -l",
+      "ssh -vvv -i ~/.ssh/id_ed25519 ops@10.0.14.25"
+    ],
+    "relatedTags": ["ssh", "permissions", "security"]
+  },
+  {
+    "id": "nginx-502-tls-expiry",
+    "title": "Nginx 502 ve TLS Sertifika Kontrolü",
+    "summary": "İstemciler 502 Bad Gateway ve sertifika uyarısı alıyor. Nginx hata logunu, 8080 upstream soketini, TLS geçerliliğini ve yapılandırmayı uçtan uca kontrol et.",
+    "commandFlow": [
+      "tail -n 30 /var/log/nginx/error.log",
+      "ss -tlnp | grep 8080",
+      "certbot certificates",
+      "nginx -t && systemctl reload nginx"
+    ],
+    "relatedTags": ["nginx", "server", "security", "logs", "services"]
+  },
+  {
+    "id": "server-brute-force-lockdown",
+    "title": "SSH Brute-Force ve Firewall Müdahalesi",
+    "summary": "Auth loglarında yoğun başarısız giriş denemeleri görülüyor. Başarısız denemeleri, firewall kurallarını ve fail2ban durumunu inceleyip saldırgan IP'yi engelle.",
+    "commandFlow": [
+      "grep \"Failed password\" /var/log/auth.log | tail -n 10",
+      "ufw status verbose",
+      "fail2ban-client status sshd",
+      "ufw deny from 203.0.113.19"
+    ],
+    "relatedTags": ["server", "security", "firewall", "ssh", "logs"]
+  },
+  {
+    "id": "terraform-ansible-drift",
+    "title": "Terraform Drift ve Ansible Dry-Run",
+    "summary": "Prod altyapısında manuel müdahaleden kaynaklı yapılandırma sapması (drift) şüphesi var. Terraform doğrulaması ve refresh planı alıp Ansible check moduyla farkları gör.",
+    "commandFlow": [
+      "terraform validate",
+      "terraform plan -refresh-only",
+      "ansible-playbook -i inventory/prod.ini site.yml --check --diff",
+      "terraform state list"
+    ],
+    "relatedTags": ["terraform", "ansible", "iac", "server"]
+  }
+]

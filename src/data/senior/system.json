@@ -23,7 +23,7 @@
         {
           "prompt": "$ ",
           "answer": "journalctl -k | grep -i 'oom\\|killed process'",
-          "hint_text": "kernel mesajlarında OOM record'larinı ara",
+          "hint_text": "kernel mesajlarında OOM record'larını ara",
           "hint_partial": "journalctl -k | grep -i ..."
         },
         {
@@ -37,12 +37,12 @@
     {
       "id": "ssys-003",
       "type": "single",
-      "scenario": "Boot davranisini etkileyen flag'lari ayiklamak icin mevcut kernel cmdline'i satir satir ac.",
+      "scenario": "Boot davranışını etkileyen flag'ları ayiklamak için mevcut kernel cmdline'i satır satır aç.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "cat /proc/cmdline | tr ' ' '\\n'",
-          "hint_text": "Kernel parametrelerini ayirmak icin bosluklari satir sonuna cevir.",
+          "hint_text": "Kernel parametrelerini ayirmak için boşlukları satır sonuna çevir.",
           "hint_partial": "cat /proc/cmdline | tr ' ' ..."
         }
       ]
@@ -50,24 +50,24 @@
     {
       "id": "ssys-004",
       "type": "multi-step",
-      "scenario": "myapp.service guncellendi. systemd'nin yeni unit'i gormesini sagla, unit icerigini dogrula ve servisi enable ederek baslat.",
+      "scenario": "myapp.service güncellendi. systemd'nin yeni unit'i görmesini sagla, unit içeriğini doğrula ve servisi enable ederek başlat.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "systemctl daemon-reload",
-          "hint_text": "Yeni veya guncel unit'leri okutmak icin `systemctl ...` kullan.",
+          "hint_text": "Yeni veya güncel unit'leri okutmak için `systemctl ...` kullan.",
           "hint_partial": "systemctl daemon..."
         },
         {
           "prompt": "$ ",
           "answer": "systemctl cat myapp",
-          "hint_text": "Etkin unit icerigini ve drop-in'leri gormek icin `systemctl ...` kullan.",
+          "hint_text": "Etkin unit içeriğini ve drop-in'leri görmek için `systemctl ...` kullan.",
           "hint_partial": "systemctl cat ..."
         },
         {
           "prompt": "$ ",
           "answer": "systemctl enable --now myapp",
-          "hint_text": "Boot'ta acilip hemen baslamasi icin `systemctl enable --now` kullan.",
+          "hint_text": "Boot'ta acilip hemen başlaması için `systemctl enable --now` kullan.",
           "hint_partial": "systemctl enable --now ..."
         }
       ]
@@ -75,12 +75,12 @@
     {
       "id": "ssys-005",
       "type": "single",
-      "scenario": "TCP receive buffer tuning oncesi mevcut default ve max degerleri birlikte gor.",
+      "scenario": "TCP receive buffer tuning öncesi mevcut default ve max değerleri birlikte gör.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "sysctl net.ipv4.tcp_rmem net.core.rmem_max",
-          "hint_text": "Default ve ust limiti ayni anda sorgulamak icin iki anahtari birlikte ver.",
+          "hint_text": "Default ve üst limiti aynı anda sorgulamak için iki anahtari birlikte ver.",
           "hint_partial": "sysctl net.ipv4.tcp_rmem ..."
         }
       ]
@@ -88,18 +88,18 @@
     {
       "id": "ssys-006",
       "type": "multi-step",
-      "scenario": "FD tukemesi supesinde hem global file table kullanimini hem de sistem ust limitini kontrol et.",
+      "scenario": "FD tukemesi şüphesinde hem global file table kullanımını hem de sistem üst limitini kontrol et.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "cat /proc/sys/fs/file-nr",
-          "hint_text": "Acik/allocate/max file handle sayilari icin `file-nr` oku.",
+          "hint_text": "Açık/allocate/max file handle sayıları için `file-nr` oku.",
           "hint_partial": "cat /proc/sys/..."
         },
         {
           "prompt": "$ ",
           "answer": "sysctl fs.file-max",
-          "hint_text": "Sistem capindaki ust limit icin `sysctl ...` kullan.",
+          "hint_text": "Sistem çapındaki üst limit için `sysctl ...` kullan.",
           "hint_partial": "sysctl fs.fi..."
         }
       ]
@@ -126,18 +126,18 @@
     {
       "id": "ssys-008",
       "type": "multi-step",
-      "scenario": "NUMA dengesizligi supesinde once node-topology'yi gor, sonra node bazli memory istatistigini incele.",
+      "scenario": "NUMA dengesizligi şüphesinde önce node-topology'yi gör, sonra node bazlı memory istatistiğini incele.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "numactl --hardware",
-          "hint_text": "CPU ve memory node eslesmesini gormek icin `numactl ...` kullan.",
+          "hint_text": "CPU ve memory node eşleşmesini görmek için `numactl ...` kullan.",
           "hint_partial": "numactl --har..."
         },
         {
           "prompt": "$ ",
           "answer": "numastat",
-          "hint_text": "Node bazli memory istatistikleri icin `n...` kullan.",
+          "hint_text": "Node bazlı memory istatistikleri için `n...` kullan.",
           "hint_partial": "numa..."
         }
       ]
@@ -158,7 +158,7 @@
     {
       "id": "ssys-010",
       "type": "multi-step",
-      "scenario": "Sistem saatini NTP ile senkronize et ve senkronizasyon status'unu dogrula.",
+      "scenario": "Sistem saatini NTP ile senkronize et ve senkronizasyon status'unu doğrula.",
       "steps": [
         {
           "prompt": "$ ",
@@ -177,12 +177,12 @@
     {
       "id": "ssys-011",
       "type": "single",
-      "scenario": "Memory kullanimini process bazinda siralamak icin top'u batch modda ilk 5 satirla calistir",
+      "scenario": "Memory kullanımını process bazında sıralamak için top'u batch modda ilk 5 satırla çalıştır",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "top -b -n 1 | head -n 5",
-          "hint_text": "Batch top cikisini head ile kisalt",
+          "hint_text": "Batch top çıkışını head ile kisalt",
           "hint_partial": "top -b -n 1 | head ..."
         }
       ]
@@ -190,12 +190,12 @@
     {
       "id": "ssys-012",
       "type": "single",
-      "scenario": "Tum yuklu modulleri filtreleyip kvm gecenleri goster",
+      "scenario": "Tüm yuklu modülleri filtreleyip kvm geçenleri göster",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "lsmod | grep kvm",
-          "hint_text": "Modul listesini grep ile filtrele",
+          "hint_text": "Modül listesini grep ile filtrele",
           "hint_partial": "lsmod | grep ..."
         }
       ]
@@ -203,12 +203,12 @@
     {
       "id": "ssys-013",
       "type": "single",
-      "scenario": "Dagitimin kimligini, surumunu ve package manager ipucunu verecek `ID`, `VERSION_ID` ve `ID_LIKE` alanlarini cikar.",
+      "scenario": "Dagitimin kimliğini, sürümünü ve package manager ipucunu verecek `ID`, `VERSION_ID` ve `ID_LIKE` alanlarını çıkar.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "grep -E '^(ID|VERSION_ID|ID_LIKE)=' /etc/os-release",
-          "hint_text": "Gerekli dagitim alanlarini almak icin `grep -E` kullan.",
+          "hint_text": "Gerekli dagitim alanlarını almak için `grep -E` kullan.",
           "hint_partial": "grep -E '^(ID|VERSION_ID|ID_LIKE)=' ..."
         }
       ]
@@ -216,12 +216,12 @@
     {
       "id": "ssys-014",
       "type": "single",
-      "scenario": "Acilis sirasinda hata seviyesindeki journal kayitlarini goster",
+      "scenario": "Acilis sırasında hata seviyesindeki journal kayıtlarını göster",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "journalctl -p err -b",
-          "hint_text": "Priority ve boot filtresini birlestir",
+          "hint_text": "Priority ve boot filtresini birleştir",
           "hint_partial": "journalctl -p err ..."
         }
       ]
@@ -229,18 +229,18 @@
     {
       "id": "ssys-015",
       "type": "multi-step",
-      "scenario": "OS bilgilerini goster ve sonra son bir saatin hata seviyesindeki journal kayitlarini getir",
+      "scenario": "OS bilgilerini göster ve sonra son bir saatin hata seviyesindeki journal kayıtlarını getir",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "cat /etc/os-release",
-          "hint_text": "Ilk adimda dagitim bilgisini oku",
+          "hint_text": "Ilk adımda dagitim bilgisini oku",
           "hint_partial": "cat /etc/..."
         },
         {
           "prompt": "$ ",
           "answer": "journalctl -p err --since \"1 hour ago\"",
-          "hint_text": "Ikinci adimda hata seviyesinde zaman filtreli journal getir",
+          "hint_text": "Ikinci adımda hata seviyesinde zaman filtreli journal getir",
           "hint_partial": "journalctl -p err --since ..."
         }
       ]

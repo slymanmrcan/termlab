@@ -1,0 +1,122 @@
+[
+  {
+    "id": "fc-401",
+    "front": "docker system df neyi raporlar?",
+    "back": "Docker imajları, konteynerler, volume'lar ve build cache tarafından harcanan disk alanını ve geri kazanılabilir boyutu gösterir.",
+    "tags": ["docker", "containers", "disk"]
+  },
+  {
+    "id": "fc-402",
+    "front": "docker logs --tail 100 -f api ne yapar?",
+    "back": "api konteynerinin son 100 log satırını ekrana basar ve yeni üretilen satırları canlı olarak takip eder.",
+    "tags": ["docker", "containers", "logs"]
+  },
+  {
+    "id": "fc-403",
+    "front": "docker exec -it api sh ile docker run arasındaki fark nedir?",
+    "back": "docker run yeni bir konteyner başlatır; docker exec ise halihazırda çalışan bir konteynerin içinde ek bir komut veya kabuk açar.",
+    "tags": ["docker", "containers"]
+  },
+  {
+    "id": "fc-404",
+    "front": "docker image prune -a kullanırken neden dikkatli olunmalıdır?",
+    "back": "Yalnızca dangling değil, aktif bir konteyner tarafından kullanılmayan tüm imajları siler; yeniden indirme/build süresi doğurabilir.",
+    "tags": ["docker", "containers", "disk"]
+  },
+  {
+    "id": "fc-405",
+    "front": "docker inspect hangi durumlarda ps çıktısından daha faydalıdır?",
+    "back": "Konteynerin IP adresi, mount yolları, restart sayısı, healthcheck durumu ve ortam değişkenleri gibi düşük seviye JSON detaylarını verir.",
+    "tags": ["docker", "containers", "debug"]
+  },
+  {
+    "id": "fc-406",
+    "front": "docker compose down ile docker compose down -v farkı nedir?",
+    "back": "down konteynerleri ve ağı kaldırır ama named volume'ları korur; -v bayrağı kalıcı veriyi tutan volume'ları da siler.",
+    "tags": ["docker-compose", "docker", "containers"]
+  },
+  {
+    "id": "fc-407",
+    "front": "docker compose up -d --build ne zaman gerekir?",
+    "back": "Dockerfile veya uygulama kaynak kodunda değişiklik yapıldığında imajı yeniden derleyip servisleri arka planda güncellemek için.",
+    "tags": ["docker-compose", "docker", "containers"]
+  },
+  {
+    "id": "fc-408",
+    "front": "docker compose config --services neyi doğrular?",
+    "back": "Compose dosyasının sentaksını kontrol eder ve birleştirilmiş nihai yapılandırmadaki servis adlarını listeler.",
+    "tags": ["docker-compose", "docker"]
+  },
+  {
+    "id": "fc-409",
+    "front": "kubectl logs <pod> --previous neden CrashLoopBackOff triage'ında kritiktir?",
+    "back": "Şu an yeniden başlayan konteynerin değil, az önce çökerek kapanan bir önceki örneğin hata logunu getirir.",
+    "tags": ["kubernetes", "k8s", "logs", "triage"]
+  },
+  {
+    "id": "fc-410",
+    "front": "kubectl describe pod <pod> çıktısında ilk nereye bakılır?",
+    "back": "En alttaki Events bölümüne ve container State/Last State (ör. OOMKilled, ImagePullBackOff) alanlarına bakılır.",
+    "tags": ["kubernetes", "k8s", "triage"]
+  },
+  {
+    "id": "fc-411",
+    "front": "kubectl rollout undo deployment/api -n prod ne yapar?",
+    "back": "prod namespace'indeki api deployment'ını önceki ReplicaSet revizyonuna geri alarak hatalı sürümü geri sarar.",
+    "tags": ["kubernetes", "k8s", "deploy"]
+  },
+  {
+    "id": "fc-412",
+    "front": "kubectl get pods -A -o wide bayrakları ne kazandırır?",
+    "back": "-A tüm namespace'leri tarar; -o wide ise her pod'un hangi node üzerinde çalıştığını ve pod IP adresini gösterir.",
+    "tags": ["kubernetes", "k8s"]
+  },
+  {
+    "id": "fc-413",
+    "front": "helm upgrade --install release ./chart neden CI/CD'de standarttır?",
+    "back": "Release mevcutsa günceller, ilk kurulumsa oluşturur; idempotent dağıtım akışı sağlar.",
+    "tags": ["helm", "kubernetes", "deploy"]
+  },
+  {
+    "id": "fc-414",
+    "front": "helm history <release> ve helm rollback <release> <rev> birlikte nasıl kullanılır?",
+    "back": "history ile önceki çalışan revizyon numarası bulunur, rollback ile release tek komutta o kararlı sürüme döndürülür.",
+    "tags": ["helm", "kubernetes", "deploy"]
+  },
+  {
+    "id": "fc-415",
+    "front": "terraform plan -out=tfplan neden doğrudan terraform apply'dan daha güvenlidir?",
+    "back": "İncelenen planı dosyaya kilitler; apply aşamasında arada oluşan beklenmedik bir değişikliğin uygulanmasını engeller.",
+    "tags": ["terraform", "iac"]
+  },
+  {
+    "id": "fc-416",
+    "front": "terraform plan -refresh-only ne işe yarar?",
+    "back": "Gerçek bulut kaynaklarıyla state dosyasını karşılaştırıp kaynakları değiştirmeden altyapı drift'ini (sapmayı) raporlar.",
+    "tags": ["terraform", "iac"]
+  },
+  {
+    "id": "fc-417",
+    "front": "terraform state list ve terraform state show ne zaman kullanılır?",
+    "back": "State içinde takip edilen kaynak adreslerini listelemek ve tek bir kaynağın gerçek özniteliklerini incelemek için.",
+    "tags": ["terraform", "iac"]
+  },
+  {
+    "id": "fc-418",
+    "front": "ansible-playbook site.yml --check --diff neden prod öncesi zorunlu görülür?",
+    "back": "--check hedef sunucuda değişiklik yapmadan kuru koşu (dry-run) yapar, --diff ise dosya ve şablon farklarını satır satır gösterir.",
+    "tags": ["ansible", "iac", "server"]
+  },
+  {
+    "id": "fc-419",
+    "front": "ansible-playbook -i prod.ini site.yml --limit web-01 ne sağlar?",
+    "back": "Playbook'u tüm envanter yerine yalnızca belirtilen host veya host grubu üzerinde çalıştırarak etki alanını sınırlar.",
+    "tags": ["ansible", "iac"]
+  },
+  {
+    "id": "fc-420",
+    "front": "ansible all -i prod.ini -m ping komutu ICMP ping mi atar?",
+    "back": "Hayır; SSH bağlantısını, Python yorumlayıcısını ve Ansible erişim yetkisini doğrulayan ad-hoc modül kontrolüdür.",
+    "tags": ["ansible", "iac", "ssh"]
+  }
+]

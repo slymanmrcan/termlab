@@ -40,7 +40,8 @@ function isQuizStep(value: unknown): value is QuizStep {
     (value.accepted_answers === undefined ||
       (Array.isArray(value.accepted_answers) && value.accepted_answers.every((item: unknown) => typeof item === "string"))) &&
     typeof value.hint_text === "string" &&
-    typeof value.hint_partial === "string"
+    typeof value.hint_partial === "string" &&
+    (value.explanation === undefined || typeof value.explanation === "string")
   );
 }
 

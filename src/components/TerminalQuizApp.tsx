@@ -9,6 +9,7 @@ import { TopBar } from "./TopBar";
 import { lessons } from "../content";
 import {
   loadLearningProgress,
+  recordReviewAttempt,
   saveLearningProgress,
   type LearningProgress,
   type ReviewItem,
@@ -275,6 +276,7 @@ export function TerminalQuizApp() {
               topic={quiz.topic}
               sessionSize={quiz.sessionSize}
               includeExpanded={quiz.includeExpanded}
+              autoAdvance={quiz.autoAdvance}
               totalQuestions={quiz.totalQuestions}
               totalAvailableQuestions={quiz.totalAvailableQuestions}
               progressCurrent={quiz.progressCurrent}
@@ -287,8 +289,11 @@ export function TerminalQuizApp() {
               onLevelChange={quiz.setLevel}
               onSessionSizeChange={quiz.setSessionSize}
               onToggleExpanded={quiz.toggleIncludeExpanded}
+              onToggleAutoAdvance={quiz.toggleAutoAdvance}
               onSubmit={quiz.submitAnswer}
               onSkip={quiz.skipQuestion}
+              onAdvanceNow={quiz.advanceNow}
+              onPauseAdvance={quiz.pauseAdvance}
               onHint={quiz.revealHint}
               onToggleAnswer={toggleAnswer}
               onSaveForReview={toggleSaveCurrentForReview}
@@ -299,6 +304,8 @@ export function TerminalQuizApp() {
               hintMessage={quiz.hintMessage}
               hintStage={quiz.hintStage}
               isAdvancing={quiz.isAdvancing}
+              awaitingNext={quiz.awaitingNext}
+              isAdvancePaused={quiz.isAdvancePaused}
               isLoading={quiz.isLoading}
               loadError={quiz.loadError}
               finished={quiz.finished}
@@ -357,6 +364,14 @@ export function TerminalQuizApp() {
             <div className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
               <ReviewWorkspace
                 items={progress.reviewItems}
+                onRecordAttempt={(id, correct) => {
+                  const result = recordReviewAttempt(progress.reviewItems, id, correct);
+                  setProgress((prev) => ({
+                    ...prev,
+                    reviewItems: recordReviewAttempt(prev.reviewItems, id, correct).items,
+                  }));
+                  return { mastered: result.mastered, nextCount: result.nextCount };
+                }}
                 onRemoveItem={(id) =>
                   setProgress((prev) => ({
                     ...prev,

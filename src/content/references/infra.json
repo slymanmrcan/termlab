@@ -1,0 +1,362 @@
+[
+  {
+    "id": "cmd-61",
+    "command": "git status -sb",
+    "category": "Git",
+    "purpose": "Aktif dal ve değişen dosyaları kısa özetle gör.",
+    "params": ["-s", "-b"],
+    "tags": ["git", "basics"]
+  },
+  {
+    "id": "cmd-62",
+    "command": "git log --oneline --graph --decorate -n 15",
+    "category": "Git",
+    "purpose": "Son 15 commit ve dal yapısını tek satır grafikle incele.",
+    "params": ["--oneline", "--graph", "--decorate", "-n 15"],
+    "tags": ["git", "history"]
+  },
+  {
+    "id": "cmd-63",
+    "command": "git switch -c feat/auth-refresh",
+    "category": "Git",
+    "purpose": "Yeni özellik dalı oluştur ve hemen ona geç.",
+    "params": ["-c", "dal-adı"],
+    "tags": ["git", "branch"]
+  },
+  {
+    "id": "cmd-64",
+    "command": "git stash push -u -m \"wip\"",
+    "category": "Git",
+    "purpose": "Takip edilmeyen dosyalar dahil geçici değişiklikleri rafa kaldır.",
+    "params": ["push", "-u", "-m"],
+    "tags": ["git", "stash"]
+  },
+  {
+    "id": "cmd-65",
+    "command": "git revert HEAD",
+    "category": "Git",
+    "purpose": "Son commit'i geçmişi bozmadan güvenli yeni commit ile geri al.",
+    "params": ["HEAD"],
+    "tags": ["git", "recovery"]
+  },
+  {
+    "id": "cmd-66",
+    "command": "git flow feature start payment-retry",
+    "category": "GitFlow",
+    "purpose": "develop dalından yeni bir feature dalı başlat.",
+    "params": ["feature start"],
+    "tags": ["git-flow", "git"]
+  },
+  {
+    "id": "cmd-67",
+    "command": "git flow feature finish payment-retry",
+    "category": "GitFlow",
+    "purpose": "Feature dalını develop içine birleştirip sil.",
+    "params": ["feature finish"],
+    "tags": ["git-flow", "git"]
+  },
+  {
+    "id": "cmd-68",
+    "command": "git flow release start 1.4.0",
+    "category": "GitFlow",
+    "purpose": "Sürüm hazırlığı için release dalı aç.",
+    "params": ["release start"],
+    "tags": ["git-flow", "release"]
+  },
+  {
+    "id": "cmd-69",
+    "command": "git flow hotfix start fix-502",
+    "category": "GitFlow",
+    "purpose": "Canlıdaki acil hata için main üzerinden hotfix dalı başlat.",
+    "params": ["hotfix start"],
+    "tags": ["git-flow", "hotfix"]
+  },
+  {
+    "id": "cmd-70",
+    "command": "gh pr list --state open",
+    "category": "GitHub CLI",
+    "purpose": "Açık Pull Request'leri terminalden listele.",
+    "params": ["pr list", "--state open"],
+    "tags": ["github-cli", "pr"]
+  },
+  {
+    "id": "cmd-71",
+    "command": "gh pr create --fill",
+    "category": "GitHub CLI",
+    "purpose": "Commit geçmişinden başlık ve gövde doldurarak PR oluştur.",
+    "params": ["pr create", "--fill"],
+    "tags": ["github-cli", "pr"]
+  },
+  {
+    "id": "cmd-72",
+    "command": "gh pr checkout 42",
+    "category": "GitHub CLI",
+    "purpose": "42 numaralı PR dalını yerelde incelemek için çekip geç.",
+    "params": ["pr checkout", "PR-no"],
+    "tags": ["github-cli", "pr"]
+  },
+  {
+    "id": "cmd-73",
+    "command": "gh run list --limit 10",
+    "category": "GitHub CLI",
+    "purpose": "Son 10 GitHub Actions iş akışı durumunu listele.",
+    "params": ["run list", "--limit 10"],
+    "tags": ["github-cli", "ci"]
+  },
+  {
+    "id": "cmd-74",
+    "command": "gh issue list --label bug",
+    "category": "GitHub CLI",
+    "purpose": "bug etiketli açık issue kayıtlarını filtrele.",
+    "params": ["issue list", "--label"],
+    "tags": ["github-cli", "issue"]
+  },
+  {
+    "id": "cmd-75",
+    "command": "psql -U postgres -d app_prod",
+    "category": "PostgreSQL",
+    "purpose": "Belirtilen kullanıcı ve veritabanıyla etkileşimli psql oturumu aç.",
+    "params": ["-U", "-d"],
+    "tags": ["postgres", "database"]
+  },
+  {
+    "id": "cmd-76",
+    "command": "psql -U postgres -l",
+    "category": "PostgreSQL",
+    "purpose": "Kümedeki tüm veritabanlarını sahip ve kodlama bilgisiyle listele.",
+    "params": ["-U", "-l"],
+    "tags": ["postgres", "database"]
+  },
+  {
+    "id": "cmd-77",
+    "command": "psql -U postgres -d app_prod -c \"SELECT pid, state, query FROM pg_stat_activity WHERE state <> 'idle';\"",
+    "category": "PostgreSQL",
+    "purpose": "Aktif çalışan SQL sorgularını ve PID değerlerini anlık incele.",
+    "params": ["-c", "pg_stat_activity"],
+    "tags": ["postgres", "database", "debug"]
+  },
+  {
+    "id": "cmd-78",
+    "command": "pg_dump -U postgres -Fc app_prod > app_prod.dump",
+    "category": "PostgreSQL",
+    "purpose": "Sıkıştırılmış özel formatta veritabanı yedeği al.",
+    "params": ["-U", "-Fc"],
+    "tags": ["postgres", "backup"]
+  },
+  {
+    "id": "cmd-79",
+    "command": "pg_restore -U postgres -d app_staging app_prod.dump",
+    "category": "PostgreSQL",
+    "purpose": "Özel formatlı yedeği hedef veritabanına geri yükle.",
+    "params": ["-U", "-d"],
+    "tags": ["postgres", "backup"]
+  },
+  {
+    "id": "cmd-80",
+    "command": "psql -U postgres -d app_prod -c \"SELECT pg_size_pretty(pg_database_size('app_prod'));\"",
+    "category": "PostgreSQL",
+    "purpose": "Veritabanının toplam disk kullanımını okunabilir biçimde gör.",
+    "params": ["-c", "pg_database_size"],
+    "tags": ["postgres", "disk"]
+  },
+  {
+    "id": "cmd-81",
+    "command": "ssh-keygen -t ed25519 -C \"ops@prod\"",
+    "category": "SSH",
+    "purpose": "Modern ve güvenli Ed25519 SSH anahtar çifti üret.",
+    "params": ["-t ed25519", "-C"],
+    "tags": ["ssh", "security"]
+  },
+  {
+    "id": "cmd-82",
+    "command": "ssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@10.0.14.25",
+    "category": "SSH",
+    "purpose": "Açık anahtarı uzak sunucudaki authorized_keys dosyasına ekle.",
+    "params": ["-i", "user@host"],
+    "tags": ["ssh", "security"]
+  },
+  {
+    "id": "cmd-83",
+    "command": "ssh -L 5433:127.0.0.1:5432 deploy@db-bastion",
+    "category": "SSH",
+    "purpose": "Uzak veritabanı portunu yerel 5433 portuna SSH tüneliyle yönlendir.",
+    "params": ["-L", "local:target:port"],
+    "tags": ["ssh", "tunnel", "network"]
+  },
+  {
+    "id": "cmd-84",
+    "command": "scp -P 2222 backup.tar.gz deploy@10.0.14.25:/tmp/",
+    "category": "SSH",
+    "purpose": "Özel SSH portundan uzak sunucuya dosya kopyala.",
+    "params": ["-P 2222", "kaynak", "hedef"],
+    "tags": ["ssh", "files"]
+  },
+  {
+    "id": "cmd-85",
+    "command": "ssh -vvv deploy@10.0.14.25",
+    "category": "SSH",
+    "purpose": "SSH kimlik doğrulama ve el sıkışma sorunlarını ayrıntılı incele.",
+    "params": ["-vvv"],
+    "tags": ["ssh", "debug"]
+  },
+  {
+    "id": "cmd-86",
+    "command": "sudo ufw status numbered",
+    "category": "Server Ops",
+    "purpose": "Güvenlik duvarı kurallarını silmeye uygun sıra numarasıyla listele.",
+    "params": ["status", "numbered"],
+    "tags": ["server", "firewall", "security"]
+  },
+  {
+    "id": "cmd-87",
+    "command": "sudo ufw allow 443/tcp",
+    "category": "Server Ops",
+    "purpose": "HTTPS (443/TCP) trafiğine güvenlik duvarından izin ver.",
+    "params": ["allow", "443/tcp"],
+    "tags": ["server", "firewall", "security"]
+  },
+  {
+    "id": "cmd-88",
+    "command": "sudo fail2ban-client status sshd",
+    "category": "Server Ops",
+    "purpose": "sshd jail'inde yasaklanan IP'leri ve başarısız denemeleri kontrol et.",
+    "params": ["status", "jail-adı"],
+    "tags": ["server", "security", "ssh"]
+  },
+  {
+    "id": "cmd-89",
+    "command": "sudo certbot renew --dry-run",
+    "category": "Server Ops",
+    "purpose": "TLS/SSL sertifika yenileme sürecini canlı sertifikaya dokunmadan test et.",
+    "params": ["renew", "--dry-run"],
+    "tags": ["server", "nginx", "security"]
+  },
+  {
+    "id": "cmd-90",
+    "command": "systemctl list-units --type=service --state=failed",
+    "category": "Server Ops",
+    "purpose": "Sunucuda hata vermiş (failed) systemd servislerini hemen listele.",
+    "params": ["--type=service", "--state=failed"],
+    "tags": ["server", "services", "systemctl", "triage"]
+  },
+  {
+    "id": "cmd-91",
+    "command": "sudo apt update && sudo apt upgrade -y",
+    "category": "Paket",
+    "purpose": "Paket indeksini yenileyip bekleyen güncellemeleri uygula.",
+    "params": ["update", "upgrade -y"],
+    "tags": ["packages", "maintenance"]
+  },
+  {
+    "id": "cmd-92",
+    "command": "apt-cache policy nginx",
+    "category": "Paket",
+    "purpose": "Bir paketin kurulu ve depodaki aday sürümlerini gör.",
+    "params": ["policy", "paket-adı"],
+    "tags": ["packages", "debug"]
+  },
+  {
+    "id": "cmd-93",
+    "command": "dpkg -l | grep -i postgres",
+    "category": "Paket",
+    "purpose": "Sistemde kurulu paketler arasında isimle arama yap.",
+    "params": ["-l", "grep -i"],
+    "tags": ["packages"]
+  },
+  {
+    "id": "cmd-94",
+    "command": "sudo apt autoremove --purge",
+    "category": "Paket",
+    "purpose": "Artık gerekmeyen bağımlılıkları ve yapılandırma artıklarını temizle.",
+    "params": ["autoremove", "--purge"],
+    "tags": ["packages", "maintenance"]
+  },
+  {
+    "id": "cmd-95",
+    "command": "dpkg -S /usr/sbin/nginx",
+    "category": "Paket",
+    "purpose": "Belirli bir sistem dosyasının hangi pakete ait olduğunu bul.",
+    "params": ["-S", "dosya-yolu"],
+    "tags": ["packages", "debug"]
+  },
+  {
+    "id": "cmd-96",
+    "command": "export APP_ENV=production",
+    "category": "Shell",
+    "purpose": "Ortam değişkenini alt süreçlere aktarılacak şekilde tanımla.",
+    "params": ["ANAHTAR=DEĞER"],
+    "tags": ["shell", "env"]
+  },
+  {
+    "id": "cmd-97",
+    "command": "alias ll='ls -lah'",
+    "category": "Shell",
+    "purpose": "Sık kullanılan uzun komutlar için kısa takma ad oluştur.",
+    "params": ["ad='komut'"],
+    "tags": ["shell", "basics"]
+  },
+  {
+    "id": "cmd-98",
+    "command": "history | grep -i docker",
+    "category": "Shell",
+    "purpose": "Kabuk geçmişinde daha önce çalıştırılmış komutları ara.",
+    "params": ["history", "grep -i"],
+    "tags": ["shell", "basics"]
+  },
+  {
+    "id": "cmd-99",
+    "command": "which -a python3",
+    "category": "Shell",
+    "purpose": "Komutun PATH içindeki tüm çalıştırılabilir konumlarını göster.",
+    "params": ["-a", "komut"],
+    "tags": ["shell", "debug"]
+  },
+  {
+    "id": "cmd-100",
+    "command": "./run.sh > out.log 2>&1",
+    "category": "Shell",
+    "purpose": "Standart çıktı (stdout) ve hata çıktısını (stderr) tek dosyaya yönlendir.",
+    "params": [">", "2>&1"],
+    "tags": ["shell", "redirection"]
+  },
+  {
+    "id": "cmd-101",
+    "command": "set -euo pipefail",
+    "category": "Scripting",
+    "purpose": "Betikte hata, tanımsız değişken ve pipe hatalarında hemen dur.",
+    "params": ["-e", "-u", "-o pipefail"],
+    "tags": ["scripting", "shell"]
+  },
+  {
+    "id": "cmd-102",
+    "command": "bash -n deploy.sh",
+    "category": "Scripting",
+    "purpose": "Betiği çalıştırmadan önce sözdizimi (syntax) hatası kontrolü yap.",
+    "params": ["-n", "betik"],
+    "tags": ["scripting", "debug"]
+  },
+  {
+    "id": "cmd-103",
+    "command": "bash -x deploy.sh",
+    "category": "Scripting",
+    "purpose": "Betiği her komutu genişleterek satır satır hata ayıkla.",
+    "params": ["-x", "betik"],
+    "tags": ["scripting", "debug"]
+  },
+  {
+    "id": "cmd-104",
+    "command": "find /var/log -name \"*.log\" -print0 | xargs -0 ls -lh",
+    "category": "Scripting",
+    "purpose": "Boşluk içeren dosya adlarını güvenle xargs ile işle.",
+    "params": ["-print0", "xargs -0"],
+    "tags": ["scripting", "pipes", "find"]
+  },
+  {
+    "id": "cmd-105",
+    "command": "chmod +x deploy.sh && ./deploy.sh",
+    "category": "Scripting",
+    "purpose": "Betiğe çalıştırma izni ver ve ardından yürüt.",
+    "params": ["+x", "&&"],
+    "tags": ["scripting", "permissions"]
+  }
+]

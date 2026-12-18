@@ -8,7 +8,7 @@ import {
   lessons,
 } from "../content";
 import { evaluateCommand } from "../lib/quizUtils";
-import type { LearningLevel } from "../types/learning";
+import type { LearningLevel, LearningTrack } from "../types/learning";
 
 type LearnTab = "lessons" | "references" | "flashcards";
 
@@ -29,6 +29,7 @@ export function LearnWorkspace({
 
   // Lessons state
   const [lessonLevel, setLessonLevel] = useState<LearningLevel | "all">("all");
+  const [lessonTrack, setLessonTrack] = useState<LearningTrack | "all">("all");
   const [selectedLessonId, setSelectedLessonId] = useState(lessons[0]?.id ?? "");
   const [recognizeChoice, setRecognizeChoice] = useState<string | null>(null);
   const [guidedInput, setGuidedInput] = useState("");
@@ -44,9 +45,19 @@ export function LearnWorkspace({
   const [cardIndex, setCardIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
 
+  const availableTracks = useMemo(
+    () => Array.from(new Set(lessons.map((l) => l.track))),
+    [],
+  );
+
   const filteredLessons = useMemo(
-    () => (lessonLevel === "all" ? lessons : lessons.filter((l) => l.level === lessonLevel)),
-    [lessonLevel],
+    () =>
+      lessons.filter((l) => {
+        if (lessonLevel !== "all" && l.level !== lessonLevel) return false;
+        if (lessonTrack !== "all" && l.track !== lessonTrack) return false;
+        return true;
+      }),
+    [lessonLevel, lessonTrack],
   );
 
   const activeLesson = useMemo(
@@ -139,7 +150,7 @@ export function LearnWorkspace({
                   lessonLevel === "all" ? "bg-white/10 text-zinc-100" : "text-zinc-500 hover:text-zinc-300"
                 }`}
               >
-                Tumu
+                Tümü
               </button>
               {LEARNING_LEVEL_ORDER.map((lv) => (
                 <button
@@ -155,7 +166,46 @@ export function LearnWorkspace({
               ))}
             </div>
 
+            <div className="flex flex-wrap gap-1 border-t border-white/[0.06] pt-2 font-mono text-[0.64rem]">
+              <button
+                type="button"
+                onClick={() => setLessonTrack("all")}
+                className={`rounded-md px-2 py-0.5 ${
+                  lessonTrack === "all" ? "bg-white/10 text-zinc-100" : "text-zinc-500 hover:text-zinc-300"
+                }`}
+              >
+                Tüm Alanlar
+              </button>
+              {availableTracks.map((tr) => (
+                <button
+                  key={tr}
+                  type="button"
+                  onClick={() => setLessonTrack(tr)}
+                  className={`rounded-md px-2 py-0.5 ${
+                    lessonTrack === tr ? "bg-sky-400/15 text-sky-200" : "text-zinc-500 hover:text-zinc-300"
+                  }`}
+                >
+                  {LEARNING_TRACK_LABELS[tr]}
+                </button>
+              ))}
+            </div>
+
             <div className="max-h-[34rem] space-y-1 overflow-y-auto pr-1">
+              {filteredLessons.length === 0 ? (
+                <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3 text-center font-mono text-[0.68rem] text-zinc-500">
+                  <p>Bu filtreye uyan ders yok.</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLessonLevel("all");
+                      setLessonTrack("all");
+                    }}
+                    className="mt-1.5 text-sky-300 underline"
+                  >
+                    Filtreleri sıfırla
+                  </button>
+                </div>
+              ) : null}
               {filteredLessons.map((lesson) => {
                 const isSelected = lesson.id === activeLesson.id;
                 const done = completedLessonIds.includes(lesson.id);

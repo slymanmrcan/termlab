@@ -24,12 +24,12 @@
     {
       "id": "sstg-002",
       "type": "single",
-      "scenario": "LVM incident'inda `lvapp` logical volume'un hangi VG/PV'den beslendigini segment bilgisiyle incele.",
+      "scenario": "LVM incident'ında `lvapp` logical volume'un hangi VG/PV'den beslendigini segment bilgisiyle incele.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "lvs -a -o lv_name,vg_name,lv_size,segtype,devices /dev/vgdata/lvapp",
-          "hint_text": "LV segment ve device baglantisi icin `lvs -a -o ...` kullan.",
+          "hint_text": "LV segment ve device bağlantısı için `lvs -a -o ...` kullan.",
           "hint_partial": "lvs -a -o lv_name,vg_name,lv_size,segtype,devices ..."
         }
       ]
@@ -82,12 +82,12 @@
     {
       "id": "sstg-006",
       "type": "single",
-      "scenario": "VG kapasite baskisini gormek icin her volume group'u free extent ve free size ile listele.",
+      "scenario": "VG kapasite baskısını görmek için her volume group'u free extent ve free size ile listele.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "vgs -o vg_name,pv_count,lv_count,vg_size,vg_free",
-          "hint_text": "Kapasite ozeti icin `vgs -o ...` kullan.",
+          "hint_text": "Kapasite özeti için `vgs -o ...` kullan.",
           "hint_partial": "vgs -o ..."
         }
       ]
@@ -95,12 +95,12 @@
     {
       "id": "sstg-007",
       "type": "single",
-      "scenario": "Physical volume'lerin hangi VG'ye ait oldugunu ve ne kadar bos alani kaldigini cikar.",
+      "scenario": "Physical volume'lerin hangi VG'ye ait olduğunu ve ne kadar boş alanı kaldığını çıkar.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "pvs -o pv_name,vg_name,pv_size,pv_free",
-          "hint_text": "PV bazli kapasite ozeti icin `pvs -o ...` kullan.",
+          "hint_text": "PV bazlı kapasite özeti için `pvs -o ...` kullan.",
           "hint_partial": "pvs -o ..."
         }
       ]
@@ -108,12 +108,12 @@
     {
       "id": "sstg-008",
       "type": "single",
-      "scenario": "Tum logical volume'leri attribute, boyut ve arkadaki device bilgisiyle listele.",
+      "scenario": "Tüm logical volume'leri attribute, boyut ve arkadaki device bilgisiyle listele.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "lvs -a -o lv_name,vg_name,lv_attr,lv_size,devices",
-          "hint_text": "LV attribute ve device detaylari icin `lvs -a -o ...` kullan.",
+          "hint_text": "LV attribute ve device detayları için `lvs -a -o ...` kullan.",
           "hint_partial": "lvs -a ..."
         }
       ]
@@ -121,18 +121,18 @@
     {
       "id": "sstg-009",
       "type": "multi-step",
-      "scenario": "RAID rebuild var mi anlamak icin once cekirdek ozetini gor, sonra array detayini dogrula.",
+      "scenario": "RAID rebuild var mi anlamak için önce cekirdek özetini gör, sonra array detayını doğrula.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "cat /proc/mdstat",
-          "hint_text": "RAID ozet durumu icin `cat ...` kullan.",
+          "hint_text": "RAID özet durumu için `cat ...` kullan.",
           "hint_partial": "cat /proc/..."
         },
         {
           "prompt": "$ ",
           "answer": "mdadm --detail /dev/md0",
-          "hint_text": "Array durumunu ayrintili dogrulamak icin `mdadm --detail` kullan.",
+          "hint_text": "Array durumunu ayrıntılı doğrulamak için `mdadm --detail` kullan.",
           "hint_partial": "mdadm --detail ..."
         }
       ]
@@ -147,6 +147,153 @@
           "answer": "parted /dev/sdb unit MB print free",
           "hint_text": "Boş alan görmek için `print free` kullan.",
           "hint_partial": "parted /dev/sdb unit ..."
+        }
+      ]
+    },
+    {
+      "id": "sstg-031",
+      "type": "single",
+      "scenario": "`vgdata` hacim grubundan kalan tüm boş alanı kullanarak `lvapp` mantıksal hacmini ve altındaki dosya sistemini tek komutta genişlet.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "lvextend -r -l +100%FREE /dev/vgdata/lvapp",
+          "accepted_answers": [
+            "lvextend -r -l +100%FREE /dev/vgdata/lvapp",
+            "lvextend -l +100%FREE -r /dev/vgdata/lvapp",
+            "sudo lvextend -r -l +100%FREE /dev/vgdata/lvapp"
+          ],
+          "hint_text": "Tüm boş extent için `-l +100%FREE` ve otomatik filesystem genişletme için `-r` kullan.",
+          "hint_partial": "lvextend -r ...",
+          "explanation": "`lvextend -r` LVM mantıksal hacmini büyütürken dosya sistemini (ext4/XFS) de otomatik genişleterek ayrı `resize2fs`/`xfs_growfs` adımını gereksiz kılar."
+        }
+      ]
+    },
+    {
+      "id": "sstg-032",
+      "type": "single",
+      "scenario": "`/dev/vgdata/lvapp` hacminin yedekleme öncesi tutarlı durumunu almak için 5 GB boyutunda `lvapp_snap` LVM snapshot'ı oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "lvcreate -L 5G -s -n lvapp_snap /dev/vgdata/lvapp",
+          "accepted_answers": [
+            "lvcreate -L 5G -s -n lvapp_snap /dev/vgdata/lvapp",
+            "lvcreate -s -L 5G -n lvapp_snap /dev/vgdata/lvapp",
+            "sudo lvcreate -L 5G -s -n lvapp_snap /dev/vgdata/lvapp"
+          ],
+          "hint_text": "Snapshot oluşturmak için `lvcreate` ile `-s`, boyut için `-L 5G`, ad için `-n` kullan.",
+          "hint_partial": "lvcreate -L 5G -s ...",
+          "explanation": "LVM snapshot (`-s`) copy-on-write mantığıyla anlık tutarlı görüntü oluşturur; canlı servis kesilmeden yedek alınabilir."
+        }
+      ]
+    },
+    {
+      "id": "sstg-033",
+      "type": "single",
+      "scenario": "`/dev/nvme0n1` diskinin SMART sağlık durumunu ve hata günlüklerini incele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "smartctl -a /dev/nvme0n1",
+          "accepted_answers": [
+            "smartctl -a /dev/nvme0n1",
+            "smartctl -H /dev/nvme0n1",
+            "sudo smartctl -a /dev/nvme0n1"
+          ],
+          "hint_text": "Disk donanım sağlığı ve ömür metrikleri için `smartctl -a` kullan.",
+          "hint_partial": "smartctl -a ...",
+          "explanation": "`smartctl -a` SSD/NVMe aşınma yüzdesini, sıcaklık değerlerini ve medya hatalarını donanım arızası oluşmadan görmeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sstg-034",
+      "type": "single",
+      "scenario": "`/dev/sdb` diskinde disk bölümü tablosu değiştirildikten sonra sunucuyu yeniden başlatmadan çekirdeğin yeni bölümleri okumasını sağla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "partprobe /dev/sdb",
+          "accepted_answers": [
+            "partprobe /dev/sdb",
+            "sudo partprobe /dev/sdb",
+            "partx -u /dev/sdb"
+          ],
+          "hint_text": "Çekirdek bölüm tablosunu güncellemek için `partprobe` komutunu kullan.",
+          "hint_partial": "partprobe ...",
+          "explanation": "`partprobe` diskteki yeni veya genişletilmiş bölümleri reboot gerekmeden çekirdeğe bildirir."
+        }
+      ]
+    },
+    {
+      "id": "sstg-035",
+      "type": "single",
+      "scenario": "SSD/NVMe üzerinde bağlı tüm dosya sistemlerinde kullanılmayan blokları geri kazanmak için `fstrim` çalıştır ve özetini gör.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "fstrim -av",
+          "accepted_answers": [
+            "fstrim -av",
+            "fstrim -a -v",
+            "sudo fstrim -av"
+          ],
+          "hint_text": "Tüm bağlı dosya sistemlerini ayrıntılı trim etmek için `fstrim` ile `-a` ve `-v` kullan.",
+          "hint_partial": "fstrim -...",
+          "explanation": "`fstrim -av` silinmiş blokları SSD/bulut blok depolama katmanına bildirerek yazma performansını ve thin-provisioning verimini korur."
+        }
+      ]
+    },
+    {
+      "id": "sstg-036",
+      "type": "single",
+      "scenario": "LUKS ile şifrelenmiş `/dev/sdc1` disk bölümünün şifreleme başlığı ve cipher bilgilerini incele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "cryptsetup luksDump /dev/sdc1",
+          "accepted_answers": [
+            "cryptsetup luksDump /dev/sdc1",
+            "sudo cryptsetup luksDump /dev/sdc1"
+          ],
+          "hint_text": "LUKS üst bilgisini dökmek için `cryptsetup luksDump` alt komutunu kullan.",
+          "hint_partial": "cryptsetup luksDump ...",
+          "explanation": "`cryptsetup luksDump` LUKS sürümünü, aktif keyslot'ları ve kullanılan şifreleme algoritmasını (ör. AES-XTS) gösterir."
+        }
+      ]
+    },
+    {
+      "id": "sstg-037",
+      "type": "single",
+      "scenario": "`/data` üzerinde XFS dosya sisteminin blok boyutu ve AG (allocation group) bilgilerini `xfs_info` ile görüntüle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "xfs_info /data",
+          "accepted_answers": [
+            "xfs_info /data"
+          ],
+          "hint_text": "Bağlı bir XFS hacminin geometrisini görmek için `xfs_info` kullan.",
+          "hint_partial": "xfs_info ...",
+          "explanation": "`xfs_info` XFS dosya sisteminin blok boyutu, inode hizalaması ve log alanı bilgilerini canlı sistemde güvenle okur."
+        }
+      ]
+    },
+    {
+      "id": "sstg-038",
+      "type": "single",
+      "scenario": "`/dev/nvme0n1` bloğu için çekirdeğin etkin I/O zamanlayıcısını (`scheduler`) sysfs üzerinden oku.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "cat /sys/block/nvme0n1/queue/scheduler",
+          "accepted_answers": [
+            "cat /sys/block/nvme0n1/queue/scheduler"
+          ],
+          "hint_text": "`/sys/block/<disk>/queue/scheduler` dosyasını `cat` ile oku.",
+          "hint_partial": "cat /sys/block/nvme0n1/...",
+          "explanation": "NVMe disklerde `none` veya `mq-deadline` gibi I/O zamanlayıcı seçimi veritabanı ve yüksek IOPS gecikmesini doğrudan etkiler."
         }
       ]
     }

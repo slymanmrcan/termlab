@@ -5,11 +5,11 @@
     {
       "id": "shelm-001-exp-001",
       "type": "single",
-      "scenario": "Gece vardiyasinda repo'dan chart'i indirip ac.",
+      "scenario": "Repo'dan `bitnami/redis` chart'ını indirip aç.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm pull bitnami/redis-201 --untar",
+          "answer": "helm pull bitnami/redis --untar",
           "hint_text": "Chart'i acik halde almak icin `helm pull --untar` kullan.",
           "hint_partial": "helm pull ..."
         }
@@ -18,11 +18,11 @@
     {
       "id": "shelm-003-exp-003",
       "type": "single",
-      "scenario": "Bakim penceresinde local chart'i `prod` namespace'ine kur ve namespace'i yoksa olustur.",
+      "scenario": "Local chart'ı `queue` adıyla `prod` namespace'ine kur ve namespace yoksa oluştur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm install queue-203-203 ./chart --namespace prod --create-namespace",
+          "answer": "helm install queue ./chart --namespace prod --create-namespace",
           "hint_text": "Namespace olusturarak kurulum icin ilgili flag'leri ekle.",
           "hint_partial": "helm install ..."
         }
@@ -31,11 +31,11 @@
     {
       "id": "shelm-004-exp-004",
       "type": "single",
-      "scenario": "Incident triajinda local chart upgrade'ini atomic ve 5 dakikalik timeout ile yap.",
+      "scenario": "`db` release'i için local chart upgrade'ini atomic ve 5m timeout ile yap.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm upgrade db-204-204 ./chart --atomic --timeout 5m",
+          "answer": "helm upgrade db ./chart --atomic --timeout 5m",
           "hint_text": "Atomic upgrade icin `--atomic --timeout` kullan.",
           "hint_partial": "helm upgrade ..."
         }
@@ -44,11 +44,11 @@
     {
       "id": "shelm-005-exp-005",
       "type": "single",
-      "scenario": "Release kontrolunde `cache-205-205` release test'lerini calistir.",
+      "scenario": "`cache` release test'lerini calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm test cache-205-205",
+          "answer": "helm test cache",
           "hint_text": "Release test icin `helm test` kullan.",
           "hint_partial": "helm test ..."
         }
@@ -57,11 +57,11 @@
     {
       "id": "shelm-006-exp-006",
       "type": "single",
-      "scenario": "Ops handover'da imzali package'i verify et.",
+      "scenario": "İmzalı `queue-1.0.0.tgz` paketini verify et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm verify queue-206-1.0.0.tgz",
+          "answer": "helm verify queue-1.0.0.tgz",
           "hint_text": "Package verify icin `helm verify` kullan.",
           "hint_partial": "helm verify ..."
         }
@@ -70,11 +70,11 @@
     {
       "id": "shelm-008-exp-008",
       "type": "single",
-      "scenario": "Kesinti sonrasi `bastion-208` release ile ilgili tum bilgileri getir.",
+      "scenario": "`bastion` release ile ilgili tum bilgileri getir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm get all bastion-208",
+          "answer": "helm get all bastion",
           "hint_text": "Tum release bilgisi icin `helm get all` kullan.",
           "hint_partial": "helm get ..."
         }
@@ -83,11 +83,11 @@
     {
       "id": "shelm-010-exp-010",
       "type": "single",
-      "scenario": "Audit sirasinda image tag'ini set ederek upgrade yap.",
+      "scenario": "`cache` release'inde image tag'ini `7.27.0` olarak set ederek upgrade yap.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm upgrade cache-210-210-210 ./chart --set image.tag=7.27.0",
+          "answer": "helm upgrade cache ./chart --set image.tag=7.27.0",
           "hint_text": "Tek parametre set etmek icin `--set` kullan.",
           "hint_partial": "helm upgrade ..."
         }
@@ -96,11 +96,11 @@
     {
       "id": "shelm-003-r3-exp-013",
       "type": "single",
-      "scenario": "Release kontrolunde deploy sonrasi local chart'i `dev-3` namespace'ine kur ve namespace'i yoksa olustur.",
+      "scenario": "Local chart'ı `bastion` adıyla `dev` namespace'ine kur ve namespace yoksa oluştur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm install bastion-213-3 ./chart --namespace dev-3 --create-namespace",
+          "answer": "helm install bastion ./chart --namespace dev --create-namespace",
           "hint_text": "Namespace olusturarak kurulum icin ilgili flag'leri ekle.",
           "hint_partial": "helm install ..."
         }
@@ -109,11 +109,11 @@
     {
       "id": "shelm-008-r8-exp-018",
       "type": "single",
-      "scenario": "Audit sirasinda incident sonrasinda `proxy-8` release ile ilgili tum bilgileri getir.",
+      "scenario": "`proxy` release ile ilgili tum bilgileri getir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm get all proxy-8",
+          "answer": "helm get all proxy",
           "hint_text": "Tum release bilgisi icin `helm get all` kullan.",
           "hint_partial": "helm get ..."
         }
@@ -122,11 +122,11 @@
     {
       "id": "shelm-009-r9-exp-019",
       "type": "single",
-      "scenario": "Bakim penceresinde bakim oncesi `queue-219-219-9` release'ini history'yi koruyarak sil.",
+      "scenario": "`queue` release'ini history'yi koruyarak sil.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm uninstall queue-219-219-9 --keep-history",
+          "answer": "helm uninstall queue --keep-history",
           "hint_text": "History korumak icin `--keep-history` kullan.",
           "hint_partial": "helm uninstall ..."
         }
@@ -135,11 +135,11 @@
     {
       "id": "shelm-001-r11-exp-021",
       "type": "single",
-      "scenario": "Release kontrolunde deploy sonrasi repo'dan chart'i indirip ac.",
+      "scenario": "Repo'dan `bitnami/haproxy` chart'ını indirip aç.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm pull bitnami/haproxy-11 --untar",
+          "answer": "helm pull bitnami/haproxy --untar",
           "hint_text": "Chart'i acik halde almak icin `helm pull --untar` kullan.",
           "hint_partial": "helm pull ..."
         }
@@ -148,11 +148,11 @@
     {
       "id": "shelm-003-r13-exp-023",
       "type": "single",
-      "scenario": "On-call gorevinde yeni acilan hostta local chart'i `prod-13` namespace'ine kur ve namespace'i yoksa olustur.",
+      "scenario": "Local chart'ı `cache` adıyla `prod` namespace'ine kur ve namespace yoksa oluştur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm install cache-223-13-13 ./chart --namespace prod-13 --create-namespace",
+          "answer": "helm install cache ./chart --namespace prod --create-namespace",
           "hint_text": "Namespace olusturarak kurulum icin ilgili flag'leri ekle.",
           "hint_partial": "helm install ..."
         }
@@ -161,11 +161,11 @@
     {
       "id": "shelm-004-r14-exp-024",
       "type": "single",
-      "scenario": "Kesinti sonrasi runbook adiminda local chart upgrade'ini atomic ve 5 dakikalik timeout ile yap.",
+      "scenario": "`queue` release'i için local chart upgrade'ini atomic ve 5m timeout ile yap.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm upgrade queue-14 ./chart --atomic --timeout 5m",
+          "answer": "helm upgrade queue ./chart --atomic --timeout 5m",
           "hint_text": "Atomic upgrade icin `--atomic --timeout` kullan.",
           "hint_partial": "helm upgrade ..."
         }
@@ -174,11 +174,11 @@
     {
       "id": "shelm-005-r15-exp-025",
       "type": "single",
-      "scenario": "Gece vardiyasinda operasyon kontrolunde `bastion-15` release test'lerini calistir.",
+      "scenario": "`bastion` release test'lerini calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm test bastion-15",
+          "answer": "helm test bastion",
           "hint_text": "Release test icin `helm test` kullan.",
           "hint_partial": "helm test ..."
         }
@@ -187,11 +187,11 @@
     {
       "id": "shelm-006-r16-exp-026",
       "type": "single",
-      "scenario": "Audit sirasinda incident sonrasinda imzali package'i verify et.",
+      "scenario": "İmzalı `proxy-1.0.0.tgz` paketini verify et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm verify proxy-16-1.0.0.tgz",
+          "answer": "helm verify proxy-1.0.0.tgz",
           "hint_text": "Package verify icin `helm verify` kullan.",
           "hint_partial": "helm verify ..."
         }
@@ -200,11 +200,11 @@
     {
       "id": "shelm-008-r18-exp-028",
       "type": "single",
-      "scenario": "Incident triajinda troubleshooting sirasinda `cache-228-18-18-18` release ile ilgili tum bilgileri getir.",
+      "scenario": "`cache` release ile ilgili tum bilgileri getir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm get all cache-228-18-18-18",
+          "answer": "helm get all cache",
           "hint_text": "Tum release bilgisi icin `helm get all` kullan.",
           "hint_partial": "helm get ..."
         }
@@ -213,11 +213,11 @@
     {
       "id": "shelm-009-r19-exp-029",
       "type": "single",
-      "scenario": "Release kontrolunde deploy sonrasi `bastion-229-19` release'ini history'yi koruyarak sil.",
+      "scenario": "`bastion` release'ini history'yi koruyarak sil.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm uninstall bastion-229-19 --keep-history",
+          "answer": "helm uninstall bastion --keep-history",
           "hint_text": "History korumak icin `--keep-history` kullan.",
           "hint_partial": "helm uninstall ..."
         }
@@ -226,11 +226,11 @@
     {
       "id": "shelm-010-r20-exp-030",
       "type": "single",
-      "scenario": "Ops handover'da kesinti incelemesinde image tag'ini set ederek upgrade yap.",
+      "scenario": "`db` release'inde image tag'ini `3.27.0` olarak set ederek upgrade yap.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm upgrade db-230-20-20 ./chart --set image.tag=3.27.0",
+          "answer": "helm upgrade db ./chart --set image.tag=3.27.0",
           "hint_text": "Tek parametre set etmek icin `--set` kullan.",
           "hint_partial": "helm upgrade ..."
         }
@@ -239,11 +239,11 @@
     {
       "id": "shelm-003-r23-exp-033",
       "type": "single",
-      "scenario": "Gece vardiyasinda operasyon kontrolunde local chart'i `payments-23` namespace'ine kur ve namespace'i yoksa olustur.",
+      "scenario": "Local chart'ı `bastion` adıyla `payments` namespace'ine kur ve namespace yoksa oluştur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm install bastion-23 ./chart --namespace payments-23 --create-namespace",
+          "answer": "helm install bastion ./chart --namespace payments --create-namespace",
           "hint_text": "Namespace olusturarak kurulum icin ilgili flag'leri ekle.",
           "hint_partial": "helm install ..."
         }
@@ -252,11 +252,11 @@
     {
       "id": "shelm-004-r24-exp-034",
       "type": "single",
-      "scenario": "Audit sirasinda incident sonrasinda local chart upgrade'ini atomic ve 5 dakikalik timeout ile yap.",
+      "scenario": "`proxy` release'i için local chart upgrade'ini atomic ve 5m timeout ile yap.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm upgrade proxy-24 ./chart --atomic --timeout 5m",
+          "answer": "helm upgrade proxy ./chart --atomic --timeout 5m",
           "hint_text": "Atomic upgrade icin `--atomic --timeout` kullan.",
           "hint_partial": "helm upgrade ..."
         }
@@ -265,11 +265,11 @@
     {
       "id": "shelm-005-r25-exp-035",
       "type": "single",
-      "scenario": "Bakim penceresinde bakim oncesi `queue-235-235-25` release test'lerini calistir.",
+      "scenario": "`queue` release test'lerini calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm test queue-235-235-25",
+          "answer": "helm test queue",
           "hint_text": "Release test icin `helm test` kullan.",
           "hint_partial": "helm test ..."
         }
@@ -278,11 +278,11 @@
     {
       "id": "shelm-006-r26-exp-036",
       "type": "single",
-      "scenario": "Incident triajinda troubleshooting sirasinda imzali package'i verify et.",
+      "scenario": "İmzalı `cache-1.0.0.tgz` paketini verify et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm verify cache-236-26-26-26-1.0.0.tgz",
+          "answer": "helm verify cache-1.0.0.tgz",
           "hint_text": "Package verify icin `helm verify` kullan.",
           "hint_partial": "helm verify ..."
         }
@@ -291,11 +291,11 @@
     {
       "id": "shelm-008-r28-exp-038",
       "type": "single",
-      "scenario": "Ops handover'da kesinti incelemesinde `db-238-28-28` release ile ilgili tum bilgileri getir.",
+      "scenario": "`db` release ile ilgili tum bilgileri getir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm get all db-238-28-28",
+          "answer": "helm get all db",
           "hint_text": "Tum release bilgisi icin `helm get all` kullan.",
           "hint_partial": "helm get ..."
         }
@@ -304,11 +304,11 @@
     {
       "id": "shelm-009-r29-exp-039",
       "type": "single",
-      "scenario": "On-call gorevinde yeni acilan hostta `cache-239-29-29` release'ini history'yi koruyarak sil.",
+      "scenario": "`cache` release'ini history'yi koruyarak sil.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm uninstall cache-239-29-29 --keep-history",
+          "answer": "helm uninstall cache --keep-history",
           "hint_text": "History korumak icin `--keep-history` kullan.",
           "hint_partial": "helm uninstall ..."
         }
@@ -317,11 +317,11 @@
     {
       "id": "shelm-010-r30-exp-040",
       "type": "single",
-      "scenario": "Kesinti sonrasi runbook adiminda image tag'ini set ederek upgrade yap.",
+      "scenario": "`queue` release'inde image tag'ini `7.27.0` olarak set ederek upgrade yap.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm upgrade queue-30 ./chart --set image.tag=7.27.0",
+          "answer": "helm upgrade queue ./chart --set image.tag=7.27.0",
           "hint_text": "Tek parametre set etmek icin `--set` kullan.",
           "hint_partial": "helm upgrade ..."
         }
@@ -330,11 +330,11 @@
     {
       "id": "shelm-003-r33-exp-043",
       "type": "single",
-      "scenario": "Bakim penceresinde bakim oncesi local chart'i `dev-33` namespace'ine kur ve namespace'i yoksa olustur.",
+      "scenario": "Local chart'ı `queue` adıyla `dev` namespace'ine kur ve namespace yoksa oluştur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm install queue-243-243-33 ./chart --namespace dev-33 --create-namespace",
+          "answer": "helm install queue ./chart --namespace dev --create-namespace",
           "hint_text": "Namespace olusturarak kurulum icin ilgili flag'leri ekle.",
           "hint_partial": "helm install ..."
         }
@@ -343,11 +343,11 @@
     {
       "id": "shelm-004-r34-exp-044",
       "type": "single",
-      "scenario": "Incident triajinda troubleshooting sirasinda local chart upgrade'ini atomic ve 5 dakikalik timeout ile yap.",
+      "scenario": "`cache` release'i için local chart upgrade'ini atomic ve 5m timeout ile yap.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm upgrade cache-244-34-34-34 ./chart --atomic --timeout 5m",
+          "answer": "helm upgrade cache ./chart --atomic --timeout 5m",
           "hint_text": "Atomic upgrade icin `--atomic --timeout` kullan.",
           "hint_partial": "helm upgrade ..."
         }
@@ -356,11 +356,11 @@
     {
       "id": "shelm-006-r36-exp-046",
       "type": "single",
-      "scenario": "Ops handover'da kesinti incelemesinde imzali package'i verify et.",
+      "scenario": "İmzalı `db-1.0.0.tgz` paketini verify et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm verify db-246-36-36-1.0.0.tgz",
+          "answer": "helm verify db-1.0.0.tgz",
           "hint_text": "Package verify icin `helm verify` kullan.",
           "hint_partial": "helm verify ..."
         }
@@ -369,11 +369,11 @@
     {
       "id": "shelm-008-r38-exp-048",
       "type": "single",
-      "scenario": "Kesinti sonrasi runbook adiminda `queue-38` release ile ilgili tum bilgileri getir.",
+      "scenario": "`queue` release ile ilgili tum bilgileri getir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm get all queue-38",
+          "answer": "helm get all queue",
           "hint_text": "Tum release bilgisi icin `helm get all` kullan.",
           "hint_partial": "helm get ..."
         }
@@ -382,11 +382,11 @@
     {
       "id": "shelm-010-r40-exp-050",
       "type": "single",
-      "scenario": "Audit sirasinda incident sonrasinda image tag'ini set ederek upgrade yap.",
+      "scenario": "`proxy` release'inde image tag'ini `5.27.0` olarak set ederek upgrade yap.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm upgrade proxy-40 ./chart --set image.tag=5.27.0",
+          "answer": "helm upgrade proxy ./chart --set image.tag=5.27.0",
           "hint_text": "Tek parametre set etmek icin `--set` kullan.",
           "hint_partial": "helm upgrade ..."
         }
@@ -395,11 +395,11 @@
     {
       "id": "shelm-003-r43-exp-053",
       "type": "single",
-      "scenario": "Release kontrolunde deploy sonrasi local chart'i `prod-43` namespace'ine kur ve namespace'i yoksa olustur.",
+      "scenario": "Local chart'ı `bastion` adıyla `prod` namespace'ine kur ve namespace yoksa oluştur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm install bastion-253-43 ./chart --namespace prod-43 --create-namespace",
+          "answer": "helm install bastion ./chart --namespace prod --create-namespace",
           "hint_text": "Namespace olusturarak kurulum icin ilgili flag'leri ekle.",
           "hint_partial": "helm install ..."
         }
@@ -408,11 +408,11 @@
     {
       "id": "shelm-003-r53-exp-063",
       "type": "single",
-      "scenario": "On-call gorevinde yeni acilan hostta local chart'i `payments-53` namespace'ine kur ve namespace'i yoksa olustur.",
+      "scenario": "Local chart'ı `cache` adıyla `payments` namespace'ine kur ve namespace yoksa oluştur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm install cache-263-53-53 ./chart --namespace payments-53 --create-namespace",
+          "answer": "helm install cache ./chart --namespace payments --create-namespace",
           "hint_text": "Namespace olusturarak kurulum icin ilgili flag'leri ekle.",
           "hint_partial": "helm install ..."
         }
@@ -421,11 +421,11 @@
     {
       "id": "shelm-003-r93-exp-103",
       "type": "single",
-      "scenario": "On-call gorevinde yeni acilan hostta local chart'i `dev-93` namespace'ine kur ve namespace'i yoksa olustur.",
+      "scenario": "Local chart'ı `cache` adıyla `dev` namespace'ine kur ve namespace yoksa oluştur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm install cache-303-93-93 ./chart --namespace dev-93 --create-namespace",
+          "answer": "helm install cache ./chart --namespace dev --create-namespace",
           "hint_text": "Namespace olusturarak kurulum icin ilgili flag'leri ekle.",
           "hint_partial": "helm install ..."
         }
@@ -434,11 +434,11 @@
     {
       "id": "shelm-003-r113-exp-123",
       "type": "single",
-      "scenario": "Bakim penceresinde bakim oncesi local chart'i `payments-113` namespace'ine kur ve namespace'i yoksa olustur.",
+      "scenario": "Local chart'ı `queue` adıyla `payments` namespace'ine kur ve namespace yoksa oluştur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "helm install queue-323-323-113 ./chart --namespace payments-113 --create-namespace",
+          "answer": "helm install queue ./chart --namespace payments --create-namespace",
           "hint_text": "Namespace olusturarak kurulum icin ilgili flag'leri ekle.",
           "hint_partial": "helm install ..."
         }

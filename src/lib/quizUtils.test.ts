@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildSuccessText,
   canonicalizeCommand,
+  detectSyntaxHint,
   evaluateCommand,
   hashSeed,
   isAnswerCorrect,
@@ -166,5 +167,79 @@ describe("flag case sensitivity", () => {
   it("still accepts reordered combined flags with mixed case", () => {
     expect(isAnswerCorrect("usermod -Ga docker deploy", { answer: "usermod -aG docker deploy" })).toBe(true);
     expect(isAnswerCorrect("ssh -NfM -L 5433:127.0.0.1:5432 db-gw", { answer: "ssh -MNf -L 5433:127.0.0.1:5432 db-gw" })).toBe(true);
+  });
+});
+
+describe("command aliases, long flags, and sudo tolerance", () => {
+  it("treats docker-compose and docker compose as equivalent", () => {
+    expect(isAnswerCorrect("docker-compose up -d", { answer: "docker compose up -d" })).toBe(true);
+    expect(isAnswerCorrect("docker compose down -v", { answer: "docker-compose down -v" })).toBe(true);
+    expect(isAnswerCorrect("docker-compose up --detach", { answer: "docker compose up -d" })).toBe(true);
+  });
+
+  it("normalizes --flag=value to --flag value and resolves command-aware long flags", () => {
+    expect(isAnswerCorrect("kubectl get pods --namespace=Prod", { answer: "kubectl get pods -n prod" })).toBe(true);
+    expect(isAnswerCorrect("kubectl get pods --all-namespaces", { answer: "kubectl get pods -A" })).toBe(true);
+    expect(isAnswerCorrect("ls --all --human-readable -l", { answer: "ls -lah" })).toBe(true);
+    expect(isAnswerCorrect("docker ps --all --quiet", { answer: "docker ps -aq" })).toBe(true);
+    expect(isAnswerCorrect("grep --ignore-case --recursive error /var/log", { answer: "grep -ri error /var/log" })).toBe(true);
+    expect(isAnswerCorrect("git add --all", { answer: "git add -A" })).toBe(true);
+    expect(isAnswerCorrect('git commit --message "init"', { answer: 'git commit -m "init"' })).toBe(true);
+    expect(isAnswerCorrect("curl --head --location https://example.com", { answer: "curl -IL https://example.com" })).toBe(true);
+    expect(isAnswerCorrect("psql --username=postgres --dbname=app -l", { answer: "psql -U postgres -d app -l" })).toBe(true);
+  });
+
+  it("preserves tar -f placement semantics", () => {
+    expect(isAnswerCorrect("tar -zcf backup.tar.gz /etc", { answer: "tar -czf backup.tar.gz /etc" })).toBe(true);
+    expect(isAnswerCorrect("tar -fcz backup.tar.gz /etc", { answer: "tar -czf backup.tar.gz /etc" })).toBe(false);
+  });
+
+  it("accepts optional leading sudo for privileged commands as equivalent", () => {
+    const res = evaluateCommand("sudo systemctl restart nginx", { answer: "systemctl restart nginx" });
+    expect(res.correct).toBe(true);
+    expect(res.matchKind).toBe("equivalent");
+    expect(res.feedback).toContain("sudo");
+
+    // Non-privileged commands should not silently accept sudo
+    expect(isAnswerCorrect("sudo git status", { answer: "git status" })).toBe(false);
+
+    // Missing required sudo still guides user instead of accepting
+    const missingSudo = evaluateCommand("systemctl restart nginx", { answer: "sudo systemctl restart nginx" });
+    expect(missingSudo.correct).toBe(false);
+    expect(missingSudo.feedback).toContain("sudo");
+  });
+});
+
+describe("expanded syntax hints and diagnostic feedback", () => {
+  it("detects common CLI syntax mistakes", () => {
+    expect(detectSyntaxHint("chown /var/www www-data:www-data")).toContain("chown");
+    expect(detectSyntaxHint("tar -fcz app.tar.gz ./app")).toContain("-f");
+    expect(detectSyntaxHint("find -name '*.log'")).toContain("find");
+    expect(detectSyntaxHint('git commit "fix bug"')).toContain("-m");
+    expect(detectSyntaxHint("kubectl pods get")).toContain("kubectl");
+    expect(detectSyntaxHint("scp app.tar.gz deploy@10.0.0.5 /tmp")).toContain(":");
+    expect(detectSyntaxHint('psql -U postgres "SELECT 1;"')).toContain("-c");
+    expect(detectSyntaxHint("ln -s /etc/nginx/sites-available/app")).toContain("ln -s");
+    expect(detectSyntaxHint("docker ps -all")).toContain("çift tire");
+    // find predicates like -name or -type should not trigger GNU double-dash warning
+    expect(detectSyntaxHint("find /var/log -name '*.log'")).toBeUndefined();
+  });
+
+  it("gives targeted feedback for flag case mismatch, wrong subcommand, and extra/wrong tokens", () => {
+    const caseRes = evaluateCommand("dpkg -i app.deb", { answer: "dpkg -I app.deb" });
+    expect(caseRes.correct).toBe(false);
+    expect(caseRes.feedback).toContain("büyük/küçük harfine");
+
+    const subCmdRes = evaluateCommand("git pull origin main", { answer: "git push origin main" });
+    expect(subCmdRes.correct).toBe(false);
+    expect(subCmdRes.feedback).toContain("alt komut");
+
+    const extraRes = evaluateCommand("ls -la /tmp /var", { answer: "ls -la /tmp" });
+    expect(extraRes.correct).toBe(false);
+    expect(extraRes.feedback).toContain("fazladan");
+
+    const singleDiffRes = evaluateCommand("systemctl status apache2", { answer: "systemctl status nginx" });
+    expect(singleDiffRes.correct).toBe(false);
+    expect(singleDiffRes.feedback).toContain("apache2");
   });
 });

@@ -5,18 +5,18 @@
     {
       "id": "mmon-001",
       "type": "multi-step",
-      "scenario": "CPU spike incelemesinde once load'i gor, sonra en cok CPU tuketen ilk 10 process'i cikar.",
+      "scenario": "CPU spike incelemesinde önce load'i gör, sonra en çok CPU tüketen ilk 10 process'i çıkar.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "uptime",
-          "hint_text": "Load average'i hizli gormek icin `u...` kullan.",
+          "hint_text": "Load average'i hızlı görmek için `u...` kullan.",
           "hint_partial": "upt..."
         },
         {
           "prompt": "$ ",
           "answer": "ps -eo pid,cmd,%cpu,%mem --sort=-%cpu | head -10",
-          "hint_text": "CPU tuketimine gore process siralamasi icin `ps -eo ... --sort=-%cpu` kullan.",
+          "hint_text": "CPU tüketimine göre process sıralaması için `ps -eo ... --sort=-%cpu` kullan.",
           "hint_partial": "ps -eo pid,cmd,%cpu,%mem ..."
         }
       ]
@@ -24,12 +24,12 @@
     {
       "id": "mmon-002",
       "type": "single",
-      "scenario": "CPU saturation var mi anlamak icin run queue ve context switch'i 1 saniyelik 5 ornekle topla.",
+      "scenario": "CPU saturation var mi anlamak için run queue ve context switch'i 1 saniyelik 5 ornekle topla.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "vmstat 1 5",
-          "hint_text": "`vmstat interval count` formati ile birkac ornek topla.",
+          "hint_text": "`vmstat interval count` formatı ile birkaç örnek topla.",
           "hint_partial": "vmstat 1 ..."
         }
       ]
@@ -102,18 +102,18 @@
     {
       "id": "mmon-008",
       "type": "multi-step",
-      "scenario": "Connection patlamasinda once socket ozetini al, sonra en cok baglanti kuran remote endpoint'leri sirala.",
+      "scenario": "Connection patlamasında önce socket özetini al, sonra en çok bağlantı kuran remote endpoint'leri sırala.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "ss -s",
-          "hint_text": "Socket ozetini almak icin `ss ...` kullan.",
+          "hint_text": "Socket özetini almak için `ss ...` kullan.",
           "hint_partial": "ss -..."
         },
         {
           "prompt": "$ ",
           "answer": "ss -tan | awk 'NR>1 {print $5}' | sort | uniq -c | sort -nr | head -10",
-          "hint_text": "Remote endpoint'leri saymak icin `ss -tan` cikisini besinci kolon uzerinden grupla.",
+          "hint_text": "Remote endpoint'leri saymak için `ss -tan` çıkışını besinci kolon üzerinden grupla.",
           "hint_partial": "ss -tan | awk 'NR>1 {print $5}' ..."
         }
       ]
@@ -134,13 +134,161 @@
     {
       "id": "mmon-010",
       "type": "single",
-      "scenario": "Memory pressure bakarken sadece kullanilabilir RAM ve swap basliklarini hizli filtrele.",
+      "scenario": "Memory pressure bakarken sadece kullanılabilir RAM ve swap başlıklarını hızlı filtrele.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo",
-          "hint_text": "Sadece kritik memory satirlarini gormek icin `grep -E` kullan.",
+          "hint_text": "Sadece kritik memory satırlarını görmek için `grep -E` kullan.",
           "hint_partial": "grep -E 'MemAvailable|SwapTotal|SwapFree' ..."
+        }
+      ]
+    },
+    {
+      "id": "mmon-031",
+      "type": "single",
+      "scenario": "Bellek kullanımına göre en yüksek 10 süreci PID, komut ve `%mem` sütunlarıyla sırala.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ps -eo pid,cmd,%mem --sort=-%mem | head -10",
+          "accepted_answers": [
+            "ps -eo pid,cmd,%mem --sort=-%mem | head -10",
+            "ps -eo pid,cmd,%mem --sort=-%mem | head -n 10",
+            "ps aux --sort=-%mem | head -10"
+          ],
+          "hint_text": "`ps -eo` ile bellek sütununu seç, `--sort=-%mem` ile azalan sırala ve `head` ile kes.",
+          "hint_partial": "ps -eo pid,cmd,%mem ...",
+          "explanation": "OOM veya bellek sızıntısı şüphesinde en çok RAM tüketen süreçleri hızlıca üstte listeler."
+        }
+      ]
+    },
+    {
+      "id": "mmon-032",
+      "type": "single",
+      "scenario": "Son 1 saatteki kritik (`err` ve üstü) systemd günlük kayıtlarını sayfalama olmadan listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "journalctl --since \"1 hour ago\" -p err --no-pager",
+          "accepted_answers": [
+            "journalctl --since \"1 hour ago\" -p err --no-pager",
+            "journalctl --since '1 hour ago' -p err --no-pager",
+            "journalctl -p err --since \"1 hour ago\" --no-pager"
+          ],
+          "hint_text": "Zaman penceresi için `--since`, öncelik seviyesi için `-p err` ve `--no-pager` kullan.",
+          "hint_partial": "journalctl --since \"1 hour ago\" ...",
+          "explanation": "Öncelik filtresi (`-p err`) bilgi loglarını eleyip yalnızca gerçek servis/çekirdek hatalarına odaklanmanı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mmon-033",
+      "type": "single",
+      "scenario": "Sistemde başarısız duruma (`failed`) düşmüş systemd servislerini listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl --failed",
+          "accepted_answers": [
+            "systemctl --failed",
+            "systemctl list-units --failed"
+          ],
+          "hint_text": "Hata veren unit'leri tek bakışta görmek için `systemctl` ile `--failed` bayrağını kullan.",
+          "hint_partial": "systemctl --...",
+          "explanation": "`systemctl --failed` sunucu açılışı veya kesinti sonrası çöken tüm servisleri anında listeler."
+        }
+      ]
+    },
+    {
+      "id": "mmon-034",
+      "type": "single",
+      "scenario": "Sunucu açılış süresini ve servis bazlı gecikmeleri en yavaştan başlayarak incele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemd-analyze blame",
+          "accepted_answers": [
+            "systemd-analyze blame",
+            "systemd-analyze blame | head"
+          ],
+          "hint_text": "Açılışta hangi servisin ne kadar sürdüğünü görmek için `systemd-analyze` kullan.",
+          "hint_partial": "systemd-analyze ...",
+          "explanation": "`systemd-analyze blame` her systemd biriminin başlatma süresini azalan sırada raporlayarak boot darboğazlarını ortaya çıkarır."
+        }
+      ]
+    },
+    {
+      "id": "mmon-035",
+      "type": "single",
+      "scenario": "Belirli bir `8080` portunu dinleyen veya kullanan süreçleri `lsof` ile sayısal (DNS çözümlemesiz) olarak bul.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "lsof -nP -i :8080",
+          "accepted_answers": [
+            "lsof -nP -i :8080",
+            "lsof -i :8080 -nP",
+            "lsof -i :8080"
+          ],
+          "hint_text": "DNS ve servis adı çevirisini kapatmak için `-nP`, port için `-i :8080` kullan.",
+          "hint_partial": "lsof -nP ...",
+          "explanation": "`-nP` bayrakları ters DNS ve port-isim çözümlemesini atlayarak `lsof` komutunun yoğun sistemlerde anında yanıt vermesini sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mmon-036",
+      "type": "single",
+      "scenario": "`nginx` kullanıcısına ait açık dosya tanımlayıcılarının toplam sayısını hesapla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "lsof -u nginx | wc -l",
+          "accepted_answers": [
+            "lsof -u nginx | wc -l",
+            "sudo lsof -u nginx | wc -l"
+          ],
+          "hint_text": "Kullanıcı bazlı açık dosyalar için `lsof -u` çıktısını `wc -l` ile say.",
+          "hint_partial": "lsof -u nginx ...",
+          "explanation": "`Too many open files` hatalarından önce bir servis kullanıcısının kaç file descriptor tükettiğini ölçmek için kullanılır."
+        }
+      ]
+    },
+    {
+      "id": "mmon-037",
+      "type": "single",
+      "scenario": "Sistemdeki tüm disklerin inode kullanım oranlarını insan tarafından okunur biçimde kontrol et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "df -ih",
+          "accepted_answers": [
+            "df -ih",
+            "df -hi",
+            "df -i -h"
+          ],
+          "hint_text": "Inode tablosu için `df` komutuna `-i` ve `-h` bayraklarını ekle.",
+          "hint_partial": "df -i...",
+          "explanation": "Diskte yer görünmesine rağmen küçük dosya patlaması yüzünden `No space left on device` hatası alındığında inode doluluğunu gösterir."
+        }
+      ]
+    },
+    {
+      "id": "mmon-038",
+      "type": "single",
+      "scenario": "Sistemdeki çekirdek loglarında OOM killer olaylarını zaman damgasıyla birlikte ara.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "dmesg -T | grep -i oom",
+          "accepted_answers": [
+            "dmesg -T | grep -i oom",
+            "dmesg -T | grep -i 'out of memory'"
+          ],
+          "hint_text": "Okunabilir tarih için `dmesg -T` çıktısında büyük/küçük harf duyarsız `oom` ara.",
+          "hint_partial": "dmesg -T | ...",
+          "explanation": "`dmesg -T` çekirdek mesajlarına gerçek tarih-saat ekler; bellek yetersizliğinden öldürülen süreçleri tespit etmeyi sağlar."
         }
       ]
     }

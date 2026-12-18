@@ -5,12 +5,12 @@
     {
       "id": "mstg-001",
       "type": "single",
-      "scenario": "Yeni disk eklendiginde isim, boyut, fs tipi, UUID ve mountpoint bilgisini tek tabloda cikar.",
+      "scenario": "Yeni disk eklendiginde isim, boyut, fs tipi, UUID ve mountpoint bilgisini tek tabloda çıkar.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "lsblk -o NAME,SIZE,FSTYPE,UUID,MOUNTPOINTS",
-          "hint_text": "Gerekli kolonlari secmek icin `lsblk -o` kullan.",
+          "hint_text": "Gerekli kolonları seçmek için `lsblk -o` kullan.",
           "hint_partial": "lsblk -o ..."
         }
       ]
@@ -50,12 +50,12 @@
     {
       "id": "mstg-004",
       "type": "single",
-      "scenario": "fstab satiri yazmadan once `/dev/sdb1` icin UUID ve fs tipini export formatinda oku.",
+      "scenario": "fstab satırı yazmadan önce `/dev/sdb1` için UUID ve fs tipini export formatında oku.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "blkid -o export /dev/sdb1",
-          "hint_text": "Kolay parse edilecek output icin `blkid -o export` kullan.",
+          "hint_text": "Kolay parse edilecek output için `blkid -o export` kullan.",
           "hint_partial": "blkid -o export ..."
         }
       ]
@@ -63,12 +63,12 @@
     {
       "id": "mstg-005",
       "type": "single",
-      "scenario": "Boot'ta beklenen mount gelmediyse `/etc/fstab` icindeki yorum olmayan entry'leri incele.",
+      "scenario": "Boot'ta beklenen mount gelmediyse `/etc/fstab` içindeki yorum olmayan entry'leri incele.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "grep -vE '^#|^$' /etc/fstab",
-          "hint_text": "Yorum ve bos satirlari atmak icin `grep -vE '^#|^$'` kullan.",
+          "hint_text": "Yorum ve boş satırları atmak için `grep -vE '^#|^$'` kullan.",
           "hint_partial": "grep -vE ..."
         }
       ]
@@ -76,18 +76,18 @@
     {
       "id": "mstg-006",
       "type": "multi-step",
-      "scenario": "fstab degisikliklerini test etmek icin tum entry'leri mount etmeyi dene, sonra mount tablosunu verify et.",
+      "scenario": "fstab değişikliklerini test etmek için tüm entry'leri mount etmeyi dene, sonra mount tablosunu verify et.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "mount -a",
-          "hint_text": "fstab'i test etmek icin `mount ...` calistir.",
+          "hint_text": "fstab'i test etmek için `mount ...` çalıştır.",
           "hint_partial": "mount -..."
         },
         {
           "prompt": "$ ",
           "answer": "findmnt --verify",
-          "hint_text": "Mount tablosu tutarliligini kontrol etmek icin `findmnt ...` kullan.",
+          "hint_text": "Mount tablosu tutarlılığını kontrol etmek için `findmnt ...` kullan.",
           "hint_partial": "findmnt --ve..."
         }
       ]
@@ -108,12 +108,12 @@
     {
       "id": "mstg-008",
       "type": "multi-step",
-      "scenario": "Unmount basarisiz oluyorsa once `/mnt/data` mount'unu tutan process'leri bul, sonra lazy unmount uygula.",
+      "scenario": "Unmount başarısız oluyorsa önce `/mnt/data` mount'unu tutan process'leri bul, sonra lazy unmount uygula.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "lsof +f -- /mnt/data",
-          "hint_text": "Mount'u kullanan process'leri gormek icin `lsof ...` kullan.",
+          "hint_text": "Mount'u kullanan process'leri görmek için `lsof ...` kullan.",
           "hint_partial": "lsof +f ..."
         },
         {
@@ -127,12 +127,12 @@
     {
       "id": "mstg-009",
       "type": "single",
-      "scenario": "Tum block device'leri UUID, label ve fs tipiyle birlikte ozet cikar.",
+      "scenario": "Tüm block device'leri UUID, label ve fs tipiyle birlikte özet çıkar.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "blkid -o list",
-          "hint_text": "Liste formatinda metadata icin `blkid ...` kullan.",
+          "hint_text": "Liste formatında metadata için `blkid ...` kullan.",
           "hint_partial": "blkid -o ..."
         }
       ]
@@ -147,6 +147,152 @@
           "answer": "lsblk -o NAME,SIZE /dev/sdb",
           "hint_text": "Kolon seçmek için `lsblk -o` kullan.",
           "hint_partial": "lsblk -o ..."
+        }
+      ]
+    },
+    {
+      "id": "mstg-031",
+      "type": "single",
+      "scenario": "`/dev/sdb1` bölümünü `ext4` dosya sistemiyle ve `appdata` etiketiyle biçimlendir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "mkfs.ext4 -L appdata /dev/sdb1",
+          "accepted_answers": [
+            "mkfs.ext4 -L appdata /dev/sdb1",
+            "sudo mkfs.ext4 -L appdata /dev/sdb1"
+          ],
+          "hint_text": "ext4 oluşturmak için `mkfs.ext4` ve etiket için `-L` bayrağını kullan.",
+          "hint_partial": "mkfs.ext4 -L ...",
+          "explanation": "`mkfs.ext4 -L` dosya sistemini oluştururken anlamlı bir disk etiketi atar; `LABEL=appdata` ile fstab'da kullanılabilir."
+        }
+      ]
+    },
+    {
+      "id": "mstg-032",
+      "type": "single",
+      "scenario": "`/dev/sdc1` bölümünü `xfs` dosya sistemiyle biçimlendir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "mkfs.xfs /dev/sdc1",
+          "accepted_answers": [
+            "mkfs.xfs /dev/sdc1",
+            "sudo mkfs.xfs /dev/sdc1"
+          ],
+          "hint_text": "XFS dosya sistemi oluşturmak için `mkfs.xfs` aracını kullan.",
+          "hint_partial": "mkfs.xfs ...",
+          "explanation": "XFS büyük dosyalar ve yüksek paralel I/O iş yükleri için kurumsal Linux sunucularda yaygın kullanılan günlüklemeli dosya sistemidir."
+        }
+      ]
+    },
+    {
+      "id": "mstg-033",
+      "type": "single",
+      "scenario": "Bağlı olmayan `/dev/sdb1` ext4 bölümünde dosya sistemi tutarlılık denetimi (`fsck`) çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "e2fsck -f /dev/sdb1",
+          "accepted_answers": [
+            "e2fsck -f /dev/sdb1",
+            "fsck -f /dev/sdb1",
+            "sudo e2fsck -f /dev/sdb1"
+          ],
+          "hint_text": "ext2/3/4 denetimi için `e2fsck` ve temiz görünse de zorunlu kontrol için `-f` kullan.",
+          "hint_partial": "e2fsck -f ...",
+          "explanation": "`e2fsck -f` yalnızca bağlı olmayan (unmounted) bölümde çalıştırılmalıdır; `resize2fs` öncesi tutarlılığı doğrular."
+        }
+      ]
+    },
+    {
+      "id": "mstg-034",
+      "type": "single",
+      "scenario": "2 GB boyutunda `/swapfile` dosyasını `fallocate` ile hızlıca ayır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "fallocate -l 2G /swapfile",
+          "accepted_answers": [
+            "fallocate -l 2G /swapfile",
+            "sudo fallocate -l 2G /swapfile"
+          ],
+          "hint_text": "Boyut belirlemek için `fallocate -l` kullan.",
+          "hint_partial": "fallocate -l ...",
+          "explanation": "`fallocate -l` blokları sıfır yazmadan anında ayırarak `dd`'ye göre çok daha hızlı swap dosyası oluşturur."
+        }
+      ]
+    },
+    {
+      "id": "mstg-035",
+      "type": "single",
+      "scenario": "Hazırlanan `/swapfile` dosyasını swap alanı olarak biçimlendirip etkinleştir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "mkswap /swapfile && swapon /swapfile",
+          "accepted_answers": [
+            "mkswap /swapfile && swapon /swapfile",
+            "sudo mkswap /swapfile && sudo swapon /swapfile"
+          ],
+          "hint_text": "Önce `mkswap`, ardından `swapon` komutlarını zincirle.",
+          "hint_partial": "mkswap /swapfile ...",
+          "explanation": "`mkswap` swap başlığını yazar, `swapon` ise çekirdeğin bu alanı sanal bellek olarak kullanmaya başlamasını sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mstg-036",
+      "type": "single",
+      "scenario": "`/mnt/backup` bağlama noktasını salt okunur (`ro`) olarak `/dev/sdb1` aygıtından bağla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "mount -o ro /dev/sdb1 /mnt/backup",
+          "accepted_answers": [
+            "mount -o ro /dev/sdb1 /mnt/backup",
+            "sudo mount -o ro /dev/sdb1 /mnt/backup"
+          ],
+          "hint_text": "Mount seçenekleri için `-o ro` parametresini kullan.",
+          "hint_partial": "mount -o ro ...",
+          "explanation": "Salt okunur bağlama (`-o ro`) adli inceleme veya yedek doğrulama sırasında diske yanlışlıkla yazılmasını önler."
+        }
+      ]
+    },
+    {
+      "id": "mstg-037",
+      "type": "single",
+      "scenario": "Sistemdeki tüm bağlı dosya sistemlerini ağaç yapısında ve kaynak/tip sütunlarıyla `findmnt` kullanarak listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "findmnt -D",
+          "accepted_answers": [
+            "findmnt -D",
+            "findmnt --df"
+          ],
+          "hint_text": "`findmnt` komutuna `df` benzeri kullanım sütunları ekleyen `-D` bayrağını ver.",
+          "hint_partial": "findmnt -...",
+          "explanation": "`findmnt -D` bağlama noktalarını kaynak, dosya sistemi tipi ve doluluk oranıyla tek tabloda birleştirir."
+        }
+      ]
+    },
+    {
+      "id": "mstg-038",
+      "type": "single",
+      "scenario": "`/var/log` dizininin yalnızca 1 seviye derinlikteki alt dizin boyutlarını insan tarafından okunur biçimde göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "du -h --max-depth=1 /var/log",
+          "accepted_answers": [
+            "du -h --max-depth=1 /var/log",
+            "du -hd 1 /var/log",
+            "du -h -d 1 /var/log"
+          ],
+          "hint_text": "`du -h` ile derinliği sınırlamak için `--max-depth=1` veya `-d 1` kullan.",
+          "hint_partial": "du -h ...",
+          "explanation": "`--max-depth=1` yüzlerce alt dizin çıktısına boğulmadan hangi üst klasörün disk doldurduğunu anında gösterir."
         }
       ]
     }

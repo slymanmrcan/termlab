@@ -137,6 +137,145 @@
           "hint_partial": "/usr/bin/time -f ..."
         }
       ]
+    },
+    {
+      "id": "sshl-031",
+      "type": "single",
+      "scenario": "`/tmp/pipe.fifo` adında bir adlandırılmış boru (`named pipe`) oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "mkfifo /tmp/pipe.fifo",
+          "accepted_answers": [
+            "mkfifo /tmp/pipe.fifo"
+          ],
+          "hint_text": "FIFO özel dosyası oluşturmak için `mkfifo` komutunu kullan.",
+          "hint_partial": "mkfifo ...",
+          "explanation": "`mkfifo` iki bağımsız sürecin diske geçici dosya yazmadan akış üzerinden veri paylaşmasını sağlayan FIFO dosyası oluşturur."
+        }
+      ]
+    },
+    {
+      "id": "sshl-032",
+      "type": "single",
+      "scenario": "Mevcut kabuğun `noclobber` seçeneğini açarak `>` yönlendirmesinin var olan dosyaları yanlışlıkla ezmesini engelle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "set -o noclobber",
+          "accepted_answers": [
+            "set -o noclobber",
+            "set -C"
+          ],
+          "hint_text": "Dosya üzerine yazma korumasını etkinleştirmek için `set -o` veya `-C` kullan.",
+          "hint_partial": "set -o ...",
+          "explanation": "`set -o noclobber` mevcut bir dosyanın `>` ile kazara sıfırlanmasını engeller; kasıtlı ezmek için `>|` gerekir."
+        }
+      ]
+    },
+    {
+      "id": "sshl-033",
+      "type": "single",
+      "scenario": "Bash kabuğunda `shopt` kullanarak glob desenlerinin gizli (`.` ile başlayan) dosyaları da eşlemesini etkinleştir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "shopt -s dotglob",
+          "accepted_answers": [
+            "shopt -s dotglob"
+          ],
+          "hint_text": "Bash kabuk seçeneğini açmak için `shopt -s` ve `dotglob` adını kullan.",
+          "hint_partial": "shopt -s ...",
+          "explanation": "`shopt -s dotglob` `*` deseninin `.env` veya `.gitignore` gibi nokta dosyalarını da kapsamasını sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sshl-034",
+      "type": "single",
+      "scenario": "Eşleşme bulunmadığında `*.log` glob deseninin metin olarak kalması yerine boş genişlemesini sağlamak için `nullglob` seçeneğini aç.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "shopt -s nullglob",
+          "accepted_answers": [
+            "shopt -s nullglob"
+          ],
+          "hint_text": "Boş glob davranışı için `shopt -s` ile `nullglob` seçeneğini etkinleştir.",
+          "hint_partial": "shopt -s ...",
+          "explanation": "`nullglob` kapalıyken eşleşmeyen `*.log` döngüye literal `'*.log'` olarak girer; `nullglob` bu klasik Bash hatasını önler."
+        }
+      ]
+    },
+    {
+      "id": "sshl-035",
+      "type": "single",
+      "scenario": "Geçerli kabukta tüm kaynak limitlerini (`ulimit`) yumuşak (soft) değerleriyle listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ulimit -Sa",
+          "accepted_answers": [
+            "ulimit -Sa",
+            "ulimit -a"
+          ],
+          "hint_text": "Tüm limitleri görmek için `ulimit` ile `-a` veya `-Sa` bayrağını kullan.",
+          "hint_partial": "ulimit -...",
+          "explanation": "`ulimit -Sa` açık dosya, süreç sayısı, yığın boyutu ve core dump limitlerini tek tabloda gösterir."
+        }
+      ]
+    },
+    {
+      "id": "sshl-036",
+      "type": "single",
+      "scenario": "Uzun süren `sync-job` betiğini dosya kilidi meşgulse beklemeden hemen çıkış yapacak (`-n`) şekilde `flock` ile çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "flock -n /tmp/sync.lock ./sync-job.sh",
+          "accepted_answers": [
+            "flock -n /tmp/sync.lock ./sync-job.sh",
+            "flock -n /tmp/sync.lock -c './sync-job.sh'"
+          ],
+          "hint_text": "Bloklamayan kilit için `flock` komutuna `-n` (`--nonblock`) bayrağını ekle.",
+          "hint_partial": "flock -n ...",
+          "explanation": "Cron görevlerinde `flock -n` önceki çalışma hâlâ bitmediyse ikinci bir kopyanın üst üste binmesini engeller."
+        }
+      ]
+    },
+    {
+      "id": "sshl-037",
+      "type": "single",
+      "scenario": "`errors.log` ve `warnings.log` dosyalarının birleştirilmiş çıktısını `less` ile incelemek yerine `paste` ile yan yana iki sütun halinde yazdır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "paste errors.log warnings.log",
+          "accepted_answers": [
+            "paste errors.log warnings.log"
+          ],
+          "hint_text": "İki dosyanın satırlarını yatay sütunlar olarak birleştirmek için `paste` kullan.",
+          "hint_partial": "paste errors.log ...",
+          "explanation": "`paste` birden fazla dosyanın karşılık gelen satırlarını sekme karakteriyle yan yana birleştirir."
+        }
+      ]
+    },
+    {
+      "id": "sshl-038",
+      "type": "single",
+      "scenario": "Komut geçmişinde arama yapmak veya hassas bir komutu geçmişe yazdırmadan geçerli oturumun geçmişini bellekten temizlemek için ilgili komutu çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "history -c",
+          "accepted_answers": [
+            "history -c"
+          ],
+          "hint_text": "Bellekteki geçmiş listesini sıfırlamak için `history` ile `-c` bayrağını kullan.",
+          "hint_partial": "history -...",
+          "explanation": "`history -c` mevcut kabuk oturumunun bellek içi geçmiş listesini temizler; yanlışlıkla girilen token'ların kayda geçmesini önler."
+        }
+      ]
     }
   ]
 }

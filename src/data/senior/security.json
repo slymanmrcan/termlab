@@ -124,6 +124,170 @@
           "hint_partial": "ausearch -k ..."
         }
       ]
+    },
+    {
+      "id": "ssec-031",
+      "type": "single",
+      "scenario": "Sistemdeki tüm SUID biti (`4000`) ayarlı çalıştırılabilir dosyaları yetki yükseltme denetimi için ara.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "find / -perm -4000 -type f 2>/dev/null",
+          "accepted_answers": [
+            "find / -perm -4000 -type f 2>/dev/null",
+            "find / -type f -perm -4000 2>/dev/null",
+            "find / -perm /4000 -type f 2>/dev/null"
+          ],
+          "hint_text": "`find /` ile `-perm -4000` ve erişim hatalarını susturmak için `2>/dev/null` kullan.",
+          "hint_partial": "find / -perm ...",
+          "explanation": "SUID ikilileri dosya sahibinin (çoğunlukla root) yetkisiyle çalışır; beklenmeyen SUID dosyaları ciddi yetki yükseltme riski taşır."
+        }
+      ]
+    },
+    {
+      "id": "ssec-032",
+      "type": "single",
+      "scenario": "Sunucuda herkese yazılabilir (`world-writable`) ancak sticky bit içermeyen dizinleri tespit et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "find / -xdev -type d \\( -perm -0002 -a ! -perm -1000 \\) 2>/dev/null",
+          "accepted_answers": [
+            "find / -xdev -type d \\( -perm -0002 -a ! -perm -1000 \\) 2>/dev/null",
+            "find / -type d -perm -0002 ! -perm -1000 2>/dev/null"
+          ],
+          "hint_text": "Yazma biti `-perm -0002` olup sticky biti `! -perm -1000` olmayan dizinleri `find` ile ara.",
+          "hint_partial": "find / -xdev -type d ...",
+          "explanation": "Sticky bit olmayan world-writable dizinlerde herhangi bir kullanıcı başka kullanıcıların dosyalarını silebilir veya değiştirebilir."
+        }
+      ]
+    },
+    {
+      "id": "ssec-033",
+      "type": "single",
+      "scenario": "Aktif `nftables` güvenlik duvarı kural kümesinin tamamını görüntüle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "nft list ruleset",
+          "accepted_answers": [
+            "nft list ruleset",
+            "sudo nft list ruleset"
+          ],
+          "hint_text": "Modern Linux firewall kurallarını tek seferde dökmek için `nft` alt komutunu kullan.",
+          "hint_partial": "nft list ...",
+          "explanation": "`nft list ruleset` tüm tablo, zincir ve kuralları atomik biçimde geri yüklenebilir formatta gösterir."
+        }
+      ]
+    },
+    {
+      "id": "ssec-034",
+      "type": "single",
+      "scenario": "Bir TLS sertifikasının (`server.crt`) ve özel anahtarının (`server.key`) aynı ortak anahtara ait olduğunu `openssl` ile modül özetini karşılaştırarak kontrol et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "openssl x509 -noout -pubkey -in server.crt | openssl sha256",
+          "accepted_answers": [
+            "openssl x509 -noout -pubkey -in server.crt | openssl sha256",
+            "openssl x509 -in server.crt -noout -pubkey | openssl sha256"
+          ],
+          "hint_text": "Sertifikadan `-pubkey` çıkarıp `openssl sha256` özetini al.",
+          "hint_partial": "openssl x509 -noout -pubkey ...",
+          "explanation": "Sertifika ve özel anahtarın public key SHA-256 özetleri birebir eşleşmiyorsa Nginx/Envoy TLS el sıkışmasını başlatamaz."
+        }
+      ]
+    },
+    {
+      "id": "ssec-035",
+      "type": "single",
+      "scenario": "Linux `auditd` ile `/etc/shadow` dosyasındaki yazma ve öznitelik değişikliklerini `shadow_watch` anahtarıyla izleme kuralı ekle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "auditctl -w /etc/shadow -p wa -k shadow_watch",
+          "accepted_answers": [
+            "auditctl -w /etc/shadow -p wa -k shadow_watch",
+            "sudo auditctl -w /etc/shadow -p wa -k shadow_watch"
+          ],
+          "hint_text": "Dosya izleme için `-w`, yazma/öznitelik için `-p wa` ve etiket için `-k` kullan.",
+          "hint_partial": "auditctl -w /etc/shadow ...",
+          "explanation": "`auditctl -w ... -p wa -k` kritik sistem dosyasına yapılan her yazma veya izin değişimini çekirdek düzeyinde kaydeder."
+        }
+      ]
+    },
+    {
+      "id": "ssec-036",
+      "type": "single",
+      "scenario": "`nginx.service` biriminin systemd güvenlik izolasyon (hardening) puanını ve eksik korumalarını analiz et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemd-analyze security nginx.service",
+          "accepted_answers": [
+            "systemd-analyze security nginx.service",
+            "systemd-analyze security nginx"
+          ],
+          "hint_text": "Servis sandboxing denetimi için `systemd-analyze security` alt komutunu kullan.",
+          "hint_partial": "systemd-analyze security ...",
+          "explanation": "`systemd-analyze security` servisin `ProtectSystem`, `PrivateTmp`, `NoNewPrivileges` gibi izolasyon eksiklerini 0–10 puanla raporlar."
+        }
+      ]
+    },
+    {
+      "id": "ssec-037",
+      "type": "single",
+      "scenario": "Uzak `api.example.com:443` sunucusunun TLS 1.3 desteğini `openssl s_client` ile doğrulayıp bağlantıyı hemen kapat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "openssl s_client -connect api.example.com:443 -tls1_3 </dev/null",
+          "accepted_answers": [
+            "openssl s_client -connect api.example.com:443 -tls1_3 </dev/null",
+            "openssl s_client -tls1_3 -connect api.example.com:443 </dev/null"
+          ],
+          "hint_text": "Protokol sürümü için `-tls1_3`, bağlantıyı sonlandırmak için `</dev/null` kullan.",
+          "hint_partial": "openssl s_client -connect api.example.com:443 ...",
+          "explanation": "`-tls1_3` el sıkışmayı yalnızca TLS 1.3 ile zorlayarak protokol uyumluluğunu ve sunulan cipher suite'i doğrular."
+        }
+      ]
+    },
+    {
+      "id": "ssec-038",
+      "type": "single",
+      "scenario": "AppArmor güvenlik profillerinin sunucudaki enforce/complain durumunu özetle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "aa-status",
+          "accepted_answers": [
+            "aa-status",
+            "sudo aa-status",
+            "apparmor_status"
+          ],
+          "hint_text": "Ubuntu/Debian AppArmor durum raporu için `aa-status` aracını çağır.",
+          "hint_partial": "aa-st...",
+          "explanation": "`aa-status` yüklü, zorunlu (enforce) ve izleme (complain) modundaki AppArmor profilleriyle korunan süreçleri listeler."
+        }
+      ]
+    },
+    {
+      "id": "ssec-039",
+      "type": "single",
+      "scenario": "`/etc/ssh/sshd_config` üzerinde değişiklik yaptıktan sonra `PermitRootLogin` ve `PubkeyAuthentication` etkin değerlerini tek komutta doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sshd -T | grep -E '^(permitrootlogin|pubkeyauthentication) '",
+          "accepted_answers": [
+            "sshd -T | grep -E '^(permitrootlogin|pubkeyauthentication) '",
+            "sudo sshd -T | grep -E '^(permitrootlogin|pubkeyauthentication) '"
+          ],
+          "hint_text": "Etkin SSH ayarlarını döken `sshd -T` çıktısını `grep -E` ile filtrele.",
+          "hint_partial": "sshd -T | grep -E ...",
+          "explanation": "`sshd -T` `/etc/ssh/sshd_config.d/*.conf` dahil tüm katmanlar birleştirildikten sonraki gerçek etkin SSH ayarlarını gösterir."
+        }
+      ]
     }
   ]
 }

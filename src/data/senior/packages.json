@@ -131,6 +131,151 @@
           "hint_partial": "apt-get -s install ..."
         }
       ]
+    },
+    {
+      "id": "spkg-031",
+      "type": "single",
+      "scenario": "Debian/Ubuntu sisteminde yalnızca `unattended-upgrades` yapılandırmasını test etmek için kuru koşu (`--dry-run`) ve hata ayıklama çıktısıyla çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "unattended-upgrade --dry-run --debug",
+          "accepted_answers": [
+            "unattended-upgrade --dry-run --debug",
+            "sudo unattended-upgrade --dry-run --debug"
+          ],
+          "hint_text": "Otomatik güvenlik yamalarını simüle etmek için `unattended-upgrade` ile `--dry-run --debug` kullan.",
+          "hint_partial": "unattended-upgrade --dry-run ...",
+          "explanation": "`--dry-run --debug` gerçekte paket kurmadan hangi güvenlik güncellemelerinin otomatik uygulanacağını satır satır doğrular."
+        }
+      ]
+    },
+    {
+      "id": "spkg-032",
+      "type": "single",
+      "scenario": "RHEL/Rocky sisteminde bir önceki hatalı `dnf` paket işlemini (ID `14`) geri al (`undo`).",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "dnf history undo 14",
+          "accepted_answers": [
+            "dnf history undo 14",
+            "sudo dnf history undo 14"
+          ],
+          "hint_text": "Belirli bir DNF işlem numarasını geri sarmak için `dnf history undo` kullan.",
+          "hint_partial": "dnf history undo ...",
+          "explanation": "`dnf history undo` ilgili işlemde kurulan/güncellenen paketleri önceki sürümlerine geri döndürür."
+        }
+      ]
+    },
+    {
+      "id": "spkg-033",
+      "type": "single",
+      "scenario": "Yalnızca güvenlik tavsiyelerini içeren paketleri yüklemek için DNF ile güvenlik güncellemesi uygula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "dnf upgrade --security",
+          "accepted_answers": [
+            "dnf upgrade --security",
+            "sudo dnf upgrade --security",
+            "dnf update --security"
+          ],
+          "hint_text": "`dnf upgrade` komutunu `--security` filtresiyle sınırla.",
+          "hint_partial": "dnf upgrade ...",
+          "explanation": "`--security` özellik güncellemelerini atlayıp yalnızca CVE/güvenlik yaması içeren paketleri yükselterek regresyon riskini düşürür."
+        }
+      ]
+    },
+    {
+      "id": "spkg-034",
+      "type": "single",
+      "scenario": "Kurulumu yarım kalmış veya yapılandırılamamış tüm Debian paketlerini `dpkg` ile yeniden yapılandır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "dpkg --configure -a",
+          "accepted_answers": [
+            "dpkg --configure -a",
+            "sudo dpkg --configure -a"
+          ],
+          "hint_text": "Yarım kalan tüm paket kurulumlarını tamamlamak için `dpkg` ile `--configure` ve `-a` bayraklarını kullan.",
+          "hint_partial": "dpkg --configure ...",
+          "explanation": "SSH kopması veya disk dolması nedeniyle kilitlenen `apt` durumunu kurtarmak için ilk adımdır."
+        }
+      ]
+    },
+    {
+      "id": "spkg-035",
+      "type": "single",
+      "scenario": "APT paket yükseltmelerini etkileşimsiz (`noninteractive`) CI/CD ortamında çalıştırırken onay sormadan güvenlik yükseltmesi yap.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "DEBIAN_FRONTEND=noninteractive apt-get upgrade -y",
+          "accepted_answers": [
+            "DEBIAN_FRONTEND=noninteractive apt-get upgrade -y",
+            "DEBIAN_FRONTEND=noninteractive apt upgrade -y"
+          ],
+          "hint_text": "Diyalog ekranlarını kapatmak için `DEBIAN_FRONTEND=noninteractive` ortam değişkenini öne ekle.",
+          "hint_partial": "DEBIAN_FRONTEND=noninteractive ...",
+          "explanation": "`DEBIAN_FRONTEND=noninteractive` kurulum sırasında debconf ekranlarının otomasyonu veya Dockerfile build'ini kilitlemesini engeller."
+        }
+      ]
+    },
+    {
+      "id": "spkg-036",
+      "type": "single",
+      "scenario": "RHEL/Rocky sisteminde hangi RPM paketinin `nginx` paketine bağımlı olduğunu (`--whatrequires`) `dnf repoquery` ile sorgula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "dnf repoquery --whatrequires nginx",
+          "accepted_answers": [
+            "dnf repoquery --whatrequires nginx"
+          ],
+          "hint_text": "Ters bağımlılık sorgusu için `dnf repoquery` ve `--whatrequires` kullan.",
+          "hint_partial": "dnf repoquery --whatrequires ...",
+          "explanation": "Bir paketi kaldırmadan önce ona bağımlı diğer paketleri görmek beklenmedik servis kırılmalarını önler."
+        }
+      ]
+    },
+    {
+      "id": "spkg-037",
+      "type": "single",
+      "scenario": "Debian/Ubuntu üzerinde yapılandırma dosyası kalmış (`rc` durumunda) eski paketleri tespit et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "dpkg -l | awk '/^rc/ {print $2}'",
+          "accepted_answers": [
+            "dpkg -l | awk '/^rc/ {print $2}'",
+            "dpkg -l | grep '^rc'"
+          ],
+          "hint_text": "`dpkg -l` çıktısında `rc` ile başlayan satırları `awk` veya `grep` ile filtrele.",
+          "hint_partial": "dpkg -l | ...",
+          "explanation": "`rc` (removed, config-files remain) durumundaki paketler artık kurulu değildir ama `/etc` altında artık dosyalar bırakmıştır."
+        }
+      ]
+    },
+    {
+      "id": "spkg-038",
+      "type": "single",
+      "scenario": "Ubuntu/Debian sisteminde `apt-get` kullanarak ek önerilen (`Recommends`) paketleri kurmadan yalnızca `curl` paketini yükle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "apt-get install --no-install-recommends -y curl",
+          "accepted_answers": [
+            "apt-get install --no-install-recommends -y curl",
+            "apt install --no-install-recommends -y curl",
+            "apt-get install -y --no-install-recommends curl"
+          ],
+          "hint_text": "Gereksiz önerilen paketleri dışlamak için `--no-install-recommends` bayrağını ekle.",
+          "hint_partial": "apt-get install --no-install-recommends ...",
+          "explanation": "`--no-install-recommends` konteyner imajlarında ve minimalist sunucularda saldırı yüzeyini ve disk boyutunu ciddi ölçüde azaltır."
+        }
+      ]
     }
   ]
 }

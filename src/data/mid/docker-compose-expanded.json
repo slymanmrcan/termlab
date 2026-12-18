@@ -200,11 +200,11 @@
     {
       "id": "mdc-011-r1",
       "type": "single",
-      "scenario": "Bakim oncesi `db-1-1` servisini dependency'lerini etkilemeden detached olarak recreate et.",
+      "scenario": "`db` servisini dependency'lerini etkilemeden detached olarak recreate et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose up -d --no-deps db-1-1",
+          "answer": "docker compose up -d --no-deps db",
           "hint_text": "Bagimliliklari atlamak icin `--no-deps` kullan.",
           "hint_partial": "docker compose up ..."
         }
@@ -213,11 +213,11 @@
     {
       "id": "mdc-012-r2",
       "type": "single",
-      "scenario": "Troubleshooting sirasinda `cache-2-2` image'ini cache-2 kullanmadan yeniden build et.",
+      "scenario": "`cache` image'ini cache kullanmadan yeniden build et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose build --no-cache-2 cache-2-2",
+          "answer": "docker compose build --no-cache-2 cache",
           "hint_text": "Cache'siz build icin `--no-cache-2` kullan.",
           "hint_partial": "docker compose build ..."
         }
@@ -226,11 +226,11 @@
     {
       "id": "mdc-013-r3",
       "type": "single",
-      "scenario": "Deploy sonrasi sadece `queue-3` image'ini registry'den cek.",
+      "scenario": "Sadece `queue` image'ini registry'den cek.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose pull queue-3",
+          "answer": "docker compose pull queue",
           "hint_text": "Tek servis image cekmek icin servis adini ekle.",
           "hint_partial": "docker compose pull ..."
         }
@@ -239,11 +239,11 @@
     {
       "id": "mdc-015-r5",
       "type": "single",
-      "scenario": "Yeni acilan hostta durdurulmus `proxy-5` servisini tekrar baslat.",
+      "scenario": "Durdurulmus `proxy` servisini tekrar baslat.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose start proxy-5",
+          "answer": "docker compose start proxy",
           "hint_text": "Tek servis start icin `docker compose start service` kullan.",
           "hint_partial": "docker compose start ..."
         }
@@ -252,11 +252,11 @@
     {
       "id": "mdc-016-r6",
       "type": "single",
-      "scenario": "Runbook adiminda `web-6` servisini SIGKILL ile oldur.",
+      "scenario": "`web` servisini SIGKILL ile oldur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose kill web-6",
+          "answer": "docker compose kill web",
           "hint_text": "Servisi oldurmek icin `docker compose kill` kullan.",
           "hint_partial": "docker compose kill ..."
         }
@@ -265,11 +265,11 @@
     {
       "id": "mdc-018-r8",
       "type": "single",
-      "scenario": "Incident sonrasinda `worker-8` icin canli log takibi yap ama son 50 satirdan basla.",
+      "scenario": "`worker` icin canli log takibi yap ama son 50 satirdan basla.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose logs -f --tail 50 worker-8",
+          "answer": "docker compose logs -f --tail 50 worker",
           "hint_text": "Takip ve tail'i birlikte kullan.",
           "hint_partial": "docker compose logs ..."
         }
@@ -278,11 +278,11 @@
     {
       "id": "mdc-019-r9",
       "type": "single",
-      "scenario": "Bakim oncesi `db-9-9` servisi icinde TTY olmadan environment variable'lari yazdir.",
+      "scenario": "`db` servisi icinde TTY olmadan environment variable'lari yazdir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose exec -T db-9-9 env",
+          "answer": "docker compose exec -T db env",
           "hint_text": "TTY'siz exec icin `-T` kullan.",
           "hint_partial": "docker compose exec ..."
         }
@@ -291,11 +291,11 @@
     {
       "id": "mdc-020-r10",
       "type": "single",
-      "scenario": "Troubleshooting sirasinda `cache-10-10-10` servisini service port'lariyla birlikte one-off olarak calistir.",
+      "scenario": "`cache` servisini service port'lariyla birlikte one-off olarak calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose run --rm --service-ports cache-10-10-10 sh",
+          "answer": "docker compose run --rm --service-ports cache sh",
           "hint_text": "Port publish etmek icin `--service-ports` kullan.",
           "hint_partial": "docker compose run ..."
         }
@@ -304,11 +304,11 @@
     {
       "id": "mdc-021-r11",
       "type": "single",
-      "scenario": "Deploy sonrasi `worker-11` servisinin 80 portunun host mapping'ini goster.",
+      "scenario": "`worker` servisinin 80 portunun host mapping'ini goster.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose port worker-11 80",
+          "answer": "docker compose port worker 80",
           "hint_text": "Port eslemesi icin `docker compose port` kullan.",
           "hint_partial": "docker compose port ..."
         }
@@ -317,11 +317,11 @@
     {
       "id": "mdc-022-r12",
       "type": "single",
-      "scenario": "Kesinti incelemesinde `db-12-12` servisi icindeki `vault-12-12.conf` dosyasini current directory'ye kopyala.",
+      "scenario": "`db` servisi icindeki `vault.conf` dosyasini current directory'ye kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose cp db-12-12:/etc/vault-12/vault-12-12.conf .",
+          "answer": "docker compose cp db:/etc/vault/vault.conf .",
           "hint_text": "Compose tarafinda copy icin `docker compose cp` kullan.",
           "hint_partial": "docker compose cp ..."
         }
@@ -330,11 +330,11 @@
     {
       "id": "mdc-011-r16",
       "type": "single",
-      "scenario": "Incident sonrasinda `worker-16` servisini dependency'lerini etkilemeden detached olarak recreate et.",
+      "scenario": "`worker` servisini dependency'lerini etkilemeden detached olarak recreate et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose up -d --no-deps worker-16",
+          "answer": "docker compose up -d --no-deps worker",
           "hint_text": "Bagimliliklari atlamak icin `--no-deps` kullan.",
           "hint_partial": "docker compose up ..."
         }
@@ -343,11 +343,11 @@
     {
       "id": "mdc-012-r17",
       "type": "single",
-      "scenario": "Bakim oncesi `db-17-17` image'ini cache-17 kullanmadan yeniden build et.",
+      "scenario": "`db` image'ini cache kullanmadan yeniden build et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose build --no-cache-17 db-17-17",
+          "answer": "docker compose build --no-cache-17 db",
           "hint_text": "Cache'siz build icin `--no-cache-17` kullan.",
           "hint_partial": "docker compose build ..."
         }
@@ -356,11 +356,11 @@
     {
       "id": "mdc-013-r18",
       "type": "single",
-      "scenario": "Troubleshooting sirasinda sadece `cache-18-18` image'ini registry'den cek.",
+      "scenario": "Sadece `cache` image'ini registry'den cek.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose pull cache-18-18",
+          "answer": "docker compose pull cache",
           "hint_text": "Tek servis image cekmek icin servis adini ekle.",
           "hint_partial": "docker compose pull ..."
         }
@@ -369,11 +369,11 @@
     {
       "id": "mdc-015-r20",
       "type": "single",
-      "scenario": "Kesinti incelemesinde durdurulmus `bastion-20` servisini tekrar baslat.",
+      "scenario": "Durdurulmus `bastion` servisini tekrar baslat.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose start bastion-20",
+          "answer": "docker compose start bastion",
           "hint_text": "Tek servis start icin `docker compose start service` kullan.",
           "hint_partial": "docker compose start ..."
         }
@@ -382,11 +382,11 @@
     {
       "id": "mdc-016-r21",
       "type": "single",
-      "scenario": "Yeni acilan hostta `proxy-21` servisini SIGKILL ile oldur.",
+      "scenario": "`proxy` servisini SIGKILL ile oldur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose kill proxy-21",
+          "answer": "docker compose kill proxy",
           "hint_text": "Servisi oldurmek icin `docker compose kill` kullan.",
           "hint_partial": "docker compose kill ..."
         }
@@ -395,11 +395,11 @@
     {
       "id": "mdc-017-r22",
       "type": "single",
-      "scenario": "Runbook adiminda `web-22` container'ini once durdurup sonra force ederek sil.",
+      "scenario": "`web` container'ini once durdurup sonra force ederek sil.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose rm -s -f web-22",
+          "answer": "docker compose rm -s -f web",
           "hint_text": "Stop+remove icin `rm -s -f` kullan.",
           "hint_partial": "docker compose rm ..."
         }
@@ -408,11 +408,11 @@
     {
       "id": "mdc-019-r24",
       "type": "single",
-      "scenario": "Incident sonrasinda `worker-24` servisi icinde TTY olmadan environment variable'lari yazdir.",
+      "scenario": "`worker` servisi icinde TTY olmadan environment variable'lari yazdir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose exec -T worker-24 env",
+          "answer": "docker compose exec -T worker env",
           "hint_text": "TTY'siz exec icin `-T` kullan.",
           "hint_partial": "docker compose exec ..."
         }
@@ -421,11 +421,11 @@
     {
       "id": "mdc-021-r26",
       "type": "single",
-      "scenario": "Troubleshooting sirasinda `cache-26-26-26` servisinin 80 portunun host mapping'ini goster.",
+      "scenario": "`cache` servisinin 80 portunun host mapping'ini goster.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose port cache-26-26-26 80",
+          "answer": "docker compose port cache 80",
           "hint_text": "Port eslemesi icin `docker compose port` kullan.",
           "hint_partial": "docker compose port ..."
         }
@@ -434,11 +434,11 @@
     {
       "id": "mdc-022-r27",
       "type": "single",
-      "scenario": "Deploy sonrasi `worker-27` servisi icindeki `redis-27-27.conf` dosyasini current directory'ye kopyala.",
+      "scenario": "`worker` servisi icindeki `redis.conf` dosyasini current directory'ye kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose cp worker-27:/etc/redis-27/redis-27-27.conf .",
+          "answer": "docker compose cp worker:/etc/redis/redis.conf .",
           "hint_text": "Compose tarafinda copy icin `docker compose cp` kullan.",
           "hint_partial": "docker compose cp ..."
         }
@@ -447,11 +447,11 @@
     {
       "id": "mdc-012-r32",
       "type": "single",
-      "scenario": "Incident sonrasinda `worker-32` image'ini cache-32 kullanmadan yeniden build et.",
+      "scenario": "`worker` image'ini cache kullanmadan yeniden build et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose build --no-cache-32 worker-32",
+          "answer": "docker compose build --no-cache-32 worker",
           "hint_text": "Cache'siz build icin `--no-cache-32` kullan.",
           "hint_partial": "docker compose build ..."
         }
@@ -460,11 +460,11 @@
     {
       "id": "mdc-013-r33",
       "type": "single",
-      "scenario": "Bakim oncesi sadece `db-33-33` image'ini registry'den cek.",
+      "scenario": "Sadece `db` image'ini registry'den cek.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose pull db-33-33",
+          "answer": "docker compose pull db",
           "hint_text": "Tek servis image cekmek icin servis adini ekle.",
           "hint_partial": "docker compose pull ..."
         }
@@ -473,11 +473,11 @@
     {
       "id": "mdc-015-r35",
       "type": "single",
-      "scenario": "Deploy sonrasi durdurulmus `queue-35` servisini tekrar baslat.",
+      "scenario": "Durdurulmus `queue` servisini tekrar baslat.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose start queue-35",
+          "answer": "docker compose start queue",
           "hint_text": "Tek servis start icin `docker compose start service` kullan.",
           "hint_partial": "docker compose start ..."
         }
@@ -486,11 +486,11 @@
     {
       "id": "mdc-016-r36",
       "type": "single",
-      "scenario": "Kesinti incelemesinde `bastion-36` servisini SIGKILL ile oldur.",
+      "scenario": "`bastion` servisini SIGKILL ile oldur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose kill bastion-36",
+          "answer": "docker compose kill bastion",
           "hint_text": "Servisi oldurmek icin `docker compose kill` kullan.",
           "hint_partial": "docker compose kill ..."
         }
@@ -499,11 +499,11 @@
     {
       "id": "mdc-017-r37",
       "type": "single",
-      "scenario": "Yeni acilan hostta `proxy-37` container'ini once durdurup sonra force ederek sil.",
+      "scenario": "`proxy` container'ini once durdurup sonra force ederek sil.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose rm -s -f proxy-37",
+          "answer": "docker compose rm -s -f proxy",
           "hint_text": "Stop+remove icin `rm -s -f` kullan.",
           "hint_partial": "docker compose rm ..."
         }
@@ -512,11 +512,11 @@
     {
       "id": "mdc-018-r38",
       "type": "single",
-      "scenario": "Runbook adiminda `web-38` icin canli log takibi yap ama son 50 satirdan basla.",
+      "scenario": "`web` icin canli log takibi yap ama son 50 satirdan basla.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose logs -f --tail 50 web-38",
+          "answer": "docker compose logs -f --tail 50 web",
           "hint_text": "Takip ve tail'i birlikte kullan.",
           "hint_partial": "docker compose logs ..."
         }
@@ -525,11 +525,11 @@
     {
       "id": "mdc-020-r40",
       "type": "single",
-      "scenario": "Incident sonrasinda `proxy-40` servisini service port'lariyla birlikte one-off olarak calistir.",
+      "scenario": "`proxy` servisini service port'lariyla birlikte one-off olarak calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose run --rm --service-ports proxy-40 sh",
+          "answer": "docker compose run --rm --service-ports proxy sh",
           "hint_text": "Port publish etmek icin `--service-ports` kullan.",
           "hint_partial": "docker compose run ..."
         }
@@ -538,11 +538,11 @@
     {
       "id": "mdc-022-r42",
       "type": "single",
-      "scenario": "Troubleshooting sirasinda `cache-42-42-42` servisi icindeki `vault-42-42.conf` dosyasini current directory'ye kopyala.",
+      "scenario": "`cache` servisi icindeki `vault.conf` dosyasini current directory'ye kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose cp cache-42-42-42:/etc/vault-42/vault-42-42.conf .",
+          "answer": "docker compose cp cache:/etc/vault/vault.conf .",
           "hint_text": "Compose tarafinda copy icin `docker compose cp` kullan.",
           "hint_partial": "docker compose cp ..."
         }
@@ -551,11 +551,11 @@
     {
       "id": "mdc-011-r46",
       "type": "single",
-      "scenario": "Runbook adiminda `web-46` servisini dependency'lerini etkilemeden detached olarak recreate et.",
+      "scenario": "`web` servisini dependency'lerini etkilemeden detached olarak recreate et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose up -d --no-deps web-46",
+          "answer": "docker compose up -d --no-deps web",
           "hint_text": "Bagimliliklari atlamak icin `--no-deps` kullan.",
           "hint_partial": "docker compose up ..."
         }
@@ -564,11 +564,11 @@
     {
       "id": "mdc-013-r48",
       "type": "single",
-      "scenario": "Incident sonrasinda sadece `worker-48` image'ini registry'den cek.",
+      "scenario": "Sadece `worker` image'ini registry'den cek.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose pull worker-48",
+          "answer": "docker compose pull worker",
           "hint_text": "Tek servis image cekmek icin servis adini ekle.",
           "hint_partial": "docker compose pull ..."
         }
@@ -577,11 +577,11 @@
     {
       "id": "mdc-015-r50",
       "type": "single",
-      "scenario": "Troubleshooting sirasinda durdurulmus `cache-50-50` servisini tekrar baslat.",
+      "scenario": "Durdurulmus `cache` servisini tekrar baslat.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose start cache-50-50",
+          "answer": "docker compose start cache",
           "hint_text": "Tek servis start icin `docker compose start service` kullan.",
           "hint_partial": "docker compose start ..."
         }
@@ -590,11 +590,11 @@
     {
       "id": "mdc-016-r51",
       "type": "single",
-      "scenario": "Deploy sonrasi `queue-51` servisini SIGKILL ile oldur.",
+      "scenario": "`queue` servisini SIGKILL ile oldur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose kill queue-51",
+          "answer": "docker compose kill queue",
           "hint_text": "Servisi oldurmek icin `docker compose kill` kullan.",
           "hint_partial": "docker compose kill ..."
         }
@@ -603,11 +603,11 @@
     {
       "id": "mdc-017-r52",
       "type": "single",
-      "scenario": "Kesinti incelemesinde `bastion-52` container'ini once durdurup sonra force ederek sil.",
+      "scenario": "`bastion` container'ini once durdurup sonra force ederek sil.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose rm -s -f bastion-52",
+          "answer": "docker compose rm -s -f bastion",
           "hint_text": "Stop+remove icin `rm -s -f` kullan.",
           "hint_partial": "docker compose rm ..."
         }
@@ -616,11 +616,11 @@
     {
       "id": "mdc-018-r53",
       "type": "single",
-      "scenario": "Yeni acilan hostta `proxy-53` icin canli log takibi yap ama son 50 satirdan basla.",
+      "scenario": "`proxy` icin canli log takibi yap ama son 50 satirdan basla.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose logs -f --tail 50 proxy-53",
+          "answer": "docker compose logs -f --tail 50 proxy",
           "hint_text": "Takip ve tail'i birlikte kullan.",
           "hint_partial": "docker compose logs ..."
         }
@@ -629,11 +629,11 @@
     {
       "id": "mdc-019-r54",
       "type": "single",
-      "scenario": "Runbook adiminda `web-54` servisi icinde TTY olmadan environment variable'lari yazdir.",
+      "scenario": "`web` servisi icinde TTY olmadan environment variable'lari yazdir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose exec -T web-54 env",
+          "answer": "docker compose exec -T web env",
           "hint_text": "TTY'siz exec icin `-T` kullan.",
           "hint_partial": "docker compose exec ..."
         }
@@ -642,11 +642,11 @@
     {
       "id": "mdc-020-r55",
       "type": "single",
-      "scenario": "Operasyon kontrolunde `bastion-55` servisini service port'lariyla birlikte one-off olarak calistir.",
+      "scenario": "`bastion` servisini service port'lariyla birlikte one-off olarak calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose run --rm --service-ports bastion-55 sh",
+          "answer": "docker compose run --rm --service-ports bastion sh",
           "hint_text": "Port publish etmek icin `--service-ports` kullan.",
           "hint_partial": "docker compose run ..."
         }
@@ -655,11 +655,11 @@
     {
       "id": "mdc-021-r56",
       "type": "single",
-      "scenario": "Incident sonrasinda `proxy-56` servisinin 80 portunun host mapping'ini goster.",
+      "scenario": "`proxy` servisinin 80 portunun host mapping'ini goster.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose port proxy-56 80",
+          "answer": "docker compose port proxy 80",
           "hint_text": "Port eslemesi icin `docker compose port` kullan.",
           "hint_partial": "docker compose port ..."
         }
@@ -668,11 +668,11 @@
     {
       "id": "mdc-022-r57",
       "type": "single",
-      "scenario": "Bakim oncesi `web-57` servisi icindeki `redis-57-57.conf` dosyasini current directory'ye kopyala.",
+      "scenario": "`web` servisi icindeki `redis.conf` dosyasini current directory'ye kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose cp web-57:/etc/redis-57/redis-57-57.conf .",
+          "answer": "docker compose cp web:/etc/redis/redis.conf .",
           "hint_text": "Compose tarafinda copy icin `docker compose cp` kullan.",
           "hint_partial": "docker compose cp ..."
         }
@@ -681,11 +681,11 @@
     {
       "id": "mdc-011-r61",
       "type": "single",
-      "scenario": "Yeni acilan hostta `proxy-61` servisini dependency'lerini etkilemeden detached olarak recreate et.",
+      "scenario": "`proxy` servisini dependency'lerini etkilemeden detached olarak recreate et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose up -d --no-deps proxy-61",
+          "answer": "docker compose up -d --no-deps proxy",
           "hint_text": "Bagimliliklari atlamak icin `--no-deps` kullan.",
           "hint_partial": "docker compose up ..."
         }
@@ -694,11 +694,11 @@
     {
       "id": "mdc-012-r62",
       "type": "single",
-      "scenario": "Runbook adiminda `web-62` image'ini cache-62 kullanmadan yeniden build et.",
+      "scenario": "`web` image'ini cache kullanmadan yeniden build et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose build --no-cache-62 web-62",
+          "answer": "docker compose build --no-cache-62 web",
           "hint_text": "Cache'siz build icin `--no-cache-62` kullan.",
           "hint_partial": "docker compose build ..."
         }
@@ -707,11 +707,11 @@
     {
       "id": "mdc-015-r65",
       "type": "single",
-      "scenario": "Bakim oncesi durdurulmus `db-65-65` servisini tekrar baslat.",
+      "scenario": "Durdurulmus `db` servisini tekrar baslat.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose start db-65-65",
+          "answer": "docker compose start db",
           "hint_text": "Tek servis start icin `docker compose start service` kullan.",
           "hint_partial": "docker compose start ..."
         }
@@ -720,11 +720,11 @@
     {
       "id": "mdc-016-r66",
       "type": "single",
-      "scenario": "Troubleshooting sirasinda `cache-66-66` servisini SIGKILL ile oldur.",
+      "scenario": "`cache` servisini SIGKILL ile oldur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose kill cache-66-66",
+          "answer": "docker compose kill cache",
           "hint_text": "Servisi oldurmek icin `docker compose kill` kullan.",
           "hint_partial": "docker compose kill ..."
         }
@@ -733,11 +733,11 @@
     {
       "id": "mdc-017-r67",
       "type": "single",
-      "scenario": "Deploy sonrasi `queue-67` container'ini once durdurup sonra force ederek sil.",
+      "scenario": "`queue` container'ini once durdurup sonra force ederek sil.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose rm -s -f queue-67",
+          "answer": "docker compose rm -s -f queue",
           "hint_text": "Stop+remove icin `rm -s -f` kullan.",
           "hint_partial": "docker compose rm ..."
         }
@@ -746,11 +746,11 @@
     {
       "id": "mdc-018-r68",
       "type": "single",
-      "scenario": "Kesinti incelemesinde `bastion-68` icin canli log takibi yap ama son 50 satirdan basla.",
+      "scenario": "`bastion` icin canli log takibi yap ama son 50 satirdan basla.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose logs -f --tail 50 bastion-68",
+          "answer": "docker compose logs -f --tail 50 bastion",
           "hint_text": "Takip ve tail'i birlikte kullan.",
           "hint_partial": "docker compose logs ..."
         }
@@ -759,11 +759,11 @@
     {
       "id": "mdc-019-r69",
       "type": "single",
-      "scenario": "Yeni acilan hostta `proxy-69` servisi icinde TTY olmadan environment variable'lari yazdir.",
+      "scenario": "`proxy` servisi icinde TTY olmadan environment variable'lari yazdir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose exec -T proxy-69 env",
+          "answer": "docker compose exec -T proxy env",
           "hint_text": "TTY'siz exec icin `-T` kullan.",
           "hint_partial": "docker compose exec ..."
         }
@@ -772,11 +772,11 @@
     {
       "id": "mdc-020-r70",
       "type": "single",
-      "scenario": "Runbook adiminda `queue-70` servisini service port'lariyla birlikte one-off olarak calistir.",
+      "scenario": "`queue` servisini service port'lariyla birlikte one-off olarak calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose run --rm --service-ports queue-70 sh",
+          "answer": "docker compose run --rm --service-ports queue sh",
           "hint_text": "Port publish etmek icin `--service-ports` kullan.",
           "hint_partial": "docker compose run ..."
         }
@@ -785,11 +785,11 @@
     {
       "id": "mdc-021-r71",
       "type": "single",
-      "scenario": "Operasyon kontrolunde `bastion-71` servisinin 80 portunun host mapping'ini goster.",
+      "scenario": "`bastion` servisinin 80 portunun host mapping'ini goster.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose port bastion-71 80",
+          "answer": "docker compose port bastion 80",
           "hint_text": "Port eslemesi icin `docker compose port` kullan.",
           "hint_partial": "docker compose port ..."
         }
@@ -798,11 +798,11 @@
     {
       "id": "mdc-022-r72",
       "type": "single",
-      "scenario": "Incident sonrasinda `proxy-72` servisi icindeki `vault-72-72.conf` dosyasini current directory'ye kopyala.",
+      "scenario": "`proxy` servisi icindeki `vault.conf` dosyasini current directory'ye kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose cp proxy-72:/etc/vault-72/vault-72-72.conf .",
+          "answer": "docker compose cp proxy:/etc/vault/vault.conf .",
           "hint_text": "Compose tarafinda copy icin `docker compose cp` kullan.",
           "hint_partial": "docker compose cp ..."
         }
@@ -811,11 +811,11 @@
     {
       "id": "mdc-011-r76",
       "type": "single",
-      "scenario": "Kesinti incelemesinde `bastion-76` servisini dependency'lerini etkilemeden detached olarak recreate et.",
+      "scenario": "`bastion` servisini dependency'lerini etkilemeden detached olarak recreate et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose up -d --no-deps bastion-76",
+          "answer": "docker compose up -d --no-deps bastion",
           "hint_text": "Bagimliliklari atlamak icin `--no-deps` kullan.",
           "hint_partial": "docker compose up ..."
         }
@@ -824,11 +824,11 @@
     {
       "id": "mdc-012-r77",
       "type": "single",
-      "scenario": "Yeni acilan hostta `proxy-77` image'ini cache-77 kullanmadan yeniden build et.",
+      "scenario": "`proxy` image'ini cache kullanmadan yeniden build et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose build --no-cache-77 proxy-77",
+          "answer": "docker compose build --no-cache-77 proxy",
           "hint_text": "Cache'siz build icin `--no-cache-77` kullan.",
           "hint_partial": "docker compose build ..."
         }
@@ -837,11 +837,11 @@
     {
       "id": "mdc-013-r78",
       "type": "single",
-      "scenario": "Runbook adiminda sadece `web-78` image'ini registry'den cek.",
+      "scenario": "Sadece `web` image'ini registry'den cek.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose pull web-78",
+          "answer": "docker compose pull web",
           "hint_text": "Tek servis image cekmek icin servis adini ekle.",
           "hint_partial": "docker compose pull ..."
         }
@@ -850,11 +850,11 @@
     {
       "id": "mdc-015-r80",
       "type": "single",
-      "scenario": "Incident sonrasinda durdurulmus `worker-80` servisini tekrar baslat.",
+      "scenario": "Durdurulmus `worker` servisini tekrar baslat.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose start worker-80",
+          "answer": "docker compose start worker",
           "hint_text": "Tek servis start icin `docker compose start service` kullan.",
           "hint_partial": "docker compose start ..."
         }
@@ -863,11 +863,11 @@
     {
       "id": "mdc-016-r81",
       "type": "single",
-      "scenario": "Bakim oncesi `db-81-81` servisini SIGKILL ile oldur.",
+      "scenario": "`db` servisini SIGKILL ile oldur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose kill db-81-81",
+          "answer": "docker compose kill db",
           "hint_text": "Servisi oldurmek icin `docker compose kill` kullan.",
           "hint_partial": "docker compose kill ..."
         }
@@ -876,11 +876,11 @@
     {
       "id": "mdc-017-r82",
       "type": "single",
-      "scenario": "Troubleshooting sirasinda `cache-82-82` container'ini once durdurup sonra force ederek sil.",
+      "scenario": "`cache` container'ini once durdurup sonra force ederek sil.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose rm -s -f cache-82-82",
+          "answer": "docker compose rm -s -f cache",
           "hint_text": "Stop+remove icin `rm -s -f` kullan.",
           "hint_partial": "docker compose rm ..."
         }
@@ -889,11 +889,11 @@
     {
       "id": "mdc-018-r83",
       "type": "single",
-      "scenario": "Deploy sonrasi `queue-83` icin canli log takibi yap ama son 50 satirdan basla.",
+      "scenario": "`queue` icin canli log takibi yap ama son 50 satirdan basla.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose logs -f --tail 50 queue-83",
+          "answer": "docker compose logs -f --tail 50 queue",
           "hint_text": "Takip ve tail'i birlikte kullan.",
           "hint_partial": "docker compose logs ..."
         }
@@ -902,11 +902,11 @@
     {
       "id": "mdc-019-r84",
       "type": "single",
-      "scenario": "Kesinti incelemesinde `bastion-84` servisi icinde TTY olmadan environment variable'lari yazdir.",
+      "scenario": "`bastion` servisi icinde TTY olmadan environment variable'lari yazdir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose exec -T bastion-84 env",
+          "answer": "docker compose exec -T bastion env",
           "hint_text": "TTY'siz exec icin `-T` kullan.",
           "hint_partial": "docker compose exec ..."
         }
@@ -915,11 +915,11 @@
     {
       "id": "mdc-021-r86",
       "type": "single",
-      "scenario": "Runbook adiminda `queue-86` servisinin 80 portunun host mapping'ini goster.",
+      "scenario": "`queue` servisinin 80 portunun host mapping'ini goster.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose port queue-86 80",
+          "answer": "docker compose port queue 80",
           "hint_text": "Port eslemesi icin `docker compose port` kullan.",
           "hint_partial": "docker compose port ..."
         }
@@ -928,11 +928,11 @@
     {
       "id": "mdc-022-r87",
       "type": "single",
-      "scenario": "Operasyon kontrolunde `bastion-87` servisi icindeki `redis-87-87.conf` dosyasini current directory'ye kopyala.",
+      "scenario": "`bastion` servisi icindeki `redis.conf` dosyasini current directory'ye kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose cp bastion-87:/etc/redis-87/redis-87-87.conf .",
+          "answer": "docker compose cp bastion:/etc/redis/redis.conf .",
           "hint_text": "Compose tarafinda copy icin `docker compose cp` kullan.",
           "hint_partial": "docker compose cp ..."
         }
@@ -941,11 +941,11 @@
     {
       "id": "mdc-011-r91",
       "type": "single",
-      "scenario": "Deploy sonrasi `queue-91` servisini dependency'lerini etkilemeden detached olarak recreate et.",
+      "scenario": "`queue` servisini dependency'lerini etkilemeden detached olarak recreate et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose up -d --no-deps queue-91",
+          "answer": "docker compose up -d --no-deps queue",
           "hint_text": "Bagimliliklari atlamak icin `--no-deps` kullan.",
           "hint_partial": "docker compose up ..."
         }
@@ -954,11 +954,11 @@
     {
       "id": "mdc-012-r92",
       "type": "single",
-      "scenario": "Kesinti incelemesinde `bastion-92` image'ini cache-92 kullanmadan yeniden build et.",
+      "scenario": "`bastion` image'ini cache kullanmadan yeniden build et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose build --no-cache-92 bastion-92",
+          "answer": "docker compose build --no-cache-92 bastion",
           "hint_text": "Cache'siz build icin `--no-cache-92` kullan.",
           "hint_partial": "docker compose build ..."
         }
@@ -967,11 +967,11 @@
     {
       "id": "mdc-013-r93",
       "type": "single",
-      "scenario": "Yeni acilan hostta sadece `proxy-93` image'ini registry'den cek.",
+      "scenario": "Sadece `proxy` image'ini registry'den cek.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose pull proxy-93",
+          "answer": "docker compose pull proxy",
           "hint_text": "Tek servis image cekmek icin servis adini ekle.",
           "hint_partial": "docker compose pull ..."
         }
@@ -980,11 +980,11 @@
     {
       "id": "mdc-016-r96",
       "type": "single",
-      "scenario": "Incident sonrasinda `worker-96` servisini SIGKILL ile oldur.",
+      "scenario": "`worker` servisini SIGKILL ile oldur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose kill worker-96",
+          "answer": "docker compose kill worker",
           "hint_text": "Servisi oldurmek icin `docker compose kill` kullan.",
           "hint_partial": "docker compose kill ..."
         }
@@ -993,11 +993,11 @@
     {
       "id": "mdc-017-r97",
       "type": "single",
-      "scenario": "Bakim oncesi `db-97-97` container'ini once durdurup sonra force ederek sil.",
+      "scenario": "`db` container'ini once durdurup sonra force ederek sil.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose rm -s -f db-97-97",
+          "answer": "docker compose rm -s -f db",
           "hint_text": "Stop+remove icin `rm -s -f` kullan.",
           "hint_partial": "docker compose rm ..."
         }
@@ -1006,11 +1006,11 @@
     {
       "id": "mdc-018-r98",
       "type": "single",
-      "scenario": "Troubleshooting sirasinda `cache-98-98` icin canli log takibi yap ama son 50 satirdan basla.",
+      "scenario": "`cache` icin canli log takibi yap ama son 50 satirdan basla.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose logs -f --tail 50 cache-98-98",
+          "answer": "docker compose logs -f --tail 50 cache",
           "hint_text": "Takip ve tail'i birlikte kullan.",
           "hint_partial": "docker compose logs ..."
         }
@@ -1019,11 +1019,11 @@
     {
       "id": "mdc-019-r99",
       "type": "single",
-      "scenario": "Deploy sonrasi `queue-99` servisi icinde TTY olmadan environment variable'lari yazdir.",
+      "scenario": "`queue` servisi icinde TTY olmadan environment variable'lari yazdir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose exec -T queue-99 env",
+          "answer": "docker compose exec -T queue env",
           "hint_text": "TTY'siz exec icin `-T` kullan.",
           "hint_partial": "docker compose exec ..."
         }
@@ -1032,11 +1032,11 @@
     {
       "id": "mdc-020-r100",
       "type": "single",
-      "scenario": "Kesinti incelemesinde `db-100-100` servisini service port'lariyla birlikte one-off olarak calistir.",
+      "scenario": "`db` servisini service port'lariyla birlikte one-off olarak calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose run --rm --service-ports db-100-100 sh",
+          "answer": "docker compose run --rm --service-ports db sh",
           "hint_text": "Port publish etmek icin `--service-ports` kullan.",
           "hint_partial": "docker compose run ..."
         }
@@ -1045,11 +1045,11 @@
     {
       "id": "mdc-022-r102",
       "type": "single",
-      "scenario": "Runbook adiminda `queue-102` servisi icindeki `vault-102-102.conf` dosyasini current directory'ye kopyala.",
+      "scenario": "`queue` servisi icindeki `vault.conf` dosyasini current directory'ye kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose cp queue-102:/etc/vault-102/vault-102-102.conf .",
+          "answer": "docker compose cp queue:/etc/vault/vault.conf .",
           "hint_text": "Compose tarafinda copy icin `docker compose cp` kullan.",
           "hint_partial": "docker compose cp ..."
         }
@@ -1058,11 +1058,11 @@
     {
       "id": "mdc-011-r106",
       "type": "single",
-      "scenario": "Troubleshooting sirasinda `cache-106-106` servisini dependency'lerini etkilemeden detached olarak recreate et.",
+      "scenario": "`cache` servisini dependency'lerini etkilemeden detached olarak recreate et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose up -d --no-deps cache-106-106",
+          "answer": "docker compose up -d --no-deps cache",
           "hint_text": "Bagimliliklari atlamak icin `--no-deps` kullan.",
           "hint_partial": "docker compose up ..."
         }
@@ -1071,11 +1071,11 @@
     {
       "id": "mdc-012-r107",
       "type": "single",
-      "scenario": "Deploy sonrasi `queue-107` image'ini cache-107 kullanmadan yeniden build et.",
+      "scenario": "`queue` image'ini cache kullanmadan yeniden build et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose build --no-cache-107 queue-107",
+          "answer": "docker compose build --no-cache-107 queue",
           "hint_text": "Cache'siz build icin `--no-cache-107` kullan.",
           "hint_partial": "docker compose build ..."
         }
@@ -1084,11 +1084,11 @@
     {
       "id": "mdc-013-r108",
       "type": "single",
-      "scenario": "Kesinti incelemesinde sadece `bastion-108` image'ini registry'den cek.",
+      "scenario": "Sadece `bastion` image'ini registry'den cek.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose pull bastion-108",
+          "answer": "docker compose pull bastion",
           "hint_text": "Tek servis image cekmek icin servis adini ekle.",
           "hint_partial": "docker compose pull ..."
         }
@@ -1097,11 +1097,11 @@
     {
       "id": "mdc-015-r110",
       "type": "single",
-      "scenario": "Runbook adiminda durdurulmus `web-110` servisini tekrar baslat.",
+      "scenario": "Durdurulmus `web` servisini tekrar baslat.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose start web-110",
+          "answer": "docker compose start web",
           "hint_text": "Tek servis start icin `docker compose start service` kullan.",
           "hint_partial": "docker compose start ..."
         }
@@ -1110,11 +1110,11 @@
     {
       "id": "mdc-017-r112",
       "type": "single",
-      "scenario": "Incident sonrasinda `worker-112` container'ini once durdurup sonra force ederek sil.",
+      "scenario": "`worker` container'ini once durdurup sonra force ederek sil.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose rm -s -f worker-112",
+          "answer": "docker compose rm -s -f worker",
           "hint_text": "Stop+remove icin `rm -s -f` kullan.",
           "hint_partial": "docker compose rm ..."
         }
@@ -1123,11 +1123,11 @@
     {
       "id": "mdc-018-r113",
       "type": "single",
-      "scenario": "Bakim oncesi `db-113-113` icin canli log takibi yap ama son 50 satirdan basla.",
+      "scenario": "`db` icin canli log takibi yap ama son 50 satirdan basla.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose logs -f --tail 50 db-113-113",
+          "answer": "docker compose logs -f --tail 50 db",
           "hint_text": "Takip ve tail'i birlikte kullan.",
           "hint_partial": "docker compose logs ..."
         }
@@ -1136,11 +1136,11 @@
     {
       "id": "mdc-019-r114",
       "type": "single",
-      "scenario": "Troubleshooting sirasinda `cache-114-114` servisi icinde TTY olmadan environment variable'lari yazdir.",
+      "scenario": "`cache` servisi icinde TTY olmadan environment variable'lari yazdir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose exec -T cache-114-114 env",
+          "answer": "docker compose exec -T cache env",
           "hint_text": "TTY'siz exec icin `-T` kullan.",
           "hint_partial": "docker compose exec ..."
         }
@@ -1149,11 +1149,11 @@
     {
       "id": "mdc-020-r115",
       "type": "single",
-      "scenario": "Deploy sonrasi `worker-115` servisini service port'lariyla birlikte one-off olarak calistir.",
+      "scenario": "`worker` servisini service port'lariyla birlikte one-off olarak calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose run --rm --service-ports worker-115 sh",
+          "answer": "docker compose run --rm --service-ports worker sh",
           "hint_text": "Port publish etmek icin `--service-ports` kullan.",
           "hint_partial": "docker compose run ..."
         }
@@ -1162,11 +1162,11 @@
     {
       "id": "mdc-021-r116",
       "type": "single",
-      "scenario": "Kesinti incelemesinde `db-116-116` servisinin 80 portunun host mapping'ini goster.",
+      "scenario": "`db` servisinin 80 portunun host mapping'ini goster.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose port db-116-116 80",
+          "answer": "docker compose port db 80",
           "hint_text": "Port eslemesi icin `docker compose port` kullan.",
           "hint_partial": "docker compose port ..."
         }
@@ -1175,11 +1175,11 @@
     {
       "id": "mdc-022-r117",
       "type": "single",
-      "scenario": "Yeni acilan hostta `cache-117-117` servisi icindeki `redis-117-117.conf` dosyasini current directory'ye kopyala.",
+      "scenario": "`cache` servisi icindeki `redis.conf` dosyasini current directory'ye kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "docker compose cp cache-117-117:/etc/redis-117/redis-117-117.conf .",
+          "answer": "docker compose cp cache:/etc/redis/redis.conf .",
           "hint_text": "Compose tarafinda copy icin `docker compose cp` kullan.",
           "hint_partial": "docker compose cp ..."
         }

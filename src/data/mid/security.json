@@ -18,18 +18,18 @@
     {
       "id": "msec-002",
       "type": "multi-step",
-      "scenario": "sshd config degisikliginden sonra once syntax'i kontrol et, sonra etkili Port degerini dogrula.",
+      "scenario": "sshd config değişikliğinden sonra önce syntax'i kontrol et, sonra etkili Port değerini doğrula.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "sshd -t",
-          "hint_text": "Syntax kontrolu icin `sshd ...` kullan.",
+          "hint_text": "Syntax kontrolü için `sshd ...` kullan.",
           "hint_partial": "sshd -..."
         },
         {
           "prompt": "$ ",
           "answer": "sshd -T | grep '^port '",
-          "hint_text": "Etkili Port ayarini gormek icin `sshd -T` cikisini filtrele.",
+          "hint_text": "Etkili Port ayarını görmek için `sshd -T` çıkışını filtrele.",
           "hint_partial": "sshd -T | ..."
         }
       ]
@@ -122,6 +122,169 @@
           "answer": "fail2ban-client set sshd unbanip 10.0.0.8",
           "hint_text": "IP kaldırmak için `unbanip` komutunu kullan.",
           "hint_partial": "fail2ban-client set sshd ..."
+        }
+      ]
+    },
+    {
+      "id": "msec-031",
+      "type": "single",
+      "scenario": "UFW varsayılan politikasını tüm gelen bağlantıları reddedecek şekilde ayarla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ufw default deny incoming",
+          "accepted_answers": [
+            "ufw default deny incoming",
+            "sudo ufw default deny incoming"
+          ],
+          "hint_text": "Varsayılan gelen trafik kuralı için `ufw default deny` yapısını kullan.",
+          "hint_partial": "ufw default deny ...",
+          "explanation": "Varsayılan gelen trafiği kapatmak yalnızca açıkça izin verilen portların dışarıya açık kalmasını garanti eder."
+        }
+      ]
+    },
+    {
+      "id": "msec-032",
+      "type": "single",
+      "scenario": "SSH portuna gelen kaba kuvvet denemelerini hız sınırlamasına (`limit`) almak için UFW kuralı ekle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ufw limit 22/tcp",
+          "accepted_answers": [
+            "ufw limit 22/tcp",
+            "ufw limit ssh",
+            "sudo ufw limit 22/tcp",
+            "sudo ufw limit ssh"
+          ],
+          "hint_text": "Kısa sürede çok sayıda bağlantı deneyen IP'leri kısıtlamak için `ufw limit` kullan.",
+          "hint_partial": "ufw limit ...",
+          "explanation": "`ufw limit` aynı IP'den 30 saniyede 6 veya daha fazla bağlantı denemesi gelirse yeni bağlantıları otomatik kısıtlar."
+        }
+      ]
+    },
+    {
+      "id": "msec-033",
+      "type": "single",
+      "scenario": "UFW kurallarını silme işlemleri için sıra numaralarıyla birlikte listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ufw status numbered",
+          "accepted_answers": [
+            "ufw status numbered",
+            "sudo ufw status numbered"
+          ],
+          "hint_text": "Kuralların indeks numaralarını görmek için `numbered` seçeneğini ekle.",
+          "hint_partial": "ufw status ...",
+          "explanation": "`ufw status numbered` her kuralın başına numara ekler; böylece `ufw delete <no>` ile hatasız kural silinebilir."
+        }
+      ]
+    },
+    {
+      "id": "msec-034",
+      "type": "single",
+      "scenario": "`release.tar.gz` dosyasının doğrulamasını `SHA256SUMS` dosyasındaki özet değerlerine göre yap.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sha256sum -c SHA256SUMS",
+          "accepted_answers": [
+            "sha256sum -c SHA256SUMS",
+            "sha256sum --check SHA256SUMS"
+          ],
+          "hint_text": "Checksum dosyasından otomatik doğrulama için `-c` bayrağını kullan.",
+          "hint_partial": "sha256sum -c ...",
+          "explanation": "`sha256sum -c` dosyadaki beklenen hash değerlerini indirilen dosyalarla karşılaştırarak bütünlüğü doğrular."
+        }
+      ]
+    },
+    {
+      "id": "msec-035",
+      "type": "single",
+      "scenario": "32 baytlık rastgele hex formatında güvenli bir uygulama gizli anahtarı üret.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "openssl rand -hex 32",
+          "accepted_answers": [
+            "openssl rand -hex 32"
+          ],
+          "hint_text": "Kriptografik rastgele değer üretmek için `openssl rand` ve `-hex` kullan.",
+          "hint_partial": "openssl rand ...",
+          "explanation": "`openssl rand -hex 32` 256-bit (64 hex karakter) kriptografik olarak güvenli token/secret üretir."
+        }
+      ]
+    },
+    {
+      "id": "msec-036",
+      "type": "single",
+      "scenario": "Certbot ile kurulu TLS sertifikalarını ve bitiş tarihlerini listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "certbot certificates",
+          "accepted_answers": [
+            "certbot certificates",
+            "sudo certbot certificates"
+          ],
+          "hint_text": "Mevcut Let's Encrypt sertifikalarını görmek için `certbot` alt komutunu kullan.",
+          "hint_partial": "certbot cert...",
+          "explanation": "`certbot certificates` aktif sertifikaların alan adlarını, dosya yollarını ve kalan geçerlilik günlerini listeler."
+        }
+      ]
+    },
+    {
+      "id": "msec-037",
+      "type": "single",
+      "scenario": "Certbot otomatik sertifika yenileme sürecini gerçek kota harcamadan kuru koşu (`--dry-run`) ile test et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "certbot renew --dry-run",
+          "accepted_answers": [
+            "certbot renew --dry-run",
+            "sudo certbot renew --dry-run"
+          ],
+          "hint_text": "Yenileme akışını test etmek için `renew` ve `--dry-run` bayrağını kullan.",
+          "hint_partial": "certbot renew ...",
+          "explanation": "`--dry-run` staging ortamında doğrulama adımlarını dener; üretim rate-limit kotasını tüketmeden cron/timer sağlığını doğrular."
+        }
+      ]
+    },
+    {
+      "id": "msec-038",
+      "type": "single",
+      "scenario": "Sistemde `/etc/sudoers` dosyasını sözdizimi doğrulamasıyla güvenli biçimde düzenlemek için ilgili aracı aç.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "visudo",
+          "accepted_answers": [
+            "visudo",
+            "sudo visudo"
+          ],
+          "hint_text": "Sudoers dosyası asla doğrudan düzenlenmez; özel kilitlemeli düzenleyiciyi çağır.",
+          "hint_partial": "visu...",
+          "explanation": "`visudo` dosyayı kilitler ve kaydetmeden önce syntax kontrolü yapar; hatalı kural yüzünden root erişimini kaybetmeyi önler."
+        }
+      ]
+    },
+    {
+      "id": "msec-039",
+      "type": "single",
+      "scenario": "`/etc/ssh/sshd_config` dosyasında yorum ve boş satırlar hariç etkin yapılandırma satırlarını listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "grep -Ev '^#|^$' /etc/ssh/sshd_config",
+          "accepted_answers": [
+            "grep -Ev '^#|^$' /etc/ssh/sshd_config",
+            "grep -vE '^#|^$' /etc/ssh/sshd_config"
+          ],
+          "hint_text": "Genişletilmiş regex ile `#` ile başlayan ve boş satırları `-v` ile dışla.",
+          "hint_partial": "grep -Ev ...",
+          "explanation": "Yorum ve boş satırları elemek SSH daemon'da yalnızca aktif güvenlik direktiflerini hızlıca denetlemeni sağlar."
         }
       ]
     }

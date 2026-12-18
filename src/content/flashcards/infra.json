@@ -1,0 +1,134 @@
+[
+  {
+    "id": "fc-301",
+    "front": "git revert ile git reset --hard arasındaki temel fark nedir?",
+    "back": "git revert eski commit'i iptal eden yeni bir commit oluşturur (paylaşılan dallarda güvenlidir); git reset --hard geçmişi geri sarar ve yerel değişiklikleri siler.",
+    "tags": ["git", "recovery", "history"]
+  },
+  {
+    "id": "fc-302",
+    "front": "git reflog ne zaman hayat kurtarır?",
+    "back": "Yanlış reset, rebase veya silinen dal sonrasında HEAD'in son hareketlerini bulup kayıp commit'e geri dönmek için kullanılır.",
+    "tags": ["git", "recovery", "history"]
+  },
+  {
+    "id": "fc-303",
+    "front": "git stash push -u neyi saklar?",
+    "back": "Hem takip edilen (tracked) hem de henüz izlenmeyen (untracked) yerel değişiklikleri geçici olarak rafa kaldırır.",
+    "tags": ["git", "stash"]
+  },
+  {
+    "id": "fc-304",
+    "front": "git rebase ile git merge farkı nedir?",
+    "back": "merge iki dalı bir merge commit ile birleştirir; rebase ise mevcut daldaki commit'leri hedef dalın ucuna doğrusal olarak yeniden uygular.",
+    "tags": ["git", "branch", "history"]
+  },
+  {
+    "id": "fc-305",
+    "front": "git cherry-pick <commit> ne işe yarar?",
+    "back": "Başka bir daldaki tek bir commit'i tüm dalı birleştirmeden mevcut dala uygular; özellikle hotfix aktarımında kullanılır.",
+    "tags": ["git", "branch", "hotfix"]
+  },
+  {
+    "id": "fc-306",
+    "front": "git switch -c feat/auth ile git checkout -b feat/auth farkı?",
+    "back": "İkisi de yeni dal oluşturup geçiş yapar; git switch yalnızca dal işlemleri için tasarlanmış daha modern ve güvenli komuttur.",
+    "tags": ["git", "branch"]
+  },
+  {
+    "id": "fc-307",
+    "front": "git fetch neden git pull'dan önce tercih edilir?",
+    "back": "Uzak depodaki güncellemeleri yerel çalışma ağacına birleştirmeden indirir; önce farkları inceleme şansı verir.",
+    "tags": ["git", "branch"]
+  },
+  {
+    "id": "fc-308",
+    "front": "gh pr checkout 42 komutu ne yapar?",
+    "back": "42 numaralı GitHub Pull Request dalını otomatik olarak yerele çeker ve o dala geçer.",
+    "tags": ["github-cli", "pr", "git"]
+  },
+  {
+    "id": "fc-309",
+    "front": "SSH özel anahtarı (~/.ssh/id_ed25519) neden 600 izinle saklanmalıdır?",
+    "back": "OpenSSH güvenlik gereği grup veya diğer kullanıcıların okuyabildiği özel anahtarları reddeder; dizin 700, özel anahtar 600 olmalıdır.",
+    "tags": ["ssh", "permissions", "security"]
+  },
+  {
+    "id": "fc-310",
+    "front": "ssh -L 5433:127.0.0.1:5432 ops@db-host ne sağlar?",
+    "back": "Yerel 5433 portunu SSH tüneli üzerinden uzak sunucudaki 127.0.0.1:5432 PostgreSQL portuna güvenli şekilde yönlendirir.",
+    "tags": ["ssh", "tunnel", "security"]
+  },
+  {
+    "id": "fc-311",
+    "front": "ssh -J bastion ops@10.0.14.25 bayrağı ne işe yarar?",
+    "back": "Jump host (bastion) üzerinden ara sunucuda oturum açmadan doğrudan iç ağdaki hedef sunucuya atlar.",
+    "tags": ["ssh", "tunnel", "network"]
+  },
+  {
+    "id": "fc-312",
+    "front": "ssh-add -l komutu neyi doğrular?",
+    "back": "Aktif ssh-agent oturumuna yüklenmiş kimlik (anahtar) listesini gösterir; kimlik doğrulama sorunlarında ilk kontrol noktasıdır.",
+    "tags": ["ssh", "security"]
+  },
+  {
+    "id": "fc-313",
+    "front": "ufw default deny incoming kuralı neden temel güvenlik adımıdır?",
+    "back": "Açıkça izin verilmeyen tüm gelen bağlantıları varsayılan olarak engeller; yalnızca tanımlı portlar (ör. 22, 80, 443) erişilebilir kalır.",
+    "tags": ["server", "firewall", "security"]
+  },
+  {
+    "id": "fc-314",
+    "front": "fail2ban-client status sshd neyi gösterir?",
+    "back": "sshd jail'i içindeki başarısız giriş sayısını, aktif yasaklı IP adedini ve banlanan IP listesini raporlar.",
+    "tags": ["server", "security", "ssh"]
+  },
+  {
+    "id": "fc-315",
+    "front": "systemctl reload ile systemctl restart arasındaki fark nedir?",
+    "back": "reload aktif bağlantıları kesmeden yapılandırmayı yeniler; restart ise süreci tamamen durdurup baştan başlatır.",
+    "tags": ["server", "services", "systemctl"]
+  },
+  {
+    "id": "fc-316",
+    "front": "certbot renew --dry-run neden çalıştırılır?",
+    "back": "Gerçek sertifika limitini harcamadan otomatik TLS yenileme akışının ve doğrulama challenge'ının sorunsuz çalıştığını test eder.",
+    "tags": ["server", "nginx", "security"]
+  },
+  {
+    "id": "fc-317",
+    "front": "PostgreSQL'de pg_stat_activity tablosu ne için sorgulanır?",
+    "back": "Aktif bağlantıları, uzun süren sorguları, bekleyen kilitleri (wait_event_type) ve oturum PID'lerini görmek için kullanılır.",
+    "tags": ["postgres", "database", "triage"]
+  },
+  {
+    "id": "fc-318",
+    "front": "pg_cancel_backend(pid) ile pg_terminate_backend(pid) farkı nedir?",
+    "back": "pg_cancel_backend yalnızca çalışan sorguyu iptal eder; pg_terminate_backend ise ilgili istemci bağlantısını tamamen sonlandırır.",
+    "tags": ["postgres", "database", "triage"]
+  },
+  {
+    "id": "fc-319",
+    "front": "pg_dump -Fc neden düz SQL yedeğinden avantajlıdır?",
+    "back": "Custom (-Fc) format sıkıştırılmıştır ve pg_restore ile paralel geri yükleme veya tek tablo seçerek kurtarma imkanı sunar.",
+    "tags": ["postgres", "database", "backup"]
+  },
+  {
+    "id": "fc-320",
+    "front": "EXPLAIN ANALYZE ile düz EXPLAIN arasındaki fark nedir?",
+    "back": "EXPLAIN yalnızca tahmini sorgu planını gösterir; EXPLAIN ANALYZE sorguyu gerçekten çalıştırıp gerçek süre ve satır sayılarını ölçer.",
+    "tags": ["postgres", "database"]
+  },
+  {
+    "id": "fc-321",
+    "front": "pg_isready komutu ne işe yarar?",
+    "back": "PostgreSQL sunucusunun bağlantı kabul edip etmediğini hızlıca kontrol eder; healthcheck ve başlangıç scriptlerinde idealdir.",
+    "tags": ["postgres", "database", "triage"]
+  },
+  {
+    "id": "fc-322",
+    "front": "psql içinde \\dt, \\du ve \\l meta komutları ne listeler?",
+    "back": "\\dt mevcut şemadaki tabloları, \\du kullanıcı/rolleri, \\l ise sunucudaki tüm veritabanlarını listeler.",
+    "tags": ["postgres", "database"]
+  }
+]

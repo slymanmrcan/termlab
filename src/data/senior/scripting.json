@@ -44,18 +44,18 @@
     {
       "id": "sscr-004",
       "type": "multi-step",
-      "scenario": "Prod env dosyasini export ederek yukle, sonra `APP_ENV` degerinin shell'e geldiginin dogrula.",
+      "scenario": "Prod env dosyasını export ederek yükle, sonra `APP_ENV` değerinin shell'e geldiginin doğrula.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "set -a && . ./.env && set +a",
-          "hint_text": "Tum degiskenleri export ederek source etmek icin `set -a` kullan.",
+          "hint_text": "Tüm değişkenleri export ederek source etmek için `set -a` kullan.",
           "hint_partial": "set -a && . ..."
         },
         {
           "prompt": "$ ",
           "answer": "echo $APP_ENV",
-          "hint_text": "Yuklenen degiskeni dogrulamak icin `echo ...` kullan.",
+          "hint_text": "Yuklenen değişkeni doğrulamak için `echo ...` kullan.",
           "hint_partial": "echo $APP..."
         }
       ]
@@ -128,6 +128,164 @@
           "answer": "[ -z \"$1\" ] && { echo usage; exit 1; }",
           "hint_text": "Boş argüman kontrolü için test ve kısa blok kullan.",
           "hint_partial": "[ -z \"$1\" ] && { ..."
+        }
+      ]
+    },
+    {
+      "id": "sscr-031",
+      "type": "single",
+      "scenario": "`API_TOKEN` ortam değişkeni boş veya tanımsızsa betiği açıklayıcı bir hata mesajıyla anında sonlandır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": ": \"${API_TOKEN:?API_TOKEN gerekli}\"",
+          "accepted_answers": [
+            ": \"${API_TOKEN:?API_TOKEN gerekli}\"",
+            ": ${API_TOKEN:?API_TOKEN gerekli}"
+          ],
+          "hint_text": "Zorunlu parametre kontrolü için `:` yerleşik komutu ve `:?` genişletmesini kullan.",
+          "hint_partial": ": \"${API_TOKEN:...",
+          "explanation": "`${VAR:?msg}` değişken tanımsız veya boş olduğunda `msg` iletisini `stderr`'e yazıp kabuğu sıfırdan farklı kodla sonlandırır."
+        }
+      ]
+    },
+    {
+      "id": "sscr-032",
+      "type": "single",
+      "scenario": "`config.json` içindeki `timeout` değerini `30` olarak güncelleyip sonucu geçici dosyadan atomik biçimde geri yaz.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "jq '.timeout = 30' config.json > config.json.tmp && mv config.json.tmp config.json",
+          "accepted_answers": [
+            "jq '.timeout = 30' config.json > config.json.tmp && mv config.json.tmp config.json"
+          ],
+          "hint_text": "`jq` doğrudan aynı dosyaya yazamaz; geçici dosyaya yönlendirip `mv` ile atomik değiştir.",
+          "hint_partial": "jq '.timeout = 30' ...",
+          "explanation": "Aynı dosyaya doğrudan yönlendirme (`> config.json`) dosyayı okumadan sıfırlar; geçici dosya + `mv` atomik güncelleme sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sscr-033",
+      "type": "single",
+      "scenario": "Boşluk içerebilen dosya adlarını bozmadan `logs/` altındaki `.log` dosyalarını null-ayrılmış `while IFS= read -r -d ''` döngüsüyle işle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "find logs -name '*.log' -print0 | while IFS= read -r -d '' f; do wc -l \"$f\"; done",
+          "accepted_answers": [
+            "find logs -name '*.log' -print0 | while IFS= read -r -d '' f; do wc -l \"$f\"; done"
+          ],
+          "hint_text": "`find ... -print0` çıktısını `while IFS= read -r -d ''` ile güvenli oku.",
+          "hint_partial": "find logs -name '*.log' ...",
+          "explanation": "`-print0` ve `read -d ''` NUL karakterini ayırıcı olarak kullanarak boşluk ve satır sonu içeren dosya adlarını güvenle işler."
+        }
+      ]
+    },
+    {
+      "id": "sscr-034",
+      "type": "single",
+      "scenario": "Betiğin bulunduğu gerçek dizin yolunu hangi çalışma dizininden çağrılırsa çağrılsın `SCRIPT_DIR` değişkenine güvenli biçimde ata.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "SCRIPT_DIR=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\"",
+          "accepted_answers": [
+            "SCRIPT_DIR=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\"",
+            "SCRIPT_DIR=$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)"
+          ],
+          "hint_text": "`BASH_SOURCE[0]` üzerinden `dirname`, `cd` ve `pwd` bileşimini kullan.",
+          "hint_partial": "SCRIPT_DIR=\"$(cd ...",
+          "explanation": "`BASH_SOURCE[0]` betik `source` edilse bile doğru yolu verir; `cd && pwd` ise göreli yolları mutlak yola çevirir."
+        }
+      ]
+    },
+    {
+      "id": "sscr-035",
+      "type": "single",
+      "scenario": "`deploy.sh` çalıştırılırken oluşan tüm hata ayıklama satırlarına kaynak dosya ve satır numarasını eklemek için `PS4` değişkenini yapılandır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "PS4='+$BASH_SOURCE:$LINENO: ' bash -x deploy.sh",
+          "accepted_answers": [
+            "PS4='+$BASH_SOURCE:$LINENO: ' bash -x deploy.sh",
+            "PS4=\"+${BASH_SOURCE}:${LINENO}: \" bash -x deploy.sh"
+          ],
+          "hint_text": "`bash -x` izleme ön ekini özelleştirmek için `PS4` ortam değişkenine `$BASH_SOURCE` ve `$LINENO` ver.",
+          "hint_partial": "PS4='+$BASH_SOURCE:...",
+          "explanation": "`PS4` değişkeni `set -x` / `bash -x` çıktısının başına dosya adı ve satır numarası ekleyerek karmaşık scriptlerde hata bulmayı hızlandırır."
+        }
+      ]
+    },
+    {
+      "id": "sscr-036",
+      "type": "single",
+      "scenario": "`hosts.txt` içindeki sunucularda paralel değil, ilk hatada duracak şekilde 3 tekrarlı yeniden deneme (`retry`) için `until` döngüsüyle healthcheck çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "until curl -fsS https://api.internal/health; do sleep 2; done",
+          "accepted_answers": [
+            "until curl -fsS https://api.internal/health; do sleep 2; done"
+          ],
+          "hint_text": "Komut 0 döndürene kadar beklemek için `until ...; do sleep 2; done` yapısını kullan.",
+          "hint_partial": "until curl -fsS ...",
+          "explanation": "`until` döngüsü hedef servis hazır olup `curl -fsS` 2xx döndürene kadar 2 saniyelik aralıklarla bekler."
+        }
+      ]
+    },
+    {
+      "id": "sscr-037",
+      "type": "single",
+      "scenario": "ShellCheck ile `scripts/` dizinindeki tüm `.sh` dosyalarını yalnızca `warning` ve üstü seviyeler için denetle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "shellcheck -S warning scripts/*.sh",
+          "accepted_answers": [
+            "shellcheck -S warning scripts/*.sh",
+            "shellcheck --severity=warning scripts/*.sh"
+          ],
+          "hint_text": "Önem eşiği belirlemek için `shellcheck` komutuna `-S warning` ver.",
+          "hint_partial": "shellcheck -S ...",
+          "explanation": "`-S warning` CI hatlarında düşük öncelikli stil notlarını ayırıp gerçek hata riski taşıyan uyarıları yakalar."
+        }
+      ]
+    },
+    {
+      "id": "sscr-038",
+      "type": "single",
+      "scenario": "`/etc/app/secrets.env` dosyasını yalnızca mevcut süreçte kullanmak üzere `source` etmeden önce izinlerinin `600` olduğunu `stat` ile doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "[ \"$(stat -c %a /etc/app/secrets.env)\" = \"600\" ]",
+          "accepted_answers": [
+            "[ \"$(stat -c %a /etc/app/secrets.env)\" = \"600\" ]",
+            "[[ \"$(stat -c %a /etc/app/secrets.env)\" == \"600\" ]]"
+          ],
+          "hint_text": "Sekizlik izin kodunu almak için `stat -c %a` çıktısını `600` ile karşılaştır.",
+          "hint_partial": "[ \"$(stat -c %a ...",
+          "explanation": "`stat -c %a` dosyanın sekizlik izin modunu döndürür; gizli anahtar dosyalarını yüklemeden önce güvenli izin kontrolü sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sscr-039",
+      "type": "single",
+      "scenario": "`metrics.json` dosyasındaki `services` dizisinden durumu `unhealthy` olan servis adlarını ham metin olarak çıkar.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "jq -r '.services[] | select(.status == \"unhealthy\") | .name' metrics.json",
+          "accepted_answers": [
+            "jq -r '.services[] | select(.status == \"unhealthy\") | .name' metrics.json"
+          ],
+          "hint_text": "`jq -r` içinde `select(.status == ...)` filtresini kullan.",
+          "hint_partial": "jq -r '.services[] | select...",
+          "explanation": "`select(...)` filtresi JSON dizisindeki yalnızca koşula uyan nesneleri geçirir; `-r` tırnak işaretlerini kaldırır."
         }
       ]
     }

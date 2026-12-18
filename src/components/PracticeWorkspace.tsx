@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { commandReferences, TOPIC_RELATED_TAGS } from "../content";
+import { buildCommandBreakdown, type CommandBreakdown } from "../lib/commandExplainer";
 import {
   LEVELS,
   TOPIC_LABELS,
@@ -29,11 +30,40 @@ function QuestionTimer({ running }: { running: boolean }) {
   return <span className="tabular-nums">{formatElapsed(elapsedSeconds)}</span>;
 }
 
+function CommandBreakdownView({ breakdown }: { breakdown: CommandBreakdown }) {
+  return (
+    <div className="space-y-1.5 text-xs">
+      {breakdown.summary ? (
+        <p className="leading-relaxed text-zinc-300">{breakdown.summary}</p>
+      ) : null}
+      {breakdown.commandSummary ? (
+        <p className="font-mono text-[0.68rem] text-zinc-400">
+          Komut: <span className="text-zinc-300">{breakdown.commandSummary}</span>
+        </p>
+      ) : null}
+      {breakdown.parts.length > 0 ? (
+        <div className="flex flex-wrap gap-1.5 pt-0.5">
+          {breakdown.parts.map((part) => (
+            <span
+              key={part.token}
+              className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[0.68rem]"
+            >
+              <code className="font-mono font-medium text-sky-300">{part.token}</code>
+              <span className="text-zinc-400">{part.meaning}</span>
+            </span>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 interface PracticeWorkspaceProps {
   level: QuizLevel;
   topic: QuizTopic;
   sessionSize: SessionSize;
   includeExpanded: boolean;
+  autoAdvance: boolean;
   totalQuestions: number;
   totalAvailableQuestions: number;
   progressCurrent: number;
@@ -46,8 +76,11 @@ interface PracticeWorkspaceProps {
   onLevelChange: (level: QuizLevel) => void;
   onSessionSizeChange: (size: SessionSize) => void;
   onToggleExpanded: () => void;
+  onToggleAutoAdvance: () => void;
   onSubmit: () => void;
   onSkip: () => void;
+  onAdvanceNow: () => void;
+  onPauseAdvance: () => void;
   onHint: () => void;
   onToggleAnswer: () => void;
   onSaveForReview: () => void;
@@ -58,6 +91,8 @@ interface PracticeWorkspaceProps {
   hintMessage: string | null;
   hintStage: number;
   isAdvancing: boolean;
+  awaitingNext: boolean;
+  isAdvancePaused: boolean;
   isLoading: boolean;
   loadError: string | null;
   finished: boolean;
@@ -87,6 +122,7 @@ export function PracticeWorkspace({
   topic,
   sessionSize,
   includeExpanded,
+  autoAdvance,
   totalQuestions,
   totalAvailableQuestions,
   progressCurrent,
@@ -99,8 +135,11 @@ export function PracticeWorkspace({
   onLevelChange,
   onSessionSizeChange,
   onToggleExpanded,
+  onToggleAutoAdvance,
   onSubmit,
   onSkip,
+  onAdvanceNow,
+  onPauseAdvance,
   onHint,
   onToggleAnswer,
   onSaveForReview,
@@ -111,6 +150,8 @@ export function PracticeWorkspace({
   hintMessage,
   hintStage,
   isAdvancing,
+  awaitingNext,
+  isAdvancePaused,
   isLoading,
   loadError,
   finished,
@@ -202,6 +243,26 @@ export function PracticeWorkspace({
     window.addEventListener("keydown", handleGlobalKeyDown);
     return () => window.removeEventListener("keydown", handleGlobalKeyDown);
   }, [isInteractive, isAdvancing, paletteOpen, input.length]);
+
+  // Allow Enter to advance immediately when reviewing post-answer explanation
+  useEffect(() => {
+    if (!awaitingNext || paletteOpen) return;
+
+    const handleAdvanceKey = (e: KeyboardEvent) => {
+      if (e.key === "Enter" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        onAdvanceNow();
+      }
+    };
+
+    window.addEventListener("keydown", handleAdvanceKey);
+    return () => window.removeEventListener("keydown", handleAdvanceKey);
+  }, [awaitingNext, paletteOpen, onAdvanceNow]);
+
+  const currentBreakdown = useMemo(
+    () => (currentStep ? buildCommandBreakdown(currentStep) : null),
+    [currentStep],
+  );
 
   const relatedReferences = useMemo(() => {
     const tags = TOPIC_RELATED_TAGS[topic];
@@ -317,6 +378,24 @@ export function PracticeWorkspace({
             }`}
           >
             {includeExpanded ? "Açık" : `Kapalı (${totalAvailableQuestions})`}
+          </button>
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-zinc-400">Otomatik geç</span>
+          <button
+            type="button"
+            onClick={() => {
+              onToggleAutoAdvance();
+              focusInput();
+            }}
+            className={`rounded-md border px-2 py-0.5 text-[0.68rem] transition-colors ${
+              autoAdvance
+                ? "border-sky-400/35 bg-sky-400/15 text-sky-200"
+                : "border-amber-400/35 bg-amber-400/15 text-amber-200"
+            }`}
+          >
+            {autoAdvance ? "Açık" : "Açıklamada dur"}
           </button>
         </div>
 
@@ -583,10 +662,10 @@ export function PracticeWorkspace({
                   </button>
                 </form>
 
-                {/* Inline Hints / Answer Drawer (Inside the focal block) */}
-                {hintMessage || (showAnswer && currentStep?.answer) ? (
-                  <div className="animate-enter space-y-2 border-t border-white/[0.06] bg-black/25 px-5 py-3 text-xs sm:px-7">
-                    {hintMessage ? (
+                {/* Inline Hints / Answer / Post-Answer Explanation Drawer */}
+                {hintMessage || (showAnswer && currentStep?.answer) || (awaitingNext && currentBreakdown) ? (
+                  <div className="animate-enter space-y-2.5 border-t border-white/[0.06] bg-black/25 px-5 py-3 text-xs sm:px-7">
+                    {hintMessage && !awaitingNext ? (
                       <div className="flex items-start gap-2.5 text-amber-200/95">
                         <span className="shrink-0 rounded bg-amber-400/15 px-2 py-0.5 font-mono text-[0.66rem] uppercase tracking-wider text-amber-300">
                           İpucu {Math.min(hintStage, 2)}/2
@@ -602,12 +681,62 @@ export function PracticeWorkspace({
                       </div>
                     ) : null}
 
-                    {showAnswer && currentStep?.answer ? (
-                      <div className="flex items-center gap-2.5 font-mono text-sm text-emerald-200">
-                        <span className="shrink-0 rounded bg-emerald-400/15 px-2 py-0.5 text-[0.66rem] uppercase tracking-wider text-emerald-300">
-                          Cevap
-                        </span>
-                        <code>{currentStep.answer}</code>
+                    {showAnswer && currentStep?.answer && !awaitingNext ? (
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2.5 font-mono text-sm text-emerald-200">
+                          <span className="shrink-0 rounded bg-emerald-400/15 px-2 py-0.5 text-[0.66rem] uppercase tracking-wider text-emerald-300">
+                            Cevap
+                          </span>
+                          <code>{currentStep.answer}</code>
+                        </div>
+                        {currentBreakdown ? (
+                          <div className="pl-1">
+                            <CommandBreakdownView breakdown={currentBreakdown} />
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+
+                    {awaitingNext && currentBreakdown ? (
+                      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <div className="flex items-center gap-2">
+                            <span className="rounded bg-sky-400/15 px-2 py-0.5 font-mono text-[0.66rem] uppercase tracking-wider text-sky-300">
+                              Ne Yaptı?
+                            </span>
+                            {currentStep?.answer ? (
+                              <code className="truncate font-mono text-xs text-emerald-200">
+                                {currentStep.answer}
+                              </code>
+                            ) : null}
+                          </div>
+                          <CommandBreakdownView breakdown={currentBreakdown} />
+                        </div>
+
+                        <div className="flex shrink-0 items-center gap-1.5 font-mono text-xs">
+                          {!isAdvancePaused ? (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onPauseAdvance();
+                              }}
+                              className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-zinc-300 transition-colors hover:border-amber-400/40 hover:text-amber-200"
+                            >
+                              Duraklat
+                            </button>
+                          ) : null}
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onAdvanceNow();
+                            }}
+                            className="rounded-lg bg-sky-400 px-3 py-1.5 font-semibold text-slate-950 transition-opacity hover:opacity-90"
+                          >
+                            Sonraki ↵
+                          </button>
+                        </div>
                       </div>
                     ) : null}
                   </div>
@@ -722,6 +851,22 @@ export function PracticeWorkspace({
                 }`}
               >
                 {includeExpanded ? "+ varyasyonlar açık" : `havuz: ${totalAvailableQuestions}`}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleAutoAdvance();
+                  focusInput();
+                }}
+                title="Doğru cevap sonrası otomatik geçişi aç/kapat (açıklamayı rahat okumak için duraklat)"
+                className={`rounded-lg border px-2 py-0.5 transition-colors ${
+                  autoAdvance
+                    ? "border-white/[0.06] bg-white/[0.02] text-zinc-500 hover:text-zinc-300"
+                    : "border-amber-400/35 bg-amber-400/12 text-amber-200"
+                }`}
+              >
+                {autoAdvance ? "oto-geçiş: açık" : "açıklamada dur"}
               </button>
 
               <button

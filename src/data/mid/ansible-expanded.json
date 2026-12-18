@@ -5,11 +5,11 @@
     {
       "id": "mans-001-exp-001",
       "type": "single",
-      "scenario": "Gece vardiyasinda playbook'u sadece `web-201` grubunda calistir.",
+      "scenario": "`deploy.yml` playbook'unu `prod.ini` envanteriyle kullan: playbook'u sadece `frontend` grubunda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-201.yml -i inventory-201 --limit web-201",
+          "answer": "ansible-playbook deploy.yml -i prod.ini --limit frontend",
           "hint_text": "Host limit icin `--limit` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -18,11 +18,11 @@
     {
       "id": "mans-002-exp-002",
       "type": "single",
-      "scenario": "Audit sirasinda playbook'ta sadece `deploy` tag'li task'lari calistir.",
+      "scenario": "`release.yml` playbook'unu `prod.ini` envanteriyle kullan: playbook'ta sadece `deploy` tag'li task'lari calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-202.yml -i inventory-202 --tags deploy",
+          "answer": "ansible-playbook release.yml -i prod.ini --tags deploy",
           "hint_text": "Tag filtre icin `--tags` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -31,11 +31,11 @@
     {
       "id": "mans-003-exp-003",
       "type": "single",
-      "scenario": "Bakim penceresinde playbook'ta `restart` tag'li task'lari atla.",
+      "scenario": "`provision.yml` playbook'unu `prod.ini` envanteriyle kullan: playbook'ta `restart` tag'li task'lari atla.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-203.yml -i inventory-203 --skip-tags restart",
+          "answer": "ansible-playbook provision.yml -i prod.ini --skip-tags restart",
           "hint_text": "Tag atlamak icin `--skip-tags` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -44,11 +44,11 @@
     {
       "id": "mans-004-exp-004",
       "type": "single",
-      "scenario": "Incident triajinda `group_vars/prod-204.yml` dosyasini ansible-vault ile sifrele.",
+      "scenario": "`group_vars/staging.yml` dosyasini ansible-vault ile sifrele.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-vault encrypt group_vars/prod-204.yml",
+          "answer": "ansible-vault encrypt group_vars/staging.yml",
           "hint_text": "Vault sifreleme icin `ansible-vault encrypt` kullan.",
           "hint_partial": "ansible-vault ..."
         }
@@ -57,11 +57,11 @@
     {
       "id": "mans-005-exp-005",
       "type": "single",
-      "scenario": "Release kontrolunde `group_vars/prod-205.yml` dosyasini ansible-vault ile goruntule.",
+      "scenario": "`group_vars/staging.yml` dosyasini ansible-vault ile goruntule.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-vault view group_vars/prod-205.yml",
+          "answer": "ansible-vault view group_vars/staging.yml",
           "hint_text": "Vault dosyasini okumak icin `ansible-vault view` kullan.",
           "hint_partial": "ansible-vault ..."
         }
@@ -70,11 +70,11 @@
     {
       "id": "mans-006-exp-006",
       "type": "single",
-      "scenario": "Ops handover'da `requirements-206.yml` icindeki collection ve role'leri yukle.",
+      "scenario": "`galaxy.yml` icindeki collection ve role'leri yukle.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-galaxy install -r requirements-206.yml",
+          "answer": "ansible-galaxy install -r galaxy.yml",
           "hint_text": "Requirements dosyasini install etmek icin `ansible-galaxy install -r` kullan.",
           "hint_partial": "ansible-galaxy ..."
         }
@@ -83,11 +83,11 @@
     {
       "id": "mans-007-exp-007",
       "type": "single",
-      "scenario": "On-call gorevinde tum host'lara `app-207.conf` dosyasini kopyala.",
+      "scenario": "Tum host'lara `proxy.conf` dosyasini kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-207 -m copy -a 'src=app-207.conf dest=/etc/app/proxy-207/app/proxy-207-207.conf'",
+          "answer": "ansible all -i inventory -m copy -a 'src=proxy.conf dest=/etc/proxy/proxy.conf'",
           "hint_text": "Copy module icin `-m copy -a` kullan.",
           "hint_partial": "ansible all ..."
         }
@@ -96,11 +96,11 @@
     {
       "id": "mans-008-exp-008",
       "type": "single",
-      "scenario": "Kesinti sonrasi tum host'larda haproxy-208 service'ini restart et.",
+      "scenario": "Tum host'larda haproxy service'ini restart et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-208 -b -m service -a 'name=haproxy-208 state=restarted'",
+          "answer": "ansible all -i inventory -b -m service -a 'name=haproxy state=restarted'",
           "hint_text": "Service module ile restart et.",
           "hint_partial": "ansible all ..."
         }
@@ -109,11 +109,11 @@
     {
       "id": "mans-009-exp-009",
       "type": "single",
-      "scenario": "Gece vardiyasinda playbook'u diff modda calistir.",
+      "scenario": "`deploy.yml` playbook'unu `prod.ini` envanteriyle kullan: playbook'u diff modda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-209.yml -i inventory-209 --diff",
+          "answer": "ansible-playbook deploy.yml -i prod.ini --diff",
           "hint_text": "Degisiklik diff'i icin `--diff` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -122,11 +122,11 @@
     {
       "id": "mans-001-r1-exp-011",
       "type": "single",
-      "scenario": "Bakim penceresinde bakim oncesi playbook'u sadece `queue-211-211-1` grubunda calistir.",
+      "scenario": "Playbook'u sadece `queue` grubunda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-1.yml -i inventory-211-1 --limit queue-211-211-1",
+          "answer": "ansible-playbook site.yml -i inventory --limit queue",
           "hint_text": "Host limit icin `--limit` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -135,11 +135,11 @@
     {
       "id": "mans-004-r4-exp-014",
       "type": "single",
-      "scenario": "Ops handover'da kesinti incelemesinde `group_vars/monitoring-4-4.yml` dosyasini ansible-vault ile sifrele.",
+      "scenario": "`group_vars/monitoring.yml` dosyasini ansible-vault ile sifrele.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-vault encrypt group_vars/monitoring-4-4.yml",
+          "answer": "ansible-vault encrypt group_vars/monitoring.yml",
           "hint_text": "Vault sifreleme icin `ansible-vault encrypt` kullan.",
           "hint_partial": "ansible-vault ..."
         }
@@ -148,11 +148,11 @@
     {
       "id": "mans-005-r5-exp-015",
       "type": "single",
-      "scenario": "On-call gorevinde yeni acilan hostta `group_vars/payments-5-5.yml` dosyasini ansible-vault ile goruntule.",
+      "scenario": "`group_vars/payments.yml` dosyasini ansible-vault ile goruntule.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-vault view group_vars/payments-5-5.yml",
+          "answer": "ansible-vault view group_vars/payments.yml",
           "hint_text": "Vault dosyasini okumak icin `ansible-vault view` kullan.",
           "hint_partial": "ansible-vault ..."
         }
@@ -161,11 +161,11 @@
     {
       "id": "mans-007-r7-exp-017",
       "type": "single",
-      "scenario": "Gece vardiyasinda operasyon kontrolunde tum host'lara `app-7.conf` dosyasini kopyala.",
+      "scenario": "Tum host'lara `web.conf` dosyasini kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-217-7 -m copy -a 'src=app-7.conf dest=/etc/app/web-217-217/bastion-7/app/web-217-217/bastion-7-7.conf'",
+          "answer": "ansible all -i inventory -m copy -a 'src=web.conf dest=/etc/web/web.conf'",
           "hint_text": "Copy module icin `-m copy -a` kullan.",
           "hint_partial": "ansible all ..."
         }
@@ -174,11 +174,11 @@
     {
       "id": "mans-008-r8-exp-018",
       "type": "single",
-      "scenario": "Audit sirasinda incident sonrasinda tum host'larda postgres-218-8-8 service'ini restart et.",
+      "scenario": "Tum host'larda postgres service'ini restart et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-218-8 -b -m service -a 'name=postgres-218-8-8 state=restarted'",
+          "answer": "ansible all -i inventory -b -m service -a 'name=postgres state=restarted'",
           "hint_text": "Service module ile restart et.",
           "hint_partial": "ansible all ..."
         }
@@ -187,11 +187,11 @@
     {
       "id": "mans-001-r11-exp-021",
       "type": "single",
-      "scenario": "Release kontrolunde deploy sonrasi playbook'u sadece `bastion-221-11` grubunda calistir.",
+      "scenario": "Playbook'u sadece `bastion` grubunda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-11.yml -i inventory-221-11 --limit bastion-221-11",
+          "answer": "ansible-playbook site.yml -i inventory --limit bastion",
           "hint_text": "Host limit icin `--limit` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -200,11 +200,11 @@
     {
       "id": "mans-004-r14-exp-024",
       "type": "single",
-      "scenario": "Kesinti sonrasi runbook adiminda `group_vars/stage-14-14-14.yml` dosyasini ansible-vault ile sifrele.",
+      "scenario": "`group_vars/stage.yml` dosyasini ansible-vault ile sifrele.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-vault encrypt group_vars/stage-14-14-14.yml",
+          "answer": "ansible-vault encrypt group_vars/stage.yml",
           "hint_text": "Vault sifreleme icin `ansible-vault encrypt` kullan.",
           "hint_partial": "ansible-vault ..."
         }
@@ -213,11 +213,11 @@
     {
       "id": "mans-005-r15-exp-025",
       "type": "single",
-      "scenario": "Gece vardiyasinda operasyon kontrolunde `group_vars/dev-15-15.yml` dosyasini ansible-vault ile goruntule.",
+      "scenario": "`group_vars/dev.yml` dosyasini ansible-vault ile goruntule.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-vault view group_vars/dev-15-15.yml",
+          "answer": "ansible-vault view group_vars/dev.yml",
           "hint_text": "Vault dosyasini okumak icin `ansible-vault view` kullan.",
           "hint_partial": "ansible-vault ..."
         }
@@ -226,11 +226,11 @@
     {
       "id": "mans-007-r17-exp-027",
       "type": "single",
-      "scenario": "Bakim penceresinde bakim oncesi tum host'lara `app-17.conf` dosyasini kopyala.",
+      "scenario": "Tum host'lara `queue.conf` dosyasini kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-227-17 -m copy -a 'src=app-17.conf dest=/etc/app/queue-227-227/queue-227-227-17-17/app/queue-227-227/queue-227-227-17-17-17.conf'",
+          "answer": "ansible all -i inventory -m copy -a 'src=queue.conf dest=/etc/queue/queue.conf'",
           "hint_text": "Copy module icin `-m copy -a` kullan.",
           "hint_partial": "ansible all ..."
         }
@@ -239,11 +239,11 @@
     {
       "id": "mans-008-r18-exp-028",
       "type": "single",
-      "scenario": "Incident triajinda troubleshooting sirasinda tum host'larda vault-18 service'ini restart et.",
+      "scenario": "Tum host'larda vault service'ini restart et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-228-18 -b -m service -a 'name=vault-18 state=restarted'",
+          "answer": "ansible all -i inventory -b -m service -a 'name=vault state=restarted'",
           "hint_text": "Service module ile restart et.",
           "hint_partial": "ansible all ..."
         }
@@ -252,11 +252,11 @@
     {
       "id": "mans-001-r21-exp-031",
       "type": "single",
-      "scenario": "On-call gorevinde yeni acilan hostta playbook'u sadece `cache-231-21-21` grubunda calistir.",
+      "scenario": "Playbook'u sadece `cache` grubunda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-21.yml -i inventory-231-21 --limit cache-231-21-21",
+          "answer": "ansible-playbook site.yml -i inventory --limit cache",
           "hint_text": "Host limit icin `--limit` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -265,11 +265,11 @@
     {
       "id": "mans-004-r24-exp-034",
       "type": "single",
-      "scenario": "Audit sirasinda incident sonrasinda `group_vars/ops-24-24.yml` dosyasini ansible-vault ile sifrele.",
+      "scenario": "`group_vars/ops.yml` dosyasini ansible-vault ile sifrele.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-vault encrypt group_vars/ops-24-24.yml",
+          "answer": "ansible-vault encrypt group_vars/ops.yml",
           "hint_text": "Vault sifreleme icin `ansible-vault encrypt` kullan.",
           "hint_partial": "ansible-vault ..."
         }
@@ -278,11 +278,11 @@
     {
       "id": "mans-007-r27-exp-037",
       "type": "single",
-      "scenario": "Release kontrolunde deploy sonrasi tum host'lara `app-27.conf` dosyasini kopyala.",
+      "scenario": "Tum host'lara `cache.conf` dosyasini kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-237-27 -m copy -a 'src=app-27.conf dest=/etc/app/cache-237-237/queue-27-27/app/cache-237-237/queue-27-27-27.conf'",
+          "answer": "ansible all -i inventory -m copy -a 'src=cache.conf dest=/etc/cache/cache.conf'",
           "hint_text": "Copy module icin `-m copy -a` kullan.",
           "hint_partial": "ansible all ..."
         }
@@ -291,11 +291,11 @@
     {
       "id": "mans-008-r28-exp-038",
       "type": "single",
-      "scenario": "Ops handover'da kesinti incelemesinde tum host'larda traefik-28 service'ini restart et.",
+      "scenario": "Tum host'larda traefik service'ini restart et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-238-28 -b -m service -a 'name=traefik-28 state=restarted'",
+          "answer": "ansible all -i inventory -b -m service -a 'name=traefik state=restarted'",
           "hint_text": "Service module ile restart et.",
           "hint_partial": "ansible all ..."
         }
@@ -304,11 +304,11 @@
     {
       "id": "mans-007-r37-exp-047",
       "type": "single",
-      "scenario": "On-call gorevinde yeni acilan hostta tum host'lara `app-37.conf` dosyasini kopyala.",
+      "scenario": "Tum host'lara `worker.conf` dosyasini kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-247-37 -m copy -a 'src=app-37.conf dest=/etc/app/proxy-247/cache-247-37-37/app/proxy-247/cache-247-37-37-37.conf'",
+          "answer": "ansible all -i inventory -m copy -a 'src=worker.conf dest=/etc/worker/worker.conf'",
           "hint_text": "Copy module icin `-m copy -a` kullan.",
           "hint_partial": "ansible all ..."
         }

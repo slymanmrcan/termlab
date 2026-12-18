@@ -5,11 +5,11 @@
     {
       "id": "sans-001-exp-001",
       "type": "single",
-      "scenario": "Gece vardiyasinda playbook syntax check yap.",
+      "scenario": "`deploy.yml` playbook'unu `prod.ini` envanteriyle kullan: playbook syntax check yap.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-201.yml -i inventory-201 --syntax-check",
+          "answer": "ansible-playbook deploy.yml -i prod.ini --syntax-check",
           "hint_text": "Syntax kontrolu icin `--syntax-check` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -18,11 +18,11 @@
     {
       "id": "sans-002-exp-002",
       "type": "single",
-      "scenario": "Audit sirasinda `Deploy app` task'inden baslayarak playbook'u calistir.",
+      "scenario": "`release.yml` playbook'unu `prod.ini` envanteriyle kullan: `Deploy app` task'inden baslayarak playbook'u calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-202.yml -i inventory-202 --start-at-task 'Deploy app'",
+          "answer": "ansible-playbook release.yml -i prod.ini --start-at-task 'Deploy app'",
           "hint_text": "Belirli task'ten devam etmek icin `--start-at-task` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -31,11 +31,11 @@
     {
       "id": "sans-003-exp-003",
       "type": "single",
-      "scenario": "Bakim penceresinde playbook'u sadece `queue-203-203` ve `prod` kesisimi host'larda calistir.",
+      "scenario": "Playbook'u sadece `queue` ve `prod` kesisimi host'larda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-203.yml -i inventory-203 --limit 'queue-203-203:&prod'",
+          "answer": "ansible-playbook site.yml -i inventory --limit 'queue:&prod'",
           "hint_text": "Inventory pattern ile grup kesisimi al.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -44,11 +44,11 @@
     {
       "id": "sans-004-exp-004",
       "type": "single",
-      "scenario": "Incident triajinda `group_vars/prod-204.yml` vault dosyasinin sifresini degistir.",
+      "scenario": "`group_vars/staging.yml` vault dosyasinin sifresini degistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-vault rekey group_vars/prod-204.yml",
+          "answer": "ansible-vault rekey group_vars/staging.yml",
           "hint_text": "Vault rekey icin `ansible-vault rekey` kullan.",
           "hint_partial": "ansible-vault ..."
         }
@@ -57,11 +57,11 @@
     {
       "id": "sans-005-exp-005",
       "type": "single",
-      "scenario": "Release kontrolunde `requirements-205.yml` icindeki role'leri yukle.",
+      "scenario": "`galaxy.yml` icindeki role'leri yukle.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-galaxy role install -r requirements-205.yml",
+          "answer": "ansible-galaxy role install -r galaxy.yml",
           "hint_text": "Role install icin `ansible-galaxy role install -r` kullan.",
           "hint_partial": "ansible-galaxy ..."
         }
@@ -70,11 +70,11 @@
     {
       "id": "sans-006-exp-006",
       "type": "single",
-      "scenario": "Ops handover'da tum host'larda `/srv/app/queue-206-206/app/queue-206` directory'sini 0755 ile olustur.",
+      "scenario": "Tum host'larda `/srv/app/queue/app/queue` directory'sini 0755 ile olustur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-206 -b -m file -a 'path=/srv/app/queue-206-206/app/queue-206 state=directory mode=3'",
+          "answer": "ansible all -i inventory -b -m file -a 'path=/srv/app/queue/app/queue state=directory mode=3'",
           "hint_text": "File module ile directory olustur.",
           "hint_partial": "ansible all ..."
         }
@@ -83,11 +83,11 @@
     {
       "id": "sans-008-exp-008",
       "type": "single",
-      "scenario": "Kesinti sonrasi playbook'u `env=prod` extra var'i ile calistir.",
+      "scenario": "`deploy.yml` playbook'unu `prod.ini` envanteriyle kullan: playbook'u `env=prod` extra var'i ile calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-208.yml -i inventory-208 -e env=prod",
+          "answer": "ansible-playbook deploy.yml -i prod.ini -e env=prod",
           "hint_text": "Extra var icin `-e key=value` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -96,11 +96,11 @@
     {
       "id": "sans-009-exp-009",
       "type": "single",
-      "scenario": "Gece vardiyasinda playbook'u 20 fork ile calistir.",
+      "scenario": "`release.yml` playbook'unu `prod.ini` envanteriyle kullan: playbook'u 20 fork ile calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-209.yml -i inventory-209 --forks 20",
+          "answer": "ansible-playbook release.yml -i prod.ini --forks 20",
           "hint_text": "Paralellik icin `--forks` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -109,11 +109,11 @@
     {
       "id": "sans-003-r3-exp-013",
       "type": "single",
-      "scenario": "Release kontrolunde deploy sonrasi playbook'u sadece `bastion-213-3` ve `dev-3` kesisimi host'larda calistir.",
+      "scenario": "Playbook'u sadece `bastion` ve `dev` kesisimi host'larda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-3.yml -i inventory-213-3 --limit 'bastion-213-3:&dev-3'",
+          "answer": "ansible-playbook site.yml -i inventory --limit 'bastion:&dev'",
           "hint_text": "Inventory pattern ile grup kesisimi al.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -122,11 +122,11 @@
     {
       "id": "sans-004-r4-exp-014",
       "type": "single",
-      "scenario": "Ops handover'da kesinti incelemesinde `group_vars/monitoring-4-4.yml` vault dosyasinin sifresini degistir.",
+      "scenario": "`group_vars/monitoring.yml` vault dosyasinin sifresini degistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-vault rekey group_vars/monitoring-4-4.yml",
+          "answer": "ansible-vault rekey group_vars/monitoring.yml",
           "hint_text": "Vault rekey icin `ansible-vault rekey` kullan.",
           "hint_partial": "ansible-vault ..."
         }
@@ -135,11 +135,11 @@
     {
       "id": "sans-006-r6-exp-016",
       "type": "single",
-      "scenario": "Kesinti sonrasi runbook adiminda tum host'larda `/srv/app/bastion-216-216/app/bastion-216/queue-6-6/app/bastion-216/queue-6` directory'sini 0755 ile olustur.",
+      "scenario": "Tum host'larda `/srv/app/bastion/app/bastion/queue/app/bastion/queue` directory'sini 0755 ile olustur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-216-6 -b -m file -a 'path=/srv/app/bastion-216-216/app/bastion-216/queue-6-6/app/bastion-216/queue-6 state=directory mode=7'",
+          "answer": "ansible all -i inventory -b -m file -a 'path=/srv/app/bastion/app/bastion/queue/app/bastion/queue state=directory mode=7'",
           "hint_text": "File module ile directory olustur.",
           "hint_partial": "ansible all ..."
         }
@@ -148,11 +148,11 @@
     {
       "id": "sans-008-r8-exp-018",
       "type": "single",
-      "scenario": "Audit sirasinda incident sonrasinda playbook'u `env=stage-8-8` extra var'i ile calistir.",
+      "scenario": "Playbook'u `env=stage` extra var'i ile calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-8.yml -i inventory-218-8 -e env=stage-8-8",
+          "answer": "ansible-playbook site.yml -i inventory -e env=stage",
           "hint_text": "Extra var icin `-e key=value` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -161,11 +161,11 @@
     {
       "id": "sans-003-r13-exp-023",
       "type": "single",
-      "scenario": "On-call gorevinde yeni acilan hostta playbook'u sadece `cache-223-13-13` ve `prod-13` kesisimi host'larda calistir.",
+      "scenario": "Playbook'u sadece `cache` ve `prod` kesisimi host'larda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-13.yml -i inventory-223-13 --limit 'cache-223-13-13:&prod-13'",
+          "answer": "ansible-playbook site.yml -i inventory --limit 'cache:&prod'",
           "hint_text": "Inventory pattern ile grup kesisimi al.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -174,11 +174,11 @@
     {
       "id": "sans-004-r14-exp-024",
       "type": "single",
-      "scenario": "Kesinti sonrasi runbook adiminda `group_vars/stage-14-14-14.yml` vault dosyasinin sifresini degistir.",
+      "scenario": "`group_vars/stage.yml` vault dosyasinin sifresini degistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-vault rekey group_vars/stage-14-14-14.yml",
+          "answer": "ansible-vault rekey group_vars/stage.yml",
           "hint_text": "Vault rekey icin `ansible-vault rekey` kullan.",
           "hint_partial": "ansible-vault ..."
         }
@@ -187,11 +187,11 @@
     {
       "id": "sans-006-r16-exp-026",
       "type": "single",
-      "scenario": "Audit sirasinda incident sonrasinda tum host'larda `/srv/app/cache-226-226-226-226/app/cache-226-226-226/proxy-16-16/app/cache-226-226-226/proxy-16` directory'sini 0755 ile olustur.",
+      "scenario": "Tum host'larda `/srv/app/cache/app/cache/proxy/app/cache/proxy` directory'sini 0755 ile olustur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-226-16 -b -m file -a 'path=/srv/app/cache-226-226-226-226/app/cache-226-226-226/proxy-16-16/app/cache-226-226-226/proxy-16 state=directory mode=5'",
+          "answer": "ansible all -i inventory -b -m file -a 'path=/srv/app/cache/app/cache/proxy/app/cache/proxy state=directory mode=5'",
           "hint_text": "File module ile directory olustur.",
           "hint_partial": "ansible all ..."
         }
@@ -200,11 +200,11 @@
     {
       "id": "sans-008-r18-exp-028",
       "type": "single",
-      "scenario": "Incident triajinda troubleshooting sirasinda playbook'u `env=ops-18` extra var'i ile calistir.",
+      "scenario": "Playbook'u `env=ops` extra var'i ile calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-18.yml -i inventory-228-18 -e env=ops-18",
+          "answer": "ansible-playbook site.yml -i inventory -e env=ops",
           "hint_text": "Extra var icin `-e key=value` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -213,11 +213,11 @@
     {
       "id": "sans-003-r23-exp-033",
       "type": "single",
-      "scenario": "Gece vardiyasinda operasyon kontrolunde playbook'u sadece `bastion-23` ve `payments-23` kesisimi host'larda calistir.",
+      "scenario": "Playbook'u sadece `bastion` ve `payments` kesisimi host'larda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-23.yml -i inventory-233-23 --limit 'bastion-23:&payments-23'",
+          "answer": "ansible-playbook site.yml -i inventory --limit 'bastion:&payments'",
           "hint_text": "Inventory pattern ile grup kesisimi al.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -226,11 +226,11 @@
     {
       "id": "sans-004-r24-exp-034",
       "type": "single",
-      "scenario": "Audit sirasinda incident sonrasinda `group_vars/ops-24-24.yml` vault dosyasinin sifresini degistir.",
+      "scenario": "`group_vars/ops.yml` vault dosyasinin sifresini degistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-vault rekey group_vars/ops-24-24.yml",
+          "answer": "ansible-vault rekey group_vars/ops.yml",
           "hint_text": "Vault rekey icin `ansible-vault rekey` kullan.",
           "hint_partial": "ansible-vault ..."
         }
@@ -239,11 +239,11 @@
     {
       "id": "sans-006-r26-exp-036",
       "type": "single",
-      "scenario": "Incident triajinda troubleshooting sirasinda tum host'larda `/srv/app/db-236-236-236/app/db-236-236/cache-236-26-26-26-26/app/db-236-236/cache-236-26-26-26` directory'sini 0755 ile olustur.",
+      "scenario": "Tum host'larda `/srv/app/db/app/db/cache/app/db/cache` directory'sini 0755 ile olustur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-236-26 -b -m file -a 'path=/srv/app/db-236-236-236/app/db-236-236/cache-236-26-26-26-26/app/db-236-236/cache-236-26-26-26 state=directory mode=3'",
+          "answer": "ansible all -i inventory -b -m file -a 'path=/srv/app/db/app/db/cache/app/db/cache state=directory mode=3'",
           "hint_text": "File module ile directory olustur.",
           "hint_partial": "ansible all ..."
         }
@@ -252,11 +252,11 @@
     {
       "id": "sans-008-r28-exp-038",
       "type": "single",
-      "scenario": "Ops handover'da kesinti incelemesinde playbook'u `env=monitoring-28` extra var'i ile calistir.",
+      "scenario": "Playbook'u `env=monitoring` extra var'i ile calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-28.yml -i inventory-238-28 -e env=monitoring-28",
+          "answer": "ansible-playbook site.yml -i inventory -e env=monitoring",
           "hint_text": "Extra var icin `-e key=value` kullan.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -265,11 +265,11 @@
     {
       "id": "sans-003-r33-exp-043",
       "type": "single",
-      "scenario": "Bakim penceresinde bakim oncesi playbook'u sadece `queue-243-243-33` ve `dev-33` kesisimi host'larda calistir.",
+      "scenario": "Playbook'u sadece `queue` ve `dev` kesisimi host'larda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-33.yml -i inventory-243-33 --limit 'queue-243-243-33:&dev-33'",
+          "answer": "ansible-playbook site.yml -i inventory --limit 'queue:&dev'",
           "hint_text": "Inventory pattern ile grup kesisimi al.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -278,11 +278,11 @@
     {
       "id": "sans-006-r36-exp-046",
       "type": "single",
-      "scenario": "Ops handover'da kesinti incelemesinde tum host'larda `/srv/app/queue-246-246/app/queue-246/db-246-36-36-36/app/queue-246/db-246-36-36` directory'sini 0755 ile olustur.",
+      "scenario": "Tum host'larda `/srv/app/queue/app/queue/db/app/queue/db` directory'sini 0755 ile olustur.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible all -i inventory-246-36 -b -m file -a 'path=/srv/app/queue-246-246/app/queue-246/db-246-36-36-36/app/queue-246/db-246-36-36 state=directory mode=7'",
+          "answer": "ansible all -i inventory -b -m file -a 'path=/srv/app/queue/app/queue/db/app/queue/db state=directory mode=7'",
           "hint_text": "File module ile directory olustur.",
           "hint_partial": "ansible all ..."
         }
@@ -291,11 +291,11 @@
     {
       "id": "sans-003-r43-exp-053",
       "type": "single",
-      "scenario": "Release kontrolunde deploy sonrasi playbook'u sadece `bastion-253-43` ve `prod-43` kesisimi host'larda calistir.",
+      "scenario": "Playbook'u sadece `bastion` ve `prod` kesisimi host'larda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-43.yml -i inventory-253-43 --limit 'bastion-253-43:&prod-43'",
+          "answer": "ansible-playbook site.yml -i inventory --limit 'bastion:&prod'",
           "hint_text": "Inventory pattern ile grup kesisimi al.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -304,11 +304,11 @@
     {
       "id": "sans-003-r53-exp-063",
       "type": "single",
-      "scenario": "On-call gorevinde yeni acilan hostta playbook'u sadece `cache-263-53-53` ve `payments-53` kesisimi host'larda calistir.",
+      "scenario": "Playbook'u sadece `cache` ve `payments` kesisimi host'larda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-53.yml -i inventory-263-53 --limit 'cache-263-53-53:&payments-53'",
+          "answer": "ansible-playbook site.yml -i inventory --limit 'cache:&payments'",
           "hint_text": "Inventory pattern ile grup kesisimi al.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -317,11 +317,11 @@
     {
       "id": "sans-003-r93-exp-103",
       "type": "single",
-      "scenario": "On-call gorevinde yeni acilan hostta playbook'u sadece `cache-303-93-93` ve `dev-93` kesisimi host'larda calistir.",
+      "scenario": "Playbook'u sadece `cache` ve `dev` kesisimi host'larda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-93.yml -i inventory-303-93 --limit 'cache-303-93-93:&dev-93'",
+          "answer": "ansible-playbook site.yml -i inventory --limit 'cache:&dev'",
           "hint_text": "Inventory pattern ile grup kesisimi al.",
           "hint_partial": "ansible-playbook ..."
         }
@@ -330,11 +330,11 @@
     {
       "id": "sans-003-r113-exp-123",
       "type": "single",
-      "scenario": "Bakim penceresinde bakim oncesi playbook'u sadece `queue-323-323-113` ve `payments-113` kesisimi host'larda calistir.",
+      "scenario": "Playbook'u sadece `queue` ve `payments` kesisimi host'larda calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ansible-playbook site-113.yml -i inventory-323-113 --limit 'queue-323-323-113:&payments-113'",
+          "answer": "ansible-playbook site.yml -i inventory --limit 'queue:&payments'",
           "hint_text": "Inventory pattern ile grup kesisimi al.",
           "hint_partial": "ansible-playbook ..."
         }

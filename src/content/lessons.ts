@@ -1,4 +1,6 @@
 import type { Lesson, LearningLevel, LearningTrack } from "../types/learning";
+import { containersIacLessons } from "./lessonsContainersIac";
+import { infraLessons } from "./lessonsInfra";
 
 export const LEARNING_LEVEL_ORDER: LearningLevel[] = ["giris", "orta", "yuksek"];
 
@@ -16,11 +18,17 @@ export const LEARNING_LEVEL_DESCRIPTIONS: Record<LearningLevel, string> = {
 
 export const LEARNING_TRACK_LABELS: Record<LearningTrack, string> = {
   files: "Dosyalar",
-  users: "Kullanicilar",
+  users: "Kullanıcılar",
   logs: "Loglar",
-  network: "Ag",
+  network: "Ağ",
   process: "Process",
   system: "Sistem",
+  git: "Git",
+  ssh: "SSH",
+  server: "Server Ops",
+  database: "PostgreSQL",
+  containers: "Konteyner",
+  iac: "IaC",
 };
 
 export const lessons: Lesson[] = [
@@ -420,4 +428,6 @@ export const lessons: Lesson[] = [
     resourceTags: ["permissions", "deploy", "users", "security"],
     relatedQuestionIds: [17, 18],
   },
+  ...infraLessons,
+  ...containersIacLessons,
 ];

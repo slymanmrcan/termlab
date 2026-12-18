@@ -1,0 +1,282 @@
+[
+  {
+    "id": "cmd-106",
+    "command": "docker ps -a --format \"table {{.Names}}\\t{{.Status}}\\t{{.Ports}}\"",
+    "category": "Docker",
+    "purpose": "Tüm konteynerleri ad, durum ve port sütunlarıyla düzenli listele.",
+    "params": ["-a", "--format"],
+    "tags": ["docker", "containers"]
+  },
+  {
+    "id": "cmd-107",
+    "command": "docker logs -f --tail 100 api",
+    "category": "Docker",
+    "purpose": "Konteynerin son 100 log satırını getirip canlı takip et.",
+    "params": ["-f", "--tail 100"],
+    "tags": ["docker", "logs", "debug"]
+  },
+  {
+    "id": "cmd-108",
+    "command": "docker exec -it api sh",
+    "category": "Docker",
+    "purpose": "Çalışan konteynerin içine etkileşimli kabuk oturumu aç.",
+    "params": ["-i", "-t", "komut"],
+    "tags": ["docker", "debug"]
+  },
+  {
+    "id": "cmd-109",
+    "command": "docker stats --no-stream",
+    "category": "Docker",
+    "purpose": "Konteynerlerin anlık CPU, RAM ve ağ tüketimini tek seferde gör.",
+    "params": ["--no-stream"],
+    "tags": ["docker", "monitoring"]
+  },
+  {
+    "id": "cmd-110",
+    "command": "docker system prune -af --volumes",
+    "category": "Docker",
+    "purpose": "Kullanılmayan imaj, konteyner, ağ ve volume artıklarını temizle.",
+    "params": ["-a", "-f", "--volumes"],
+    "tags": ["docker", "maintenance", "disk"]
+  },
+  {
+    "id": "cmd-111",
+    "command": "docker compose up -d --build",
+    "category": "Docker Compose",
+    "purpose": "İmajları yeniden derleyip tüm servisleri arka planda başlat.",
+    "params": ["-d", "--build"],
+    "tags": ["docker-compose", "docker"]
+  },
+  {
+    "id": "cmd-112",
+    "command": "docker compose ps -a",
+    "category": "Docker Compose",
+    "purpose": "Compose yığınındaki tüm servislerin durum ve portlarını listele.",
+    "params": ["ps", "-a"],
+    "tags": ["docker-compose", "docker"]
+  },
+  {
+    "id": "cmd-113",
+    "command": "docker compose logs -f --tail 50 api",
+    "category": "Docker Compose",
+    "purpose": "Seçili compose servisinin son 50 logunu canlı izle.",
+    "params": ["-f", "--tail 50"],
+    "tags": ["docker-compose", "logs"]
+  },
+  {
+    "id": "cmd-114",
+    "command": "docker compose exec db psql -U postgres",
+    "category": "Docker Compose",
+    "purpose": "Compose servisi içinde etkileşimli komut veya istemci çalıştır.",
+    "params": ["exec", "servis", "komut"],
+    "tags": ["docker-compose", "postgres"]
+  },
+  {
+    "id": "cmd-115",
+    "command": "docker compose down -v",
+    "category": "Docker Compose",
+    "purpose": "Servis yığınını durdur, konteynerleri ve bağlı volume'ları sil.",
+    "params": ["down", "-v"],
+    "tags": ["docker-compose", "maintenance"]
+  },
+  {
+    "id": "cmd-116",
+    "command": "docker node ls",
+    "category": "Docker Swarm",
+    "purpose": "Swarm kümesindeki manager ve worker düğümlerini durumlarıyla listele.",
+    "params": ["node ls"],
+    "tags": ["docker-swarm", "docker"]
+  },
+  {
+    "id": "cmd-117",
+    "command": "docker service ls",
+    "category": "Docker Swarm",
+    "purpose": "Swarm servislerini replika oranları ve imajlarıyla gör.",
+    "params": ["service ls"],
+    "tags": ["docker-swarm", "docker"]
+  },
+  {
+    "id": "cmd-118",
+    "command": "docker service ps --no-trunc web",
+    "category": "Docker Swarm",
+    "purpose": "Swarm servis görev geçmişini ve hata mesajlarını kesmeden incele.",
+    "params": ["service ps", "--no-trunc"],
+    "tags": ["docker-swarm", "debug"]
+  },
+  {
+    "id": "cmd-119",
+    "command": "docker service scale web=4",
+    "category": "Docker Swarm",
+    "purpose": "Swarm servisinin replika sayısını anında 4'e ölçekle.",
+    "params": ["service scale", "servis=adet"],
+    "tags": ["docker-swarm"]
+  },
+  {
+    "id": "cmd-120",
+    "command": "docker stack deploy -c compose.yml prod",
+    "category": "Docker Swarm",
+    "purpose": "Compose tanımını Swarm kümesine stack olarak dağıt.",
+    "params": ["-c", "stack-adı"],
+    "tags": ["docker-swarm", "deploy"]
+  },
+  {
+    "id": "cmd-121",
+    "command": "kubectl get pods -A -o wide",
+    "category": "Kubernetes",
+    "purpose": "Tüm namespace'lerdeki pod'ları node ve IP bilgisiyle listele.",
+    "params": ["-A", "-o wide"],
+    "tags": ["kubernetes", "k8s"]
+  },
+  {
+    "id": "cmd-122",
+    "command": "kubectl describe pod api-0 -n prod",
+    "category": "Kubernetes",
+    "purpose": "Pod olaylarını (Events), container durumunu ve hata nedenini incele.",
+    "params": ["describe", "-n"],
+    "tags": ["kubernetes", "k8s", "debug"]
+  },
+  {
+    "id": "cmd-123",
+    "command": "kubectl logs -f --previous api-0 -n prod",
+    "category": "Kubernetes",
+    "purpose": "Çöküp yeniden başlayan pod'un önceki konteyner loglarını gör.",
+    "params": ["-f", "--previous", "-n"],
+    "tags": ["kubernetes", "k8s", "logs"]
+  },
+  {
+    "id": "cmd-124",
+    "command": "kubectl rollout status deployment/api -n prod",
+    "category": "Kubernetes",
+    "purpose": "Deployment güncellemesinin ilerleyişini canlı takip et.",
+    "params": ["rollout status", "-n"],
+    "tags": ["kubernetes", "k8s", "deploy"]
+  },
+  {
+    "id": "cmd-125",
+    "command": "kubectl rollout undo deployment/api -n prod",
+    "category": "Kubernetes",
+    "purpose": "Hatalı deployment sürümünü bir önceki kararlı revizyona geri al.",
+    "params": ["rollout undo", "-n"],
+    "tags": ["kubernetes", "k8s", "recovery"]
+  },
+  {
+    "id": "cmd-126",
+    "command": "helm list -A",
+    "category": "Helm",
+    "purpose": "Tüm namespace'lerde kurulu Helm release'lerini sürüm ve durumla listele.",
+    "params": ["list", "-A"],
+    "tags": ["helm", "kubernetes"]
+  },
+  {
+    "id": "cmd-127",
+    "command": "helm upgrade --install api ./chart -n prod -f values-prod.yaml",
+    "category": "Helm",
+    "purpose": "Release yoksa kur, varsa güncel values dosyasıyla yükselt.",
+    "params": ["--install", "-n", "-f"],
+    "tags": ["helm", "deploy"]
+  },
+  {
+    "id": "cmd-128",
+    "command": "helm template api ./chart -f values-prod.yaml",
+    "category": "Helm",
+    "purpose": "Chart şablonlarını kümeye uygulamadan YAML olarak render edip incele.",
+    "params": ["template", "-f"],
+    "tags": ["helm", "debug"]
+  },
+  {
+    "id": "cmd-129",
+    "command": "helm history api -n prod",
+    "category": "Helm",
+    "purpose": "Bir Helm release'inin revizyon ve dağıtım geçmişini gör.",
+    "params": ["history", "-n"],
+    "tags": ["helm"]
+  },
+  {
+    "id": "cmd-130",
+    "command": "helm rollback api 2 -n prod",
+    "category": "Helm",
+    "purpose": "Sorunlu Helm release'ini belirtilen kararlı revizyona geri döndür.",
+    "params": ["rollback", "revizyon", "-n"],
+    "tags": ["helm", "recovery"]
+  },
+  {
+    "id": "cmd-131",
+    "command": "terraform init -upgrade",
+    "category": "Terraform",
+    "purpose": "Provider ve modülleri başlat veya uyumlu yeni sürümlere yükselt.",
+    "params": ["init", "-upgrade"],
+    "tags": ["terraform", "iac"]
+  },
+  {
+    "id": "cmd-132",
+    "command": "terraform fmt -check && terraform validate",
+    "category": "Terraform",
+    "purpose": "Biçimlendirme ve HCL yapılandırma sözdizimini plan öncesi doğrula.",
+    "params": ["fmt -check", "validate"],
+    "tags": ["terraform", "iac", "debug"]
+  },
+  {
+    "id": "cmd-133",
+    "command": "terraform plan -out=tfplan",
+    "category": "Terraform",
+    "purpose": "Oluşacak altyapı değişikliklerini hesapla ve plan dosyasına kaydet.",
+    "params": ["plan", "-out=tfplan"],
+    "tags": ["terraform", "iac"]
+  },
+  {
+    "id": "cmd-134",
+    "command": "terraform apply tfplan",
+    "category": "Terraform",
+    "purpose": "İncelenmiş plan dosyasını birebir hedef altyapıya uygula.",
+    "params": ["apply", "plan-dosyası"],
+    "tags": ["terraform", "iac", "deploy"]
+  },
+  {
+    "id": "cmd-135",
+    "command": "terraform state list",
+    "category": "Terraform",
+    "purpose": "Terraform state dosyasında takip edilen tüm kaynakları listele.",
+    "params": ["state list"],
+    "tags": ["terraform", "iac"]
+  },
+  {
+    "id": "cmd-136",
+    "command": "ansible all -i inventory.ini -m ping",
+    "category": "Ansible",
+    "purpose": "Envanterdeki tüm sunuculara SSH ve Python erişimini hızlıca doğrula.",
+    "params": ["-i", "-m ping"],
+    "tags": ["ansible", "iac"]
+  },
+  {
+    "id": "cmd-137",
+    "command": "ansible-playbook site.yml -i inventory.ini --syntax-check",
+    "category": "Ansible",
+    "purpose": "Playbook YAML ve görev sözdizimini çalıştırmadan önce kontrol et.",
+    "params": ["-i", "--syntax-check"],
+    "tags": ["ansible", "iac", "debug"]
+  },
+  {
+    "id": "cmd-138",
+    "command": "ansible-playbook site.yml -i inventory.ini --check --diff",
+    "category": "Ansible",
+    "purpose": "Sunucuda değişiklik yapmadan (dry-run) dosya farklarını önizle.",
+    "params": ["--check", "--diff"],
+    "tags": ["ansible", "iac"]
+  },
+  {
+    "id": "cmd-139",
+    "command": "ansible-playbook site.yml -i inventory.ini --limit web --tags nginx",
+    "category": "Ansible",
+    "purpose": "Playbook'u yalnızca belirli sunucu grubu ve etiketlerle sınırla.",
+    "params": ["--limit", "--tags"],
+    "tags": ["ansible", "iac"]
+  },
+  {
+    "id": "cmd-140",
+    "command": "ansible-vault edit group_vars/prod/vault.yml",
+    "category": "Ansible",
+    "purpose": "Şifreli Ansible Vault gizli verilerini güvenli biçimde düzenle.",
+    "params": ["vault edit", "dosya"],
+    "tags": ["ansible", "iac", "security"]
+  }
+]

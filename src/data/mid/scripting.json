@@ -5,12 +5,12 @@
     {
       "id": "mscr-001",
       "type": "single",
-      "scenario": "Deployment script'inde hata, undefined variable ve pipe hatasinda hemen kirilacak strict mode'u ac.",
+      "scenario": "Deployment script'inde hata, undefined variable ve pipe hatasinda hemen kirilacak strict mode'u aç.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "set -euo pipefail",
-          "hint_text": "Bash strict mode icin `set ...` kullan.",
+          "hint_text": "Bash strict mode için `set ...` kullan.",
           "hint_partial": "set -euo ..."
         }
       ]
@@ -57,18 +57,18 @@
     {
       "id": "mscr-006",
       "type": "multi-step",
-      "scenario": "Deploy script'i fail ediyorsa once syntax'i kontrol et, sonra shellcheck yoksa xtrace ile problemli satiri gor.",
+      "scenario": "Deploy script'i fail ediyorsa önce syntax'i kontrol et, sonra shellcheck yoksa xtrace ile problemli satırı gör.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "bash -n deploy.sh",
-          "hint_text": "Syntax kontrolu icin `bash -n` kullan.",
+          "hint_text": "Syntax kontrolü için `bash -n` kullan.",
           "hint_partial": "bash -n ..."
         },
         {
           "prompt": "$ ",
           "answer": "bash -x deploy.sh",
-          "hint_text": "Calisma akisini acmak icin `bash -x` ile script'i trace et.",
+          "hint_text": "Çalışma akışını açmak için `bash -x` ile script'i trace et.",
           "hint_partial": "bash -x ..."
         }
       ]
@@ -76,18 +76,18 @@
     {
       "id": "mscr-007",
       "type": "multi-step",
-      "scenario": "Script'in hangi komutta bozuldugunu anlamak icin xtrace ile calistir, sonra exit code'u hemen ekrana bas.",
+      "scenario": "Script'in hangi komutta bozuldugunu anlamak için xtrace ile çalıştır, sonra exit code'u hemen ekrana baş.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "bash -x deploy.sh",
-          "hint_text": "Komut akislarini gormek icin `bash -x` kullan.",
+          "hint_text": "Komut akışlarını görmek için `bash -x` kullan.",
           "hint_partial": "bash -x ..."
         },
         {
           "prompt": "$ ",
           "answer": "echo $?",
-          "hint_text": "Son komutun donus kodu icin `echo ...` kullan.",
+          "hint_text": "Son komutun dönüş kodu için `echo ...` kullan.",
           "hint_partial": "echo $..."
         }
       ]
@@ -115,6 +115,184 @@
           "answer": "for file in logs/*.log; do echo \"$file\"; done",
           "hint_text": "Glob ile `for` loop kur.",
           "hint_partial": "for file in ..."
+        }
+      ]
+    },
+    {
+      "id": "mscr-031",
+      "type": "single",
+      "scenario": "Geçici bir çalışma dizini güvenli şekilde oluşturup yolunu `TMPDIR_RUN` değişkenine ata.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "TMPDIR_RUN=$(mktemp -d)",
+          "accepted_answers": [
+            "TMPDIR_RUN=$(mktemp -d)",
+            "TMPDIR_RUN=\"$(mktemp -d)\""
+          ],
+          "hint_text": "Rastgele ve güvenli geçici dizin üretmek için `mktemp -d` komut ikamesini kullan.",
+          "hint_partial": "TMPDIR_RUN=$(mktemp ...",
+          "explanation": "`mktemp -d` yarış koşulu olmadan benzersiz geçici dizin oluşturur; komut ikamesi `$(...)` ile yol değişkene alınır."
+        }
+      ]
+    },
+    {
+      "id": "mscr-032",
+      "type": "single",
+      "scenario": "`PORT` değişkeni tanımlı değilse varsayılan olarak `8080` değerini ekrana yazdır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "echo \"${PORT:-8080}\"",
+          "accepted_answers": [
+            "echo \"${PORT:-8080}\"",
+            "echo ${PORT:-8080}"
+          ],
+          "hint_text": "Parametre genişletmede boş veya tanımsız değer için `:-` varsayılan operatörünü kullan.",
+          "hint_partial": "echo \"${PORT:...",
+          "explanation": "`${VAR:-default}` ifadesi değişken tanımsız veya boş olduğunda varsayılan değeri döndürür; değişkenin kendisini değiştirmez."
+        }
+      ]
+    },
+    {
+      "id": "mscr-033",
+      "type": "single",
+      "scenario": "Hata mesajını standart hata akışına (`stderr`) yönlendirerek `Hata: config eksik` yazdır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "echo \"Hata: config eksik\" >&2",
+          "accepted_answers": [
+            "echo \"Hata: config eksik\" >&2",
+            "echo 'Hata: config eksik' >&2"
+          ],
+          "hint_text": "Çıktıyı dosya tanımlayıcısı 2'ye yönlendirmek için `>&2` kullan.",
+          "hint_partial": "echo \"Hata: config eksik\" ...",
+          "explanation": "Hata iletilerini `>&2` ile `stderr` kanalına göndermek, script çıktısı pipe ile işlenirken logların veriye karışmasını önler."
+        }
+      ]
+    },
+    {
+      "id": "mscr-034",
+      "type": "single",
+      "scenario": "`/var/log/nginx/access.log` yolundan yalnızca dosya adını (`access.log`) çıkar.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "basename /var/log/nginx/access.log",
+          "accepted_answers": [
+            "basename /var/log/nginx/access.log"
+          ],
+          "hint_text": "Tam yoldan dosya adını ayıklamak için `basename` komutunu kullan.",
+          "hint_partial": "basename /var/log/...",
+          "explanation": "`basename` dizin ön ekini kırparak yalnızca dosya adını verir; scriptlerde yedek veya log adlandırmada sık kullanılır."
+        }
+      ]
+    },
+    {
+      "id": "mscr-035",
+      "type": "single",
+      "scenario": "`/opt/app/bin/start.sh` yolunun yalnızca üst dizin yolunu (`/opt/app/bin`) yazdır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "dirname /opt/app/bin/start.sh",
+          "accepted_answers": [
+            "dirname /opt/app/bin/start.sh"
+          ],
+          "hint_text": "Bir dosya yolunun bulunduğu klasörü almak için `dirname` kullan.",
+          "hint_partial": "dirname /opt/app/...",
+          "explanation": "`dirname` verilen yolun son bileşenini çıkararak üst dizin yolunu döndürür."
+        }
+      ]
+    },
+    {
+      "id": "mscr-036",
+      "type": "single",
+      "scenario": "Sistemde `jq` aracının kurulu olup olmadığını sessizce kontrol et; yoksa hata mesajı verip çıkış kodu 1 ile sonlandır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "command -v jq >/dev/null || { echo \"jq gerekli\"; exit 1; }",
+          "accepted_answers": [
+            "command -v jq >/dev/null || { echo \"jq gerekli\"; exit 1; }",
+            "command -v jq >/dev/null 2>&1 || { echo \"jq gerekli\"; exit 1; }"
+          ],
+          "hint_text": "`command -v` ile ikiliyi ara, çıktıyı `/dev/null` içine at ve `||` bloğunda çık.",
+          "hint_partial": "command -v jq ...",
+          "explanation": "Taşınabilir Bash scriptlerinde bağımlılık kontrolü için `which` yerine yerleşik `command -v` tercih edilir."
+        }
+      ]
+    },
+    {
+      "id": "mscr-037",
+      "type": "single",
+      "scenario": "`backup.tar.gz` adındaki uzantıyı parametre genişletme ile kırpıp `file` değişkeninin `.gz` olmadan değerini yazdır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "echo \"${file%.gz}\"",
+          "accepted_answers": [
+            "echo \"${file%.gz}\"",
+            "echo ${file%.gz}"
+          ],
+          "hint_text": "Değişken sonundan kısa sonek silmek için `%` parametre genişletmesini kullan.",
+          "hint_partial": "echo \"${file%...",
+          "explanation": "`${var%pattern}` ifadesi değişkenin sonundan en kısa eşleşen soneki alt süreç başlatmadan siler."
+        }
+      ]
+    },
+    {
+      "id": "mscr-038",
+      "type": "single",
+      "scenario": "`app.conf` dosyasını heredoc kullanarak `PORT=8080` ve `ENV=prod` satırlarıyla oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "cat <<'EOF' > app.conf",
+          "accepted_answers": [
+            "cat <<'EOF' > app.conf",
+            "cat <<EOF > app.conf"
+          ],
+          "hint_text": "Değişken genişletmesini kapatan tırnaklı heredoc (`<<'EOF'`) ile dosyaya yönlendir.",
+          "hint_partial": "cat <<'EOF' ...",
+          "explanation": "Tırnaklı `<<'EOF'` heredoc içinde `$VAR` ve komut ikamelerinin yanlışlıkla genişlemesini engelleyerek ham metin yazar."
+        }
+      ]
+    },
+    {
+      "id": "mscr-039",
+      "type": "single",
+      "scenario": "`/srv/releases` dizini mevcut değilse oluştur ve yoksa işlem yapma.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "[ -d /srv/releases ] || mkdir -p /srv/releases",
+          "accepted_answers": [
+            "[ -d /srv/releases ] || mkdir -p /srv/releases",
+            "test -d /srv/releases || mkdir -p /srv/releases"
+          ],
+          "hint_text": "Dizin varlığını `-d` testiyle kontrol edip `||` ile `mkdir -p` çağır.",
+          "hint_partial": "[ -d /srv/releases ] ...",
+          "explanation": "`[ -d yol ] || mkdir -p yol` kalıbı dizin yoksa güvenle oluşturur, varsa ek hata üretmeden devam eder."
+        }
+      ]
+    },
+    {
+      "id": "mscr-040",
+      "type": "single",
+      "scenario": "`servers` dizisindeki toplam eleman sayısını ekrana yazdır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "echo \"${#servers[@]}\"",
+          "accepted_answers": [
+            "echo \"${#servers[@]}\"",
+            "echo ${#servers[@]}"
+          ],
+          "hint_text": "Bash dizisinin uzunluğunu almak için `${#dizi[@]}` sözdizimini kullan.",
+          "hint_partial": "echo \"${#servers...",
+          "explanation": "`${#array[@]}` ifadesi dizideki eleman sayısını döndürür; döngü ve doğrulama kontrollerinde kullanılır."
         }
       ]
     }

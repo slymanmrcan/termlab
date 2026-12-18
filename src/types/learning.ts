@@ -1,6 +1,18 @@
 export type LearningLevel = "giris" | "orta" | "yuksek";
 
-export type LearningTrack = "files" | "users" | "logs" | "network" | "process" | "system";
+export type LearningTrack =
+  | "files"
+  | "users"
+  | "logs"
+  | "network"
+  | "process"
+  | "system"
+  | "git"
+  | "ssh"
+  | "server"
+  | "database"
+  | "containers"
+  | "iac";
 
 export interface LessonPractice {
   recognizePrompt: string;

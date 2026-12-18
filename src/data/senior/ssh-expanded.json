@@ -200,11 +200,11 @@
     {
       "id": "sssh-017-r7",
       "type": "single",
-      "scenario": "Operasyon kontrolunde iki remote host arasinda `scp` ile ucuncu taraf kopya yap.",
+      "scenario": "`user@src:/tmp/job/a` ile `user@dst:/tmp/job/a` arasında `scp` ile üçüncü taraf kopya yap.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "scp -3 user@src:/tmp/job-7/a user@dst:/tmp/job-7/a",
+          "answer": "scp -3 user@src:/tmp/job/a user@dst:/tmp/job/a",
           "hint_text": "Remote-to-remote kopya icin `scp -3` kullan.",
           "hint_partial": "scp -3 ..."
         }
@@ -213,11 +213,11 @@
     {
       "id": "sssh-018-r8",
       "type": "single",
-      "scenario": "Incident sonrasinda `dist/` klasorunu rsync+ssh ile `/srv/app/proxy-8-8/app/proxy-8/` altina senkronize et.",
+      "scenario": "`dist/` klasorunu rsync+ssh ile `/srv/app/proxy/app/proxy/` altina senkronize et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "rsync -avz -e ssh ./dist/ user@host:/srv/app/proxy-8-8/app/proxy-8/",
+          "answer": "rsync -avz -e ssh ./dist/ user@host:/srv/app/proxy/app/proxy/",
           "hint_text": "SSH uzerinden rsync icin `-e ssh` kullan.",
           "hint_partial": "rsync -avz ..."
         }
@@ -226,11 +226,11 @@
     {
       "id": "sssh-024-r14",
       "type": "single",
-      "scenario": "Runbook adiminda 2222 portundan `backup.sql` dosyasini remote `/tmp/job-14/` altina kopyala.",
+      "scenario": "2222 portundan `backup.sql` dosyasini remote `/tmp/job/` altina kopyala.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "scp -P 2222 backup.sql user@host:/tmp/job-14/",
+          "answer": "scp -P 2222 backup.sql user@host:/tmp/job/",
           "hint_text": "SCP ozel port icin `-P` kullanir.",
           "hint_partial": "scp -P ..."
         }
@@ -239,11 +239,11 @@
     {
       "id": "sssh-025-r15",
       "type": "single",
-      "scenario": "Operasyon kontrolunde remote host'ta redis-15 access log'unu canli takip et.",
+      "scenario": "Remote host'ta `/var/bastion/log/bastion/redis/access.log` log dosyasını canlı takip et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ssh user@host 'tail -f /var/bastion-15/log/bastion-15/redis-15/access.log'",
+          "answer": "ssh user@host 'tail -f /var/bastion/log/bastion/redis/access.log'",
           "hint_text": "Remote follow icin `ssh host 'tail -f ...'` kullan.",
           "hint_partial": "ssh user@host ..."
         }
@@ -252,11 +252,11 @@
     {
       "id": "sssh-018-r23",
       "type": "single",
-      "scenario": "Operasyon kontrolunde `dist/` klasorunu rsync+ssh ile `/srv/app/bastion-23-23/app/bastion-23/` altina senkronize et.",
+      "scenario": "`dist/` klasorunu rsync+ssh ile `/srv/app/bastion/app/bastion/` altina senkronize et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "rsync -avz -e ssh ./dist/ user@host:/srv/app/bastion-23-23/app/bastion-23/",
+          "answer": "rsync -avz -e ssh ./dist/ user@host:/srv/app/bastion/app/bastion/",
           "hint_text": "SSH uzerinden rsync icin `-e ssh` kullan.",
           "hint_partial": "rsync -avz ..."
         }
@@ -265,11 +265,11 @@
     {
       "id": "sssh-023-r28",
       "type": "single",
-      "scenario": "Kesinti incelemesinde bastion uzerinden hedef host'ta `sudo systemctl status traefik-28` calistir.",
+      "scenario": "Bastion uzerinden hedef host'ta `sudo systemctl status traefik` calistir.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ssh -o ProxyJump=bastion user@host 'sudo systemctl status traefik-28'",
+          "answer": "ssh -o ProxyJump=bastion user@host 'sudo systemctl status traefik'",
           "hint_text": "ProxyJump opsiyonunu remote komutla birlestir.",
           "hint_partial": "ssh -o ProxyJump=..."
         }
@@ -278,11 +278,11 @@
     {
       "id": "sssh-025-r30",
       "type": "single",
-      "scenario": "Runbook adiminda remote host'ta vault-30 access log'unu canli takip et.",
+      "scenario": "Remote host'ta `/var/queue/log/queue/vault/access.log` log dosyasını canlı takip et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ssh user@host 'tail -f /var/queue-30/log/queue-30/vault-30/access.log'",
+          "answer": "ssh user@host 'tail -f /var/queue/log/queue/vault/access.log'",
           "hint_text": "Remote follow icin `ssh host 'tail -f ...'` kullan.",
           "hint_partial": "ssh user@host ..."
         }
@@ -291,11 +291,11 @@
     {
       "id": "sssh-018-r38",
       "type": "single",
-      "scenario": "Runbook adiminda `dist/` klasorunu rsync+ssh ile `/srv/app/queue-38-38/app/queue-38/` altina senkronize et.",
+      "scenario": "`dist/` klasorunu rsync+ssh ile `/srv/app/queue/app/queue/` altina senkronize et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "rsync -avz -e ssh ./dist/ user@host:/srv/app/queue-38-38/app/queue-38/",
+          "answer": "rsync -avz -e ssh ./dist/ user@host:/srv/app/queue/app/queue/",
           "hint_text": "SSH uzerinden rsync icin `-e ssh` kullan.",
           "hint_partial": "rsync -avz ..."
         }
@@ -304,11 +304,11 @@
     {
       "id": "sssh-025-r45",
       "type": "single",
-      "scenario": "Yeni acilan hostta remote host'ta redis-45 access log'unu canli takip et.",
+      "scenario": "Remote host'ta `/var/cache/log/cache/redis/access.log` log dosyasını canlı takip et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ssh user@host 'tail -f /var/cache-45-45/log/cache-45-45/redis-45/access.log'",
+          "answer": "ssh user@host 'tail -f /var/cache/log/cache/redis/access.log'",
           "hint_text": "Remote follow icin `ssh host 'tail -f ...'` kullan.",
           "hint_partial": "ssh user@host ..."
         }
@@ -317,11 +317,11 @@
     {
       "id": "sssh-018-r53",
       "type": "single",
-      "scenario": "Yeni acilan hostta `dist/` klasorunu rsync+ssh ile `/srv/app/cache-53-53-53/app/cache-53-53/` altina senkronize et.",
+      "scenario": "`dist/` klasorunu rsync+ssh ile `/srv/app/cache/app/cache/` altina senkronize et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "rsync -avz -e ssh ./dist/ user@host:/srv/app/cache-53-53-53/app/cache-53-53/",
+          "answer": "rsync -avz -e ssh ./dist/ user@host:/srv/app/cache/app/cache/",
           "hint_text": "SSH uzerinden rsync icin `-e ssh` kullan.",
           "hint_partial": "rsync -avz ..."
         }
@@ -330,11 +330,11 @@
     {
       "id": "sssh-025-r60",
       "type": "single",
-      "scenario": "Kesinti incelemesinde remote host'ta vault-60 access log'unu canli takip et.",
+      "scenario": "Remote host'ta `/var/db/log/db/vault/access.log` log dosyasını canlı takip et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ssh user@host 'tail -f /var/db-60-60/log/db-60-60/vault-60/access.log'",
+          "answer": "ssh user@host 'tail -f /var/db/log/db/vault/access.log'",
           "hint_text": "Remote follow icin `ssh host 'tail -f ...'` kullan.",
           "hint_partial": "ssh user@host ..."
         }
@@ -343,11 +343,11 @@
     {
       "id": "sssh-018-r68",
       "type": "single",
-      "scenario": "Kesinti incelemesinde `dist/` klasorunu rsync+ssh ile `/srv/app/db-68-68-68/app/db-68-68/` altina senkronize et.",
+      "scenario": "`dist/` klasorunu rsync+ssh ile `/srv/app/db/app/db/` altina senkronize et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "rsync -avz -e ssh ./dist/ user@host:/srv/app/db-68-68-68/app/db-68-68/",
+          "answer": "rsync -avz -e ssh ./dist/ user@host:/srv/app/db/app/db/",
           "hint_text": "SSH uzerinden rsync icin `-e ssh` kullan.",
           "hint_partial": "rsync -avz ..."
         }
@@ -356,11 +356,11 @@
     {
       "id": "sssh-025-r75",
       "type": "single",
-      "scenario": "Deploy sonrasi remote host'ta redis-75 access log'unu canli takip et.",
+      "scenario": "Remote host'ta `/var/queue/log/queue/redis/access.log` log dosyasını canlı takip et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ssh user@host 'tail -f /var/queue-75-75/log/queue-75-75/redis-75/access.log'",
+          "answer": "ssh user@host 'tail -f /var/queue/log/queue/redis/access.log'",
           "hint_text": "Remote follow icin `ssh host 'tail -f ...'` kullan.",
           "hint_partial": "ssh user@host ..."
         }
@@ -369,11 +369,11 @@
     {
       "id": "sssh-025-r90",
       "type": "single",
-      "scenario": "Troubleshooting sirasinda remote host'ta vault-90 access log'unu canli takip et.",
+      "scenario": "Remote host'ta `/var/cache/log/cache/vault/access.log` log dosyasını canlı takip et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ssh user@host 'tail -f /var/cache-90-90-90/log/cache-90-90-90/vault-90/access.log'",
+          "answer": "ssh user@host 'tail -f /var/cache/log/cache/vault/access.log'",
           "hint_text": "Remote follow icin `ssh host 'tail -f ...'` kullan.",
           "hint_partial": "ssh user@host ..."
         }
@@ -382,11 +382,11 @@
     {
       "id": "sssh-025-r105",
       "type": "single",
-      "scenario": "Bakim oncesi remote host'ta redis-105 access log'unu canli takip et.",
+      "scenario": "Remote host'ta `/var/web/log/web/redis/access.log` log dosyasını canlı takip et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ssh user@host 'tail -f /var/web-105-105/log/web-105-105/redis-105/access.log'",
+          "answer": "ssh user@host 'tail -f /var/web/log/web/redis/access.log'",
           "hint_text": "Remote follow icin `ssh host 'tail -f ...'` kullan.",
           "hint_partial": "ssh user@host ..."
         }
@@ -395,11 +395,11 @@
     {
       "id": "sssh-018-r113",
       "type": "single",
-      "scenario": "Bakim oncesi `dist/` klasorunu rsync+ssh ile `/srv/app/web-113-113-113/app/web-113-113/` altina senkronize et.",
+      "scenario": "`dist/` klasorunu rsync+ssh ile `/srv/app/web/app/web/` altina senkronize et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "rsync -avz -e ssh ./dist/ user@host:/srv/app/web-113-113-113/app/web-113-113/",
+          "answer": "rsync -avz -e ssh ./dist/ user@host:/srv/app/web/app/web/",
           "hint_text": "SSH uzerinden rsync icin `-e ssh` kullan.",
           "hint_partial": "rsync -avz ..."
         }
@@ -408,11 +408,11 @@
     {
       "id": "sssh-025-r120",
       "type": "single",
-      "scenario": "Incident sonrasinda remote host'ta vault-120 access log'unu canli takip et.",
+      "scenario": "Remote host'ta `/var/proxy/log/proxy/vault/access.log` log dosyasını canlı takip et.",
       "steps": [
         {
           "prompt": "$ ",
-          "answer": "ssh user@host 'tail -f /var/proxy-120/log/proxy-120/vault-120/access.log'",
+          "answer": "ssh user@host 'tail -f /var/proxy/log/proxy/vault/access.log'",
           "hint_text": "Remote follow icin `ssh host 'tail -f ...'` kullan.",
           "hint_partial": "ssh user@host ..."
         }

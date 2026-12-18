@@ -31,18 +31,18 @@
     {
       "id": "mctr-003",
       "type": "multi-step",
-      "scenario": "Deploy sonrasi durmus container'lar neden kapanmis anlamak icin once tum container'lari durumlariyla listele, sonra son cikan container'in logunu ac.",
+      "scenario": "Durmuş container'lar neden kapanmis anlamak için önce tüm container'ları durumlarıyla listele, sonra son çıkan container'in logunu aç.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "docker ps -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Image}}'",
-          "hint_text": "Tum container'lari okunur formatta gormek icin `docker ps -a --format ...` kullan.",
+          "hint_text": "Tüm container'ları okunur formatta görmek için `docker ps -a --format ...` kullan.",
           "hint_partial": "docker ps -a --format ..."
         },
         {
           "prompt": "$ ",
           "answer": "docker logs $(docker ps -aq --latest)",
-          "hint_text": "En son olusan veya duran container logunu almak icin `docker ps -aq --latest` ile ID alip `docker logs` calistir.",
+          "hint_text": "En son oluşan veya duran container logunu almak için `docker ps -aq --latest` ile ID alıp `docker logs` çalıştır.",
           "hint_partial": "docker logs $(docker ..."
         }
       ]

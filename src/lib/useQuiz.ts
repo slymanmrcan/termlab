@@ -46,6 +46,9 @@ export function useQuiz(options: UseQuizOptions = {}) {
   const [includeExpanded, setIncludeExpandedState] = useState<boolean>(() =>
     loadPreference<boolean>("includeExpanded", false),
   );
+  const [autoAdvance, setAutoAdvanceState] = useState<boolean>(() =>
+    loadPreference<boolean>("autoAdvance", true),
+  );
   const [sessionSeed, setSessionSeed] = useState(() => Date.now());
   const [questionIndex, setQuestionIndex] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
@@ -57,6 +60,8 @@ export function useQuiz(options: UseQuizOptions = {}) {
   const [hintStage, setHintStage] = useState(0);
   const [transcript, setTranscript] = useState<TerminalLine[]>([]);
   const [isAdvancing, setIsAdvancing] = useState(false);
+  const [pendingAdvance, setPendingAdvance] = useState<"step" | "question" | null>(null);
+  const [isAdvancePaused, setIsAdvancePaused] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -90,6 +95,10 @@ export function useQuiz(options: UseQuizOptions = {}) {
   useEffect(() => {
     savePreference("includeExpanded", includeExpanded);
   }, [includeExpanded]);
+
+  useEffect(() => {
+    savePreference("autoAdvance", autoAdvance);
+  }, [autoAdvance]);
 
   const selectionKey = `${level}:${topic}:${includeExpanded ? "expanded" : "base"}`;
 
@@ -152,6 +161,8 @@ export function useQuiz(options: UseQuizOptions = {}) {
     setHintStage(0);
     setTranscript([]);
     setIsAdvancing(false);
+    setPendingAdvance(null);
+    setIsAdvancePaused(false);
   }, [clearPendingAdvance]);
 
   const allTopicQuestions = useMemo(
@@ -185,34 +196,77 @@ export function useQuiz(options: UseQuizOptions = {}) {
         ? currentStep?.hint_partial ?? null
         : null;
 
-  const scheduleAdvance = useCallback(
+  const executeAdvance = useCallback(
     (mode: "step" | "question") => {
-      setIsAdvancing(true);
       clearPendingAdvance();
+      setPendingAdvance(null);
+      setIsAdvancePaused(false);
 
-      timerRef.current = setTimeout(() => {
-        timerRef.current = null;
-
-        if (mode === "step") {
-          setStepIndex((value) => value + 1);
-          setHintStage(0);
-          setQuestionWrongCount(0);
-          setInput("");
-          setIsAdvancing(false);
-          return;
-        }
-
-        setQuestionIndex((value) => value + 1);
-        setStepIndex(0);
+      if (mode === "step") {
+        setStepIndex((value) => value + 1);
         setHintStage(0);
         setQuestionWrongCount(0);
         setInput("");
-        setTranscript([]);
         setIsAdvancing(false);
-      }, ADVANCE_DELAY);
+        return;
+      }
+
+      setQuestionIndex((value) => value + 1);
+      setStepIndex(0);
+      setHintStage(0);
+      setQuestionWrongCount(0);
+      setInput("");
+      setTranscript([]);
+      setIsAdvancing(false);
     },
     [clearPendingAdvance],
   );
+
+  const scheduleAdvance = useCallback(
+    (mode: "step" | "question") => {
+      setIsAdvancing(true);
+      setPendingAdvance(mode);
+      clearPendingAdvance();
+
+      if (!autoAdvance) {
+        setIsAdvancePaused(true);
+        return;
+      }
+
+      setIsAdvancePaused(false);
+      timerRef.current = setTimeout(() => {
+        timerRef.current = null;
+        executeAdvance(mode);
+      }, ADVANCE_DELAY);
+    },
+    [autoAdvance, clearPendingAdvance, executeAdvance],
+  );
+
+  const advanceNow = useCallback(() => {
+    if (!pendingAdvance) {
+      return;
+    }
+    executeAdvance(pendingAdvance);
+  }, [executeAdvance, pendingAdvance]);
+
+  const pauseAdvance = useCallback(() => {
+    if (!pendingAdvance) {
+      return;
+    }
+    clearPendingAdvance();
+    setIsAdvancePaused(true);
+  }, [clearPendingAdvance, pendingAdvance]);
+
+  const toggleAutoAdvance = useCallback(() => {
+    setAutoAdvanceState((prev) => {
+      const next = !prev;
+      if (!next && pendingAdvance) {
+        clearPendingAdvance();
+        setIsAdvancePaused(true);
+      }
+      return next;
+    });
+  }, [clearPendingAdvance, pendingAdvance]);
 
   const submitAnswer = useCallback(() => {
     if (!currentQuestion || !currentStep || isAdvancing) {
@@ -403,16 +457,20 @@ export function useQuiz(options: UseQuizOptions = {}) {
     topic,
     sessionSize,
     includeExpanded,
+    autoAdvance,
     setLevel: changeLevel,
     setTopic: changeTopic,
     setSessionSize: changeSessionSize,
     toggleIncludeExpanded,
+    toggleAutoAdvance,
     cycleTopic,
     restartSession,
     input,
     setInput,
     submitAnswer,
     skipQuestion,
+    advanceNow,
+    pauseAdvance,
     revealHint,
     historyUp,
     historyDown,
@@ -422,6 +480,8 @@ export function useQuiz(options: UseQuizOptions = {}) {
     hintMessage,
     hintStage,
     isAdvancing,
+    awaitingNext: pendingAdvance !== null,
+    isAdvancePaused,
     isLoading: displayLoading,
     loadError,
     finished,

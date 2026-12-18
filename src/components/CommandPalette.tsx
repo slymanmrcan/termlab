@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { commandReferences, flashcards, lessons, scenarios } from "../content";
 import { TOPIC_LABELS, TOPIC_SECTIONS, type QuizTopic } from "../types/quiz";
 import type { AppView } from "./Sidebar";
 
@@ -20,8 +21,20 @@ interface PaletteEntry {
 
 const VIEW_ENTRIES: PaletteEntry[] = [
   { kind: "view", id: "practice", label: "Terminal Pratik", subtitle: "Odaklı komut turları", group: "Görünümler" },
-  { kind: "view", id: "learn", label: "Öğren & Rehber", subtitle: "Dersler, 60 komut rehberi, kartlar", group: "Görünümler" },
-  { kind: "view", id: "scenarios", label: "Olay Senaryoları", subtitle: "16 incident drill + canlı sandbox", group: "Görünümler" },
+  {
+    kind: "view",
+    id: "learn",
+    label: "Öğren & Rehber",
+    subtitle: `${lessons.length} ders, ${commandReferences.length} komut rehberi, ${flashcards.length} kart`,
+    group: "Görünümler",
+  },
+  {
+    kind: "view",
+    id: "scenarios",
+    label: "Olay Senaryoları",
+    subtitle: `${scenarios.length} incident drill + canlı sandbox`,
+    group: "Görünümler",
+  },
   { kind: "view", id: "review", label: "Tekrar Kuyruğu", subtitle: "Takıldığın ve yıldızladığın komutlar", group: "Görünümler" },
 ];
 

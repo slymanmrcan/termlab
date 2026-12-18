@@ -14,6 +14,7 @@ export interface QuizStep {
   accepted_answers?: string[];
   hint_text: string;
   hint_partial: string;
+  explanation?: string;
 }
 
 export interface QuizQuestion {

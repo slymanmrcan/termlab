@@ -49,18 +49,18 @@
     {
       "id": "sfs-003",
       "type": "multi-step",
-      "scenario": "Yeni disk devreye alinacak. Once eski filesystem imzasi kalmis mi kontrol et, sonra diski ext4 olarak hazirla.",
+      "scenario": "Yeni disk devreye alinacak. Önce eski filesystem imzasi kalmış mi kontrol et, sonra diski ext4 olarak hazırla.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "wipefs /dev/sdb",
-          "hint_text": "Diskte kalan imzalari kontrol etmek icin `wipefs` kullan.",
+          "hint_text": "Diskte kalan imzaları kontrol etmek için `wipefs` kullan.",
           "hint_partial": "wipefs /dev..."
         },
         {
           "prompt": "$ ",
           "answer": "mkfs.ext4 /dev/sdb",
-          "hint_text": "Diski ext4 olarak hazirlamak icin `mkfs.ext4` kullan.",
+          "hint_text": "Diski ext4 olarak hazirlamak için `mkfs.ext4` kullan.",
           "hint_partial": "mkfs.ext4 /dev..."
         }
       ]
@@ -113,12 +113,12 @@
     {
       "id": "sfs-007",
       "type": "single",
-      "scenario": "Dirty page tuning oncesi `dirty_ratio` ile `dirty_background_ratio` degerlerini birlikte gor.",
+      "scenario": "Dirty page tuning öncesi `dirty_ratio` ile `dirty_background_ratio` değerlerini birlikte gör.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "sysctl vm.dirty_ratio vm.dirty_background_ratio",
-          "hint_text": "Iki ilgili kernel parametresini ayni anda `sysctl` ile sorgula.",
+          "hint_text": "Iki ilgili kernel parametresini aynı anda `sysctl` ile sorgula.",
           "hint_partial": "sysctl vm.dirty_ratio ..."
         }
       ]
@@ -126,18 +126,18 @@
     {
       "id": "sfs-008",
       "type": "multi-step",
-      "scenario": "NFS sikayetinde once mount opsiyonlarini gor, sonra client tarafli RPC istatistiklerini incele.",
+      "scenario": "NFS şikayetinde önce mount opsiyonlarini gör, sonra client tarafli RPC istatistiklerini incele.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "nfsstat -m",
-          "hint_text": "NFS mount opsiyonlari icin `nfsstat ...` kullan.",
+          "hint_text": "NFS mount opsiyonlari için `nfsstat ...` kullan.",
           "hint_partial": "nfsstat -..."
         },
         {
           "prompt": "$ ",
           "answer": "nfsstat -c",
-          "hint_text": "Client RPC istatistikleri icin `nfsstat ...` kullan.",
+          "hint_text": "Client RPC istatistikleri için `nfsstat ...` kullan.",
           "hint_partial": "nfsstat -..."
         }
       ]
@@ -163,7 +163,7 @@
         {
           "prompt": "$ ",
           "answer": "mkdir -p /mnt/ramdisk",
-          "hint_text": "once mount noktasını oluştur",
+          "hint_text": "önce mount noktasını oluştur",
           "hint_partial": "mkdir -p ..."
         },
         {
@@ -177,12 +177,12 @@
     {
       "id": "sfs-011",
       "type": "single",
-      "scenario": "Inode baskisi supesinde `/var` altindaki inode tuketimini directory bazinda buyukten kucuge sirala.",
+      "scenario": "Inode baskisi şüphesinde `/var` altındaki inode tüketimini directory bazında büyükten küçüğe sırala.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "du --inodes --max-depth=2 /var | sort -nr | head -20",
-          "hint_text": "Inode sayisi icin `du --inodes`, sonra sayisal siralama kullan.",
+          "hint_text": "Inode sayısı için `du --inodes`, sonra sayısal sıralama kullan.",
           "hint_partial": "du --inodes --max-depth=2 /var ..."
         }
       ]
@@ -190,12 +190,12 @@
     {
       "id": "sfs-012",
       "type": "single",
-      "scenario": "`/var/lib` altindaki mount'lari target, source, fs tipi ve opsiyonlariyla recursive goster.",
+      "scenario": "`/var/lib` altındaki mount'ları target, source, fs tipi ve opsiyonlariyla recursive göster.",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "findmnt -R -o TARGET,SOURCE,FSTYPE,OPTIONS /var/lib",
-          "hint_text": "Recursive mount agaci icin `findmnt -R -o ...` kullan.",
+          "hint_text": "Recursive mount ağacı için `findmnt -R -o ...` kullan.",
           "hint_partial": "findmnt -R -o TARGET,SOURCE,FSTYPE,OPTIONS ..."
         }
       ]
@@ -203,7 +203,7 @@
     {
       "id": "sfs-013",
       "type": "single",
-      "scenario": "/srv/app altindaki en derin 3 directory seviye bazli listele",
+      "scenario": "/srv/app altındaki en derin 3 directory seviye bazlı listele",
       "steps": [
         {
           "prompt": "$ ",
@@ -216,12 +216,12 @@
     {
       "id": "sfs-014",
       "type": "single",
-      "scenario": "/data altindaki file'lari access time'a gore son 1 saatte erisilenlerle filtrele",
+      "scenario": "/data altındaki file'ları access time'a göre son 1 saatte erisilenlerle filtrele",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "find /data -type f -amin -60",
-          "hint_text": "Access time dakikaya gore amin ile filtrelenir",
+          "hint_text": "Access time dakikaya göre amin ile filtrelenir",
           "hint_partial": "find /data -type f ..."
         }
       ]
@@ -229,18 +229,18 @@
     {
       "id": "sfs-015",
       "type": "multi-step",
-      "scenario": "/srv/app directory'sini tar ile arsivle ve sonra arsiv file'in sha256 ozetini al",
+      "scenario": "/srv/app directory'sini tar ile arsivle ve sonra arsiv file'ın sha256 özetini al",
       "steps": [
         {
           "prompt": "$ ",
           "answer": "tar -cf app.tar /srv/app",
-          "hint_text": "Ilk adimda standart tar arsivi olustur",
+          "hint_text": "Ilk adımda standart tar arsivi oluştur",
           "hint_partial": "tar -cf ..."
         },
         {
           "prompt": "$ ",
           "answer": "sha256sum app.tar",
-          "hint_text": "Ikinci adimda SHA-256 ozeti al",
+          "hint_text": "Ikinci adımda SHA-256 özeti al",
           "hint_partial": "sha256sum ..."
         }
       ]
