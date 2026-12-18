@@ -778,3 +778,69 @@ export function buildSuccessText(stepNumber: number, totalSteps: number) {
 
   return "command accepted";
 }
+
+/**
+ * Gerçek terminal Tab tamamlama davranışı:
+ * Kullanıcı bir kelimeyi/yolu yarım yazdıysa (boşlukla bitmiyorsa) yalnızca
+ * o an yazdığı tek token'ı tamamlar; bir sonraki bilinmeyen kelimeyi sızdırmaz.
+ */
+export function completeCurrentToken(
+  input: string,
+  answer: string,
+  acceptedAnswers?: string[],
+): string | null {
+  if (!input || /\s$/.test(input)) {
+    return null;
+  }
+
+  const trimmedStart = input.trimStart();
+  if (!trimmedStart) {
+    return null;
+  }
+
+  const inputTokens = trimmedStart.split(/\s+/);
+  const currentIndex = inputTokens.length - 1;
+  const currentFragment = inputTokens[currentIndex];
+  if (!currentFragment) {
+    return null;
+  }
+
+  const candidates = [answer, ...(acceptedAnswers ?? [])];
+
+  for (const candidate of candidates) {
+    const expectedTokens = candidate.trim().split(/\s+/);
+    if (currentIndex >= expectedTokens.length) {
+      continue;
+    }
+
+    let prefixMatches = true;
+    for (let i = 0; i < currentIndex; i += 1) {
+      const expectedTok = expectedTokens[i];
+      const submittedTok = inputTokens[i];
+      const same = expectedTok.startsWith("-")
+        ? expectedTok === submittedTok
+        : expectedTok.toLowerCase() === submittedTok.toLowerCase();
+      if (!same) {
+        prefixMatches = false;
+        break;
+      }
+    }
+
+    if (!prefixMatches) {
+      continue;
+    }
+
+    const targetToken = expectedTokens[currentIndex];
+    const matchesStart = targetToken.startsWith("-")
+      ? targetToken.startsWith(currentFragment)
+      : targetToken.toLowerCase().startsWith(currentFragment.toLowerCase());
+
+    if (matchesStart && targetToken.length > currentFragment.length) {
+      const leadingPrefix = input.slice(0, input.length - currentFragment.length);
+      const hasMoreTokens = currentIndex < expectedTokens.length - 1;
+      return `${leadingPrefix}${targetToken}${hasMoreTokens ? " " : ""}`;
+    }
+  }
+
+  return null;
+}

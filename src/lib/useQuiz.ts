@@ -15,7 +15,7 @@ import {
   type TerminalLine,
 } from "../types/quiz";
 
-const ADVANCE_DELAY = 1100;
+const ADVANCE_DELAY = 3500;
 
 interface UseQuizOptions {
   onQuestionSolved?: (question: QuizQuestion, level: QuizLevel, topic: QuizTopic) => void;
@@ -47,7 +47,7 @@ export function useQuiz(options: UseQuizOptions = {}) {
     loadPreference<boolean>("includeExpanded", false),
   );
   const [autoAdvance, setAutoAdvanceState] = useState<boolean>(() =>
-    loadPreference<boolean>("autoAdvance", true),
+    loadPreference<boolean>("autoAdvanceV2", false),
   );
   const [sessionSeed, setSessionSeed] = useState(() => Date.now());
   const [questionIndex, setQuestionIndex] = useState(0);
@@ -97,7 +97,7 @@ export function useQuiz(options: UseQuizOptions = {}) {
   }, [includeExpanded]);
 
   useEffect(() => {
-    savePreference("autoAdvance", autoAdvance);
+    savePreference("autoAdvanceV2", autoAdvance);
   }, [autoAdvance]);
 
   const selectionKey = `${level}:${topic}:${includeExpanded ? "expanded" : "base"}`;

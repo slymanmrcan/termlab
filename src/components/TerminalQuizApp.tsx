@@ -298,7 +298,6 @@ export function TerminalQuizApp() {
               onToggleAnswer={toggleAnswer}
               onSaveForReview={toggleSaveCurrentForReview}
               isSavedForReview={isSavedForReview}
-              onCycleTopic={quiz.cycleTopic}
               onHistoryUp={quiz.historyUp}
               onHistoryDown={quiz.historyDown}
               hintMessage={quiz.hintMessage}

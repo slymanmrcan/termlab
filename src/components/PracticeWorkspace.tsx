@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { commandReferences, TOPIC_RELATED_TAGS } from "../content";
 import { buildCommandBreakdown, type CommandBreakdown } from "../lib/commandExplainer";
+import { completeCurrentToken } from "../lib/quizUtils";
 import {
   LEVELS,
   TOPIC_LABELS,
@@ -85,7 +86,6 @@ interface PracticeWorkspaceProps {
   onToggleAnswer: () => void;
   onSaveForReview: () => void;
   isSavedForReview: boolean;
-  onCycleTopic: () => void;
   onHistoryUp: () => void;
   onHistoryDown: () => void;
   hintMessage: string | null;
@@ -144,7 +144,6 @@ export function PracticeWorkspace({
   onToggleAnswer,
   onSaveForReview,
   isSavedForReview,
-  onCycleTopic,
   onHistoryUp,
   onHistoryDown,
   hintMessage,
@@ -244,11 +243,18 @@ export function PracticeWorkspace({
     return () => window.removeEventListener("keydown", handleGlobalKeyDown);
   }, [isInteractive, isAdvancing, paletteOpen, input.length]);
 
-  // Allow Enter to advance immediately when reviewing post-answer explanation
+  // Allow Enter to advance immediately when reviewing post-answer output/explanation
+  // Kısa 150ms koruma, cevabı gönderen ilk Enter tuşunun açıklamayı kazara atlamasını önler.
   useEffect(() => {
     if (!awaitingNext || paletteOpen) return;
 
+    let armed = false;
+    const armTimer = window.setTimeout(() => {
+      armed = true;
+    }, 150);
+
     const handleAdvanceKey = (e: KeyboardEvent) => {
+      if (!armed) return;
       if (e.key === "Enter" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
         onAdvanceNow();
@@ -256,7 +262,10 @@ export function PracticeWorkspace({
     };
 
     window.addEventListener("keydown", handleAdvanceKey);
-    return () => window.removeEventListener("keydown", handleAdvanceKey);
+    return () => {
+      window.clearTimeout(armTimer);
+      window.removeEventListener("keydown", handleAdvanceKey);
+    };
   }, [awaitingNext, paletteOpen, onAdvanceNow]);
 
   const currentBreakdown = useMemo(
@@ -395,7 +404,7 @@ export function PracticeWorkspace({
                 : "border-amber-400/35 bg-amber-400/15 text-amber-200"
             }`}
           >
-            {autoAdvance ? "Açık" : "Açıklamada dur"}
+            {autoAdvance ? "Açık (3.5sn)" : "Enter ile geç"}
           </button>
         </div>
 
@@ -633,8 +642,15 @@ export function PracticeWorkspace({
                           e.preventDefault();
                           if (ghostSuggestion) {
                             onInputChange(input + ghostSuggestion);
-                          } else {
-                            onCycleTopic();
+                          } else if (currentStep) {
+                            const completed = completeCurrentToken(
+                              input,
+                              currentStep.answer,
+                              currentStep.accepted_answers,
+                            );
+                            if (completed) {
+                              onInputChange(completed);
+                            }
                           }
                         } else if (e.key === "ArrowUp") {
                           e.preventDefault();
@@ -700,7 +716,7 @@ export function PracticeWorkspace({
                     {awaitingNext && currentBreakdown ? (
                       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
                         <div className="min-w-0 flex-1 space-y-1.5">
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <span className="rounded bg-sky-400/15 px-2 py-0.5 font-mono text-[0.66rem] uppercase tracking-wider text-sky-300">
                               Ne Yaptı?
                             </span>
@@ -708,6 +724,11 @@ export function PracticeWorkspace({
                               <code className="truncate font-mono text-xs text-emerald-200">
                                 {currentStep.answer}
                               </code>
+                            ) : null}
+                            {isAdvancePaused ? (
+                              <span className="font-mono text-[0.68rem] text-zinc-400">
+                                · devam için Enter&apos;a bas
+                              </span>
                             ) : null}
                           </div>
                           <CommandBreakdownView breakdown={currentBreakdown} />
@@ -866,7 +887,7 @@ export function PracticeWorkspace({
                     : "border-amber-400/35 bg-amber-400/12 text-amber-200"
                 }`}
               >
-                {autoAdvance ? "oto-geçiş: açık" : "açıklamada dur"}
+                {autoAdvance ? "oto-geçiş: 3.5sn" : "enter ile geç"}
               </button>
 
               <button

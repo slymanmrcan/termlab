@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildSuccessText,
   canonicalizeCommand,
+  completeCurrentToken,
   detectSyntaxHint,
   evaluateCommand,
   hashSeed,
@@ -241,5 +242,28 @@ describe("expanded syntax hints and diagnostic feedback", () => {
     const singleDiffRes = evaluateCommand("systemctl status apache2", { answer: "systemctl status nginx" });
     expect(singleDiffRes.correct).toBe(false);
     expect(singleDiffRes.feedback).toContain("apache2");
+  });
+});
+
+describe("completeCurrentToken", () => {
+  it("completes only the currently typed partial token like a real terminal", () => {
+    expect(completeCurrentToken("sys", "systemctl restart nginx")).toBe("systemctl ");
+    expect(completeCurrentToken("systemctl res", "systemctl restart nginx")).toBe("systemctl restart ");
+    expect(completeCurrentToken("systemctl restart ng", "systemctl restart nginx")).toBe(
+      "systemctl restart nginx",
+    );
+  });
+
+  it("never leaks the next token when input is empty or ends with whitespace", () => {
+    expect(completeCurrentToken("", "systemctl restart nginx")).toBeNull();
+    expect(completeCurrentToken("systemctl ", "systemctl restart nginx")).toBeNull();
+    expect(completeCurrentToken("systemctl restart ", "systemctl restart nginx")).toBeNull();
+  });
+
+  it("supports accepted_answers and returns null for non-matching tokens", () => {
+    expect(
+      completeCurrentToken("git ch", "git switch -c feat", ["git switch -c feat", "git checkout -b feat"]),
+    ).toBe("git checkout ");
+    expect(completeCurrentToken("docker", "systemctl status nginx")).toBeNull();
   });
 });
