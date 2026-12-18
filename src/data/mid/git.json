@@ -11,13 +11,21 @@
           "prompt": "$ ",
           "answer": "git status --short",
           "hint_text": "Değişen dosyaları kısa formatta görmek için `git ...` kullan.",
-          "hint_partial": "git status ..."
+          "hint_partial": "git status ...",
+          "accepted_answers": [
+            "git status --short",
+            "git status -s"
+          ]
         },
         {
           "prompt": "$ ",
           "answer": "git diff --cached --stat",
           "hint_text": "Stage'e alınmış değişiklikleri özetlemek için `git ...` kullan.",
-          "hint_partial": "git diff --cached ..."
+          "hint_partial": "git diff --cached ...",
+          "accepted_answers": [
+            "git diff --cached --stat",
+            "git diff --staged --stat"
+          ]
         }
       ]
     },
@@ -36,7 +44,11 @@
           "prompt": "$ ",
           "answer": "git diff --cached",
           "hint_text": "Stage'e alınmış değişiklikleri ayrı görmek için `git ...` kullan.",
-          "hint_partial": "git diff ..."
+          "hint_partial": "git diff ...",
+          "accepted_answers": [
+            "git diff --cached",
+            "git diff --staged"
+          ]
         }
       ]
     },
@@ -49,7 +61,11 @@
           "prompt": "$ ",
           "answer": "git log --oneline --graph -10",
           "hint_text": "`git log` için kısa ve graph görünümünü birleştir.",
-          "hint_partial": "git log --oneline ..."
+          "hint_partial": "git log --oneline ...",
+          "accepted_answers": [
+            "git log --oneline --graph -10",
+            "git log --pretty=oneline --abbrev-commit --graph -10"
+          ]
         }
       ]
     },
@@ -62,7 +78,11 @@
           "prompt": "$ ",
           "answer": "git switch -c feature/login",
           "hint_text": "Yeni branch ve switch için `git switch -c` kullan.",
-          "hint_partial": "git switch -c ..."
+          "hint_partial": "git switch -c ...",
+          "accepted_answers": [
+            "git switch -c feature/login",
+            "git checkout -b feature/login"
+          ]
         }
       ]
     },
@@ -146,7 +166,241 @@
           "prompt": "$ ",
           "answer": "git restore --staged .",
           "hint_text": "Stage geri almak için `git restore --staged` kullan.",
-          "hint_partial": "git restore --staged ..."
+          "hint_partial": "git restore --staged ...",
+          "accepted_answers": [
+            "git restore --staged .",
+            "git reset HEAD ."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mgit-031",
+      "type": "single",
+      "scenario": "Stage alanına eklediğin unutulmuş değişikliği son commit'e mevcut mesajı bozmadan dahil et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git commit --amend --no-edit",
+          "accepted_answers": [
+            "git commit --amend --no-edit",
+            "git commit --no-edit --amend"
+          ],
+          "hint_text": "Son commit'i mesaj editörünü açmadan güncellemek için `--amend` ve `--no-edit` bayraklarını birlikte kullan.",
+          "hint_partial": "git commit --amend ...",
+          "explanation": "`--amend` son commit'i yeniden yazar; `--no-edit` mevcut commit mesajını olduğu gibi koruyarak gereksiz yeni commit oluşmasını önler."
+        }
+      ]
+    },
+    {
+      "id": "mgit-032",
+      "type": "single",
+      "scenario": "Rebase yaptığın branch'i ekip arkadaşlarının gönderdiği yeni commit'leri ezmeden güvenli şekilde push et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git push --force-with-lease",
+          "accepted_answers": [
+            "git push --force-with-lease",
+            "git push --force-with-lease origin HEAD"
+          ],
+          "hint_text": "Kör `--force` yerine uzak referansı kontrol eden güvenli bayrağı kullan.",
+          "hint_partial": "git push --force-...",
+          "explanation": "`--force-with-lease` uzak branch beklediğin commit'te değilse push işlemini reddeder ve ekip çalışmasında veri kaybını engeller."
+        }
+      ]
+    },
+    {
+      "id": "mgit-033",
+      "type": "single",
+      "scenario": "Kod tabanında `API_KEY` ifadesinin eklendiği veya kaldırıldığı commit'leri tek satırlık özetle bul.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git log -S \"API_KEY\" --oneline",
+          "accepted_answers": [
+            "git log -S \"API_KEY\" --oneline",
+            "git log -S 'API_KEY' --oneline",
+            "git log -S API_KEY --oneline",
+            "git log --oneline -S \"API_KEY\""
+          ],
+          "hint_text": "Belirli bir metnin geçiş sayısındaki değişimi arayan pickaxe (`-S`) seçeneğini `--oneline` ile kullan.",
+          "hint_partial": "git log -S ...",
+          "explanation": "`git log -S` (pickaxe) belirtilen dizgenin eklendiği veya silindiği commit'leri hızla tespit eder; gizli anahtar veya eski fonksiyon izi sürmekte çok etkilidir."
+        }
+      ]
+    },
+    {
+      "id": "mgit-034",
+      "type": "single",
+      "scenario": "`config.yaml` dosyasını bir önceki commit'teki (`HEAD~1`) haline geri getir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git restore --source=HEAD~1 -- config.yaml",
+          "accepted_answers": [
+            "git restore --source=HEAD~1 -- config.yaml",
+            "git restore --source=HEAD~1 config.yaml",
+            "git restore -s HEAD~1 config.yaml",
+            "git checkout HEAD~1 -- config.yaml"
+          ],
+          "hint_text": "Belirli bir commit kaynağından tek dosya döndürmek için `git restore --source=...` kullan.",
+          "hint_partial": "git restore --source=HEAD~1 ...",
+          "explanation": "`git restore --source=HEAD~1` tüm dalı geri sarmadan yalnızca seçili dosyanın eski sürümünü çalışma dizinine getirir."
+        }
+      ]
+    },
+    {
+      "id": "mgit-035",
+      "type": "single",
+      "scenario": "Merge edilmiş yerel `feature/old-ui` dalını veri kaybı riski olmadan güvenli şekilde sil.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git branch -d feature/old-ui",
+          "accepted_answers": [
+            "git branch -d feature/old-ui",
+            "git branch --delete feature/old-ui"
+          ],
+          "hint_text": "Yalnızca merge edilmiş dalları silmeye izin veren küçük `-d` bayrağını kullan.",
+          "hint_partial": "git branch -d ...",
+          "explanation": "`-d` (küçük harf) daldaki commit'ler ana dala merge edilmediyse silmeyi reddeder; `-D` ise zorla siler."
+        }
+      ]
+    },
+    {
+      "id": "mgit-036",
+      "type": "single",
+      "scenario": "Uzak `origin` deposundaki `feature/old-ui` dalını sil.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git push origin --delete feature/old-ui",
+          "accepted_answers": [
+            "git push origin --delete feature/old-ui",
+            "git push origin -d feature/old-ui",
+            "git push origin :feature/old-ui"
+          ],
+          "hint_text": "Uzak dalı kaldırmak için `git push origin` ile `--delete` bayrağını kullan.",
+          "hint_partial": "git push origin --delete ...",
+          "explanation": "Yerel dalı silmek uzak sunucudaki dalı kaldırmaz; `--delete` bayrağı `origin` üzerindeki referansı temizler."
+        }
+      ]
+    },
+    {
+      "id": "mgit-037",
+      "type": "single",
+      "scenario": "Henüz takip edilmeyen (untracked) yeni dosyalar dahil tüm yerel değişiklikleri `new-files` açıklamasıyla stash'e al.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git stash push -u -m \"new-files\"",
+          "accepted_answers": [
+            "git stash push -u -m \"new-files\"",
+            "git stash push -u -m 'new-files'",
+            "git stash push --include-untracked -m \"new-files\"",
+            "git stash -u -m \"new-files\""
+          ],
+          "hint_text": "Takip edilmeyen dosyaları da stash'e katmak için `-u` (`--include-untracked`) ve mesaj için `-m` kullan.",
+          "hint_partial": "git stash push -u ...",
+          "explanation": "Varsayılan `git stash` yalnızca takip edilen dosyaları saklar; `-u` bayrağı yeni oluşturulan untracked dosyaları da stash içine alır."
+        }
+      ]
+    },
+    {
+      "id": "mgit-038",
+      "type": "single",
+      "scenario": "`ali` kullanıcısının son 1 haftada attığı commit'leri tek satırlık özet halinde listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git log --author=\"ali\" --since=\"1 week ago\" --oneline",
+          "accepted_answers": [
+            "git log --author=\"ali\" --since=\"1 week ago\" --oneline",
+            "git log --author=ali --since=\"1 week ago\" --oneline",
+            "git log --author='ali' --since='1 week ago' --oneline",
+            "git log --oneline --author=\"ali\" --since=\"1 week ago\""
+          ],
+          "hint_text": "Yazar için `--author`, tarih aralığı için `--since` ve kısa görünüm için `--oneline` kullan.",
+          "hint_partial": "git log --author=...",
+          "explanation": "`--author` ve `--since` filtreleri haftalık sprint özeti veya belirli bir değişikliğin kaynağını bulmak için commit geçmişini daraltır."
+        }
+      ]
+    },
+    {
+      "id": "mgit-039",
+      "type": "single",
+      "scenario": "Son commit'i iptal et ancak tüm değişiklikleri yeniden düzenleyebilmek için stage alanında tut.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git reset --soft HEAD~1",
+          "accepted_answers": [
+            "git reset --soft HEAD~1",
+            "git reset --soft HEAD^"
+          ],
+          "hint_text": "HEAD işaretçisini geri çekip index'i koruyan `reset` modunu kullan.",
+          "hint_partial": "git reset --soft ...",
+          "explanation": "`--soft` yalnızca HEAD referansını bir geri alır; dosya değişiklikleri staged durumda kaldığı için hemen tekrar commit edilebilir."
+        }
+      ]
+    },
+    {
+      "id": "mgit-040",
+      "type": "single",
+      "scenario": "Merge commit'lerini hariç tutarak katkı sağlayanları commit sayısına göre azalan sırada özetle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git shortlog -sn --no-merges",
+          "accepted_answers": [
+            "git shortlog -sn --no-merges",
+            "git shortlog -s -n --no-merges",
+            "git shortlog -ns --no-merges"
+          ],
+          "hint_text": "Özet sayı (`-s`), sayısal sıralama (`-n`) ve merge'leri dışlama bayrağını `git shortlog` ile kullan.",
+          "hint_partial": "git shortlog -sn ...",
+          "explanation": "`git shortlog -sn --no-merges` yalnızca gerçek içerik commit'lerini yazar bazında sayıp en çok katkıdan aza doğru sıralar."
+        }
+      ]
+    },
+    {
+      "id": "mgit-ms-01",
+      "type": "multi-step",
+      "scenario": "Acil hotfix için dal değiştir: yarım kalan değişikliklerini `hotfix-pause` açıklamasıyla stash'e al, `main` dalına geç ve uzak değişiklikleri rebase ile çek.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git stash push -m \"hotfix-pause\"",
+          "accepted_answers": [
+            "git stash push -m \"hotfix-pause\"",
+            "git stash push -m 'hotfix-pause'"
+          ],
+          "hint_text": "Açıklamalı stash kaydı oluşturmak için `git stash push -m` kullan.",
+          "hint_partial": "git stash push -m ...",
+          "explanation": "Anlamlı stash mesajı, birden fazla stash biriktiğinde hangi çalışmanın nereye ait olduğunu karıştırmamanı sağlar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "git switch main",
+          "accepted_answers": [
+            "git switch main",
+            "git checkout main"
+          ],
+          "hint_text": "`main` dalına geçmek için `git switch` kullan.",
+          "hint_partial": "git switch ...",
+          "explanation": "`git switch` yalnızca dal değişimi için tasarlanmış daha güvenli ve açık bir modern Git komutudur."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "git pull --rebase",
+          "accepted_answers": [
+            "git pull --rebase",
+            "git pull -r"
+          ],
+          "hint_text": "Gereksiz merge commit oluşturmadan uzak değişiklikleri almak için `git pull` komutuna `--rebase` ekle.",
+          "hint_partial": "git pull --...",
+          "explanation": "`pull --rebase` geçmişi doğrusal tutar ve hotfix dalını en güncel `main` üzerinden açmanı sağlar."
         }
       ]
     }

@@ -108,7 +108,11 @@
           "prompt": "$ ",
           "answer": "ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub",
           "hint_text": "Host key fingerprint için `ssh-keygen -lf` kullan.",
-          "hint_partial": "ssh-keygen -lf ..."
+          "hint_partial": "ssh-keygen -lf ...",
+          "accepted_answers": [
+            "ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub",
+            "ssh-keygen -l -f /etc/ssh/ssh_host_ed25519_key.pub"
+          ]
         }
       ]
     },
@@ -286,6 +290,35 @@
           "hint_text": "Etkin SSH ayarlarını döken `sshd -T` çıktısını `grep -E` ile filtrele.",
           "hint_partial": "sshd -T | grep -E ...",
           "explanation": "`sshd -T` `/etc/ssh/sshd_config.d/*.conf` dahil tüm katmanlar birleştirildikten sonraki gerçek etkin SSH ayarlarını gösterir."
+        }
+      ]
+    },
+    {
+      "id": "ssec-ms-01",
+      "type": "multi-step",
+      "scenario": "Ofis IP'si yanlış parola denemesiyle engellendi: önce Fail2ban `sshd` jail durumunu incele, ardından `203.0.113.10` adresinin yasağını kaldır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sudo fail2ban-client status sshd",
+          "accepted_answers": [
+            "sudo fail2ban-client status sshd",
+            "fail2ban-client status sshd"
+          ],
+          "hint_text": "`sshd` jail içindeki engelli IP listesini görmek için `fail2ban-client status` kullan.",
+          "hint_partial": "sudo fail2ban-client status ...",
+          "explanation": "`status sshd` ilgili IP'nin gerçekten `sshd` jail tarafından banlandığını doğrular."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "sudo fail2ban-client set sshd unbanip 203.0.113.10",
+          "accepted_answers": [
+            "sudo fail2ban-client set sshd unbanip 203.0.113.10",
+            "fail2ban-client set sshd unbanip 203.0.113.10"
+          ],
+          "hint_text": "Belirli bir IP'nin yasağını kaldırmak için `set sshd unbanip <ip>` kullan.",
+          "hint_partial": "sudo fail2ban-client set sshd unbanip ...",
+          "explanation": "`unbanip` diğer engelli saldırganlara dokunmadan yalnızca ofis IP'sinin firewall yasağını anında kaldırır."
         }
       ]
     }

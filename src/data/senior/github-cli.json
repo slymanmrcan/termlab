@@ -115,7 +115,11 @@
           "prompt": "$ ",
           "answer": "gh release view v1.4.0 --repo acme/platform-api",
           "hint_text": "Belirli release'i repo baglami ile görmek için `gh release view --repo` kullan.",
-          "hint_partial": "gh release view ..."
+          "hint_partial": "gh release view ...",
+          "accepted_answers": [
+            "gh release view v1.4.0 --repo acme/platform-api",
+            "gh release view v1.4.0 -R acme/platform-api"
+          ]
         }
       ]
     },
@@ -128,7 +132,42 @@
           "prompt": "$ ",
           "answer": "gh variable list -R acme/platform-api",
           "hint_text": "Repo bazlı variable görmek için `gh variable list -R` kullan.",
-          "hint_partial": "gh variable list ..."
+          "hint_partial": "gh variable list ...",
+          "accepted_answers": [
+            "gh variable list -R acme/platform-api",
+            "gh variable ls -R acme/platform-api",
+            "gh variable list --repo acme/platform-api"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sgh-ms-01",
+      "type": "multi-step",
+      "scenario": "İncelediğin `15` numaralı pull request'i terminalden onayla, ardından commit geçmişini temiz tutmak için squash merge yapıp kaynak dalı sil.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "gh pr review 15 --approve",
+          "accepted_answers": [
+            "gh pr review 15 --approve",
+            "gh pr review --approve 15"
+          ],
+          "hint_text": "Onay vermek için `gh pr review` komutunu `--approve` ile kullan.",
+          "hint_partial": "gh pr review 15 --...",
+          "explanation": "Terminalden doğrudan PR onayı vermek review akışını hızlandırır."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "gh pr merge 15 --squash --delete-branch",
+          "accepted_answers": [
+            "gh pr merge 15 --squash --delete-branch",
+            "gh pr merge 15 -s -d",
+            "gh pr merge --squash --delete-branch 15"
+          ],
+          "hint_text": "Tek commit'te birleştirmek için `--squash` ve kaynak dalı temizlemek için `--delete-branch` kullan.",
+          "hint_partial": "gh pr merge 15 --squash ...",
+          "explanation": "`--squash --delete-branch` ana dal geçmişini sade tutar ve kullanılmayan feature dallarının birikmesini önler."
         }
       ]
     }

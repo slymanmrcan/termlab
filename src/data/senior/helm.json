@@ -37,7 +37,11 @@
           "prompt": "$ ",
           "answer": "helm install web ./chart --namespace prod --create-namespace",
           "hint_text": "Namespace oluşturarak kurulum için ilgili flag'leri ekle.",
-          "hint_partial": "helm install ..."
+          "hint_partial": "helm install ...",
+          "accepted_answers": [
+            "helm install web ./chart --namespace prod --create-namespace",
+            "helm install web ./chart -n prod --create-namespace"
+          ]
         }
       ]
     },
@@ -115,7 +119,11 @@
           "prompt": "$ ",
           "answer": "helm uninstall web --keep-history",
           "hint_text": "History korumak için `--keep-history` kullan.",
-          "hint_partial": "helm uninstall ..."
+          "hint_partial": "helm uninstall ...",
+          "accepted_answers": [
+            "helm uninstall web --keep-history",
+            "helm delete web --keep-history"
+          ]
         }
       ]
     },
@@ -129,6 +137,103 @@
           "answer": "helm upgrade web ./chart --set image.tag=1.27.0",
           "hint_text": "Tek parametre set etmek için `--set` kullan.",
           "hint_partial": "helm upgrade ..."
+        }
+      ]
+    },
+    {
+      "id": "shelm-ms-01",
+      "type": "multi-step",
+      "scenario": "`prod` namespace'inde `web` release'ini başarısızlıkta otomatik geri alacak (`--atomic`) biçimde 5 dakika zaman aşımıyla yükselt, test hook'larını çalıştır ve etkin değerleri doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "helm upgrade web ./chart -n prod --atomic --timeout 5m",
+          "accepted_answers": [
+            "helm upgrade web ./chart -n prod --atomic --timeout 5m",
+            "helm upgrade web ./chart --namespace prod --atomic --timeout 5m",
+            "helm upgrade web ./chart --atomic --timeout 5m -n prod"
+          ],
+          "hint_text": "Otomatik rollback için `--atomic`, süre sınırı için `--timeout 5m` ve `-n prod` kullan.",
+          "hint_partial": "helm upgrade web ./chart -n prod --atomic ...",
+          "explanation": "`--atomic` yükseltme sırasında pod'lar hazır olmazsa release'i otomatik olarak bir önceki sağlıklı sürüme döndürür."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "helm test web -n prod",
+          "accepted_answers": [
+            "helm test web -n prod",
+            "helm test web --namespace prod"
+          ],
+          "hint_text": "Chart içindeki doğrulama pod'larını çalıştırmak için `helm test` kullan.",
+          "hint_partial": "helm test web ...",
+          "explanation": "`helm test` dağıtım sonrası chart'ta tanımlı smoke/health test hook'larını canlı cluster üzerinde doğrular."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "helm get values web -n prod",
+          "accepted_answers": [
+            "helm get values web -n prod",
+            "helm get values web --namespace prod",
+            "helm get values web -n prod --all"
+          ],
+          "hint_text": "Release'e uygulanmış değerleri görmek için `helm get values` kullan.",
+          "hint_partial": "helm get values web ...",
+          "explanation": "`helm get values` canlı release'in hangi override parametreleriyle çalıştığını teyit eder."
+        }
+      ]
+    },
+    {
+      "id": "shelm-ms-02",
+      "type": "multi-step",
+      "scenario": "`bitnami/nginx` chart'ının varsayılan değerlerini `values.yaml` dosyasına dışa aktar, ardından cluster'a dokunmadan `web` release'inin nihai YAML manifest'ini render et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "helm show values bitnami/nginx > values.yaml",
+          "accepted_answers": [
+            "helm show values bitnami/nginx > values.yaml"
+          ],
+          "hint_text": "Chart'ın varsayılan değerlerini görmek için `helm show values` çıktısını `values.yaml` dosyasına yönlendir.",
+          "hint_partial": "helm show values bitnami/nginx ...",
+          "explanation": "Özelleştirme öncesinde varsayılan `values.yaml` dosyasını dışa aktarmak hangi anahtarların mevcut olduğunu netleştirir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "helm template web bitnami/nginx -f values.yaml",
+          "accepted_answers": [
+            "helm template web bitnami/nginx -f values.yaml",
+            "helm template web bitnami/nginx --values values.yaml"
+          ],
+          "hint_text": "Yerelde manifest render etmek için `helm template` komutuna `-f values.yaml` ver.",
+          "hint_partial": "helm template web bitnami/nginx ...",
+          "explanation": "`helm template` Kubernetes API sunucusuna hiç bağlanmadan nihai YAML kaynaklarını üretir; GitOps ve politika taraması için standarttır."
+        }
+      ]
+    },
+    {
+      "id": "shelm-ms-03",
+      "type": "multi-step",
+      "scenario": "Özel iç Helm deposuna yayınlamak için önce `./chart` dizinini `.tgz` olarak paketle, ardından mevcut dizinde `index.yaml` repo indeksini oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "helm package ./chart",
+          "accepted_answers": [
+            "helm package ./chart"
+          ],
+          "hint_text": "Chart dizininden sürüm arşiv dosyası üretmek için `helm package` kullan.",
+          "hint_partial": "helm package ...",
+          "explanation": "`helm package` `Chart.yaml` sürümüne göre dağıtıma hazır `.tgz` chart arşivi oluşturur."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "helm repo index .",
+          "accepted_answers": [
+            "helm repo index ."
+          ],
+          "hint_text": "Mevcut dizindeki `.tgz` paketlerinden depo indeksi üretmek için `helm repo index` komutuna `.` ver.",
+          "hint_partial": "helm repo index ...",
+          "explanation": "`helm repo index .` statik bir HTTP sunucusu veya object storage üzerinde barındırılan Helm reposu için geçerli `index.yaml` dosyasını üretir."
         }
       ]
     }

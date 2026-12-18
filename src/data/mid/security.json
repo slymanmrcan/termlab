@@ -287,6 +287,36 @@
           "explanation": "Yorum ve boş satırları elemek SSH daemon'da yalnızca aktif güvenlik direktiflerini hızlıca denetlemeni sağlar."
         }
       ]
+    },
+    {
+      "id": "msec-ms-01",
+      "type": "multi-step",
+      "scenario": "Yeni sunucuda güvenlik duvarı ayarı yap: önce kendi SSH erişimini korumak için `22/tcp` portuna izin ver, ardından mevcut kuralları sıra numaralarıyla kontrol et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sudo ufw allow 22/tcp",
+          "accepted_answers": [
+            "sudo ufw allow 22/tcp",
+            "sudo ufw allow ssh",
+            "sudo ufw allow 22"
+          ],
+          "hint_text": "SSH trafiğine izin vermek için `sudo ufw allow` kullan.",
+          "hint_partial": "sudo ufw allow ...",
+          "explanation": "UFW etkinleştirilmeden önce SSH portuna açıkça izin vermek uzaktan sunucu erişiminin kesilmesini önler."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "sudo ufw status numbered",
+          "accepted_answers": [
+            "sudo ufw status numbered",
+            "sudo ufw status verbose"
+          ],
+          "hint_text": "Kural sırasını ve numaralarını görmek için `ufw status` komutunu `numbered` seçeneğiyle çalıştır.",
+          "hint_partial": "sudo ufw status num...",
+          "explanation": "Numaralı çıktı ileride yanlış bir kuralı `ufw delete <no>` ile hatasız silmeni sağlar."
+        }
+      ]
     }
   ]
 }

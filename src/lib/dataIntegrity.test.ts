@@ -198,6 +198,30 @@ describe("quiz data integrity", () => {
 
     expect(hits).toEqual([]);
   });
+
+  it("includes multi-step workflows and accepted_answers across all 26 topics", () => {
+    const multiStepByTopic = new Map<string, number>();
+    const acceptedByTopic = new Map<string, number>();
+
+    for (const [, file] of entries) {
+      for (const question of file.questions) {
+        if (question.type === "multi-step") {
+          multiStepByTopic.set(file.topic, (multiStepByTopic.get(file.topic) ?? 0) + 1);
+        }
+        for (const step of question.steps) {
+          if (step.accepted_answers && step.accepted_answers.length > 0) {
+            acceptedByTopic.set(file.topic, (acceptedByTopic.get(file.topic) ?? 0) + 1);
+          }
+        }
+      }
+    }
+
+    const missingMultiStep = TOPICS.filter((topic) => (multiStepByTopic.get(topic) ?? 0) < 2);
+    const missingAccepted = TOPICS.filter((topic) => (acceptedByTopic.get(topic) ?? 0) < 1);
+
+    expect(missingMultiStep).toEqual([]);
+    expect(missingAccepted).toEqual([]);
+  });
 });
 
 describe("command references integrity", () => {

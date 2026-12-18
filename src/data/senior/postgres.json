@@ -11,7 +11,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE cardinality(pg_blocking_pids(pid)) > 0;\"",
           "hint_text": "Lock zincirini çıkarmak için aktivite görünümündeki pid'leri bloklayan backend listesiyle eşleştir.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE cardinality(pg_blocking_pids(pid)) > 0;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE cardinality(pg_blocking_pids(pid)) > 0;\""
+          ]
         }
       ]
     },
@@ -24,7 +28,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE state <> 'idle' AND now() - query_start > interval '5 minutes';\"",
           "hint_text": "Aktif sorguları başlangıç zamanına göre filtreleyip runtime kolonunu dinamik hesapla.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE state <> 'idle' AND now() - query_start > interval '5 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE state <> 'idle' AND now() - query_start > interval '5 minutes';\""
+          ]
         }
       ]
     },
@@ -37,7 +45,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'app' AND pid <> pg_backend_pid();\"",
           "hint_text": "Bakım temizliği yaparken kendi oturumunu korumak için mevcut backend pid'ini disarida birak.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'app' AND pid <> pg_backend_pid();\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'app' AND pid <> pg_backend_pid();\""
+          ]
         }
       ]
     },
@@ -50,7 +62,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"CREATE INDEX CONCURRENTLY idx_orders_created_at ON orders (created_at);\"",
           "hint_text": "Yazma trafiğini minimum etkilemek için index'i concurrent modda kur.",
-          "hint_partial": "psql -U postgres -d app -c ..."
+          "hint_partial": "psql -U postgres -d app -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"CREATE INDEX CONCURRENTLY idx_orders_created_at ON orders (created_at);\"",
+            "psql -d app -U postgres -c \"CREATE INDEX CONCURRENTLY idx_orders_created_at ON orders (created_at);\""
+          ]
         }
       ]
     },
@@ -63,7 +79,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"REINDEX INDEX CONCURRENTLY idx_orders_created_at;\"",
           "hint_text": "Mevcut index'i minimum kesintiyle yenilemek için concurrent reindex yolunu kullan.",
-          "hint_partial": "psql -U postgres -d app -c ..."
+          "hint_partial": "psql -U postgres -d app -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"REINDEX INDEX CONCURRENTLY idx_orders_created_at;\"",
+            "psql -d app -U postgres -c \"REINDEX INDEX CONCURRENTLY idx_orders_created_at;\""
+          ]
         }
       ]
     },
@@ -76,7 +96,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"VACUUM (VERBOSE, ANALYZE) orders;\"",
           "hint_text": "Hem bakım hem istatistik hem de ayrıntılı çıktı istiyorsan vacuum seçeneklerini birlikte ver.",
-          "hint_partial": "psql -U postgres -d app -c ..."
+          "hint_partial": "psql -U postgres -d app -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"VACUUM (VERBOSE, ANALYZE) orders;\"",
+            "psql -d app -U postgres -c \"VACUUM (VERBOSE, ANALYZE) orders;\""
+          ]
         }
       ]
     },
@@ -89,7 +113,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat adayi tablolar için user table istatistiklerini dead tuple sayısına göre sırala.",
-          "hint_partial": "psql -U postgres -d app -c ..."
+          "hint_partial": "psql -U postgres -d app -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
+            "psql -d app -U postgres -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -102,7 +130,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM orders WHERE user_id = 42;\"",
           "hint_text": "Gerçek runtime ile I/O izini aynı planda görmek için analyze ve buffer seçeneklerini birlikte aç.",
-          "hint_partial": "psql -U postgres -d app -c ..."
+          "hint_partial": "psql -U postgres -d app -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM orders WHERE user_id = 42;\"",
+            "psql -d app -U postgres -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM orders WHERE user_id = 42;\""
+          ]
         }
       ]
     },
@@ -115,7 +147,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Kapasite taramasi için user table istatistiklerinden gidip relation boyutunu okunur formata çevir.",
-          "hint_partial": "psql -U postgres -d app -c ..."
+          "hint_partial": "psql -U postgres -d app -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
+            "psql -d app -U postgres -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -128,13 +164,206 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT slot_name, active FROM pg_replication_slots;\"",
           "hint_text": "Replication slot durumunu katalogdaki ilgili görünümden oku.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT slot_name, active FROM pg_replication_slots;\"",
+            "psql -d postgres -U postgres -c \"SELECT slot_name, active FROM pg_replication_slots;\""
+          ]
         },
         {
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SHOW wal_level;\"",
           "hint_text": "Replication davranışını etkileyen temel WAL ayarını server parametresi olarak sorgula.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW wal_level;\"",
+            "psql -d postgres -U postgres -c \"SHOW wal_level;\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spg-031",
+      "type": "single",
+      "scenario": "`10.0.0.10` primary sunucusundan `replicator` kullanıcısıyla `/var/lib/postgresql/standby` dizinine WAL akışı dahil, ilerleme göstergeli ve otomatik standby yapılandırmalı fiziksel taban yedek al.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "pg_basebackup -h 10.0.0.10 -U replicator -D /var/lib/postgresql/standby -Fp -Xs -P -R",
+          "accepted_answers": [
+            "pg_basebackup -h 10.0.0.10 -U replicator -D /var/lib/postgresql/standby -Fp -Xs -P -R",
+            "pg_basebackup -h 10.0.0.10 -U replicator -D /var/lib/postgresql/standby -Xs -P -R"
+          ],
+          "hint_text": "`pg_basebackup` ile plain format (`-Fp`), stream WAL (`-Xs`), progress (`-P`) ve standby config (`-R`) bayraklarını kullan.",
+          "hint_partial": "pg_basebackup -h 10.0.0.10 -U replicator -D ...",
+          "explanation": "`-Xs` yedek süresince üretilen WAL kayıtlarını paralel akıtır, `-R` ise `standby.signal` ve `primary_conninfo` ayarlarını otomatik yazar."
+        }
+      ]
+    },
+    {
+      "id": "spg-032",
+      "type": "single",
+      "scenario": "Cluster genelindeki tüm kullanıcı rollerini, parolalarını ve tablespace tanımlarını `globals.sql` dosyasına yedekle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "pg_dumpall -U postgres --globals-only -f globals.sql",
+          "accepted_answers": [
+            "pg_dumpall -U postgres --globals-only -f globals.sql",
+            "pg_dumpall -U postgres -g -f globals.sql",
+            "pg_dumpall -U postgres --globals-only > globals.sql"
+          ],
+          "hint_text": "Veritabanı dışındaki küme geneli nesneler için `pg_dumpall` ve `--globals-only` (`-g`) kullan.",
+          "hint_partial": "pg_dumpall -U postgres --globals-...",
+          "explanation": "`pg_dump` yalnızca tek veritabanını yedekler ve rolleri içermez; tam felaket kurtarma için `pg_dumpall --globals-only` şarttır."
+        }
+      ]
+    },
+    {
+      "id": "spg-033",
+      "type": "single",
+      "scenario": "`app` veritabanında `pg_stat_statements` üzerinden en fazla toplam yürütme süresine (`total_exec_time`) sahip ilk 10 sorguyu listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d app -c \"SELECT query, calls, round(total_exec_time::numeric, 2) AS total_ms FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10;\"",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT query, calls, round(total_exec_time::numeric, 2) AS total_ms FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10;\"",
+            "psql -d app -U postgres -c \"SELECT query, calls, round(total_exec_time::numeric, 2) AS total_ms FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10;\""
+          ],
+          "hint_text": "`pg_stat_statements` tablosundan `query`, `calls` ve `total_exec_time` seçip `total_exec_time DESC LIMIT 10` ile sırala.",
+          "hint_partial": "psql -U postgres -d app -c \"SELECT query, calls, round(total_exec_time...",
+          "explanation": "Bazen en yavaş tekil sorgu değil, saniyede binlerce kez çalışan orta hızlı sorgu CPU'yu tüketir; `total_exec_time` toplam yükü gösterir."
+        }
+      ]
+    },
+    {
+      "id": "spg-034",
+      "type": "single",
+      "scenario": "`app` veritabanında hiç tarama görmemiş (`idx_scan = 0`) gereksiz indeksleri kapladıkları boyuta göre en büyükten sıralayarak bul.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d app -c \"SELECT indexrelname, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) AS size FROM pg_stat_user_indexes WHERE idx_scan = 0 ORDER BY pg_relation_size(indexrelid) DESC;\"",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT indexrelname, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) AS size FROM pg_stat_user_indexes WHERE idx_scan = 0 ORDER BY pg_relation_size(indexrelid) DESC;\"",
+            "psql -d app -U postgres -c \"SELECT indexrelname, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) AS size FROM pg_stat_user_indexes WHERE idx_scan = 0 ORDER BY pg_relation_size(indexrelid) DESC;\""
+          ],
+          "hint_text": "`pg_stat_user_indexes` görünümünde `WHERE idx_scan = 0` filtresi ve `pg_relation_size(indexrelid)` sıralaması kullan.",
+          "hint_partial": "psql -U postgres -d app -c \"SELECT indexrelname, idx_scan, pg_size_pretty...",
+          "explanation": "Kullanılmayan indeksler her `INSERT`/`UPDATE` işleminde ekstra I/O ve WAL üretir; ancak silmeden önce unique/constraint indeksleri hariç tutmak gerekir."
+        }
+      ]
+    },
+    {
+      "id": "spg-035",
+      "type": "single",
+      "scenario": "`app` veritabanındaki kullanıcı tablolarının toplam shared buffer önbellek isabet oranını (`cache_hit_ratio`) yüzde olarak hesapla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d app -c \"SELECT round(100.0 * sum(heap_blks_hit) / nullif(sum(heap_blks_hit) + sum(heap_blks_read), 0), 2) AS cache_hit_ratio FROM pg_statio_user_tables;\"",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT round(100.0 * sum(heap_blks_hit) / nullif(sum(heap_blks_hit) + sum(heap_blks_read), 0), 2) AS cache_hit_ratio FROM pg_statio_user_tables;\"",
+            "psql -d app -U postgres -c \"SELECT round(100.0 * sum(heap_blks_hit) / nullif(sum(heap_blks_hit) + sum(heap_blks_read), 0), 2) AS cache_hit_ratio FROM pg_statio_user_tables;\""
+          ],
+          "hint_text": "`pg_statio_user_tables` tablosunda `heap_blks_hit` toplamını `heap_blks_hit + heap_blks_read` toplamına böl.",
+          "hint_partial": "psql -U postgres -d app -c \"SELECT round(100.0 * sum(heap_blks_hit)...",
+          "explanation": "OLTP iş yüklerinde %99'un altındaki cache hit oranı yetersiz `shared_buffers` veya indeks eksikliğinden kaynaklanan disk okuma baskısına işaret eder."
+        }
+      ]
+    },
+    {
+      "id": "spg-036",
+      "type": "single",
+      "scenario": "Transaction ID wraparound riskini denetlemek için tüm veritabanlarının `datfrozenxid` yaşını en yaşlıdan başlayarak listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d postgres -c \"SELECT datname, age(datfrozenxid) AS xid_age FROM pg_database ORDER BY xid_age DESC;\"",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT datname, age(datfrozenxid) AS xid_age FROM pg_database ORDER BY xid_age DESC;\"",
+            "psql -d postgres -U postgres -c \"SELECT datname, age(datfrozenxid) AS xid_age FROM pg_database ORDER BY xid_age DESC;\""
+          ],
+          "hint_text": "`pg_database` sistem kataloğunda `age(datfrozenxid)` fonksiyonunu kullanarak sırala.",
+          "hint_partial": "psql -U postgres -d postgres -c \"SELECT datname, age(datfrozenxid) ...",
+          "explanation": "XID yaşı 2 milyara yaklaştığında PostgreSQL veri kaybını önlemek için yazmayı durdurur; `age(datfrozenxid)` erken autovacuum freeze alarmı için kritiktir."
+        }
+      ]
+    },
+    {
+      "id": "spg-037",
+      "type": "single",
+      "scenario": "`ALTER SYSTEM` veya `postgresql.conf` değişikliği sonrası sunucu yeniden başlatması bekleyen (`pending_restart`) ayarları sorgula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d postgres -c \"SELECT name, setting, pending_restart FROM pg_settings WHERE pending_restart = true;\"",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT name, setting, pending_restart FROM pg_settings WHERE pending_restart = true;\"",
+            "psql -U postgres -d postgres -c \"SELECT name, setting, pending_restart FROM pg_settings WHERE pending_restart;\"",
+            "psql -d postgres -U postgres -c \"SELECT name, setting, pending_restart FROM pg_settings WHERE pending_restart = true;\""
+          ],
+          "hint_text": "`pg_settings` görünümünde `pending_restart = true` koşuluyla filtrele.",
+          "hint_partial": "psql -U postgres -d postgres -c \"SELECT name, setting, pending_restart ...",
+          "explanation": "`pg_reload_conf()` sonrası `shared_buffers` gibi postmaster parametreleri hemen uygulanmaz; `pending_restart` planlı restart ihtiyacını netleştirir."
+        }
+      ]
+    },
+    {
+      "id": "spg-038",
+      "type": "single",
+      "scenario": "Bağlı olduğun PostgreSQL düğümünün yazılabilir primary mi yoksa recovery modunda bir read-replica mı olduğunu doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d postgres -c \"SELECT pg_is_in_recovery();\"",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_is_in_recovery();\"",
+            "psql -U postgres -d postgres -c 'SELECT pg_is_in_recovery();'",
+            "psql -d postgres -U postgres -c \"SELECT pg_is_in_recovery();\""
+          ],
+          "hint_text": "Sunucunun kurtarma/replica modunda olup olmadığını dönen `pg_is_in_recovery()` fonksiyonunu çağır.",
+          "hint_partial": "psql -U postgres -d postgres -c \"SELECT pg_is_in_...",
+          "explanation": "`pg_is_in_recovery()` primary düğümde `f` (false), standby/replica düğümde `t` (true) döner; failover sonrası rol doğrulamasının en güvenilir yoludur."
+        }
+      ]
+    },
+    {
+      "id": "spg-039",
+      "type": "single",
+      "scenario": "Büyük boyutlu custom format `app.dump` yedeğini `4` paralel iş parçacığı kullanarak `app` veritabanına hızla geri yükle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "pg_restore -U postgres -d app -j 4 app.dump",
+          "accepted_answers": [
+            "pg_restore -U postgres -d app -j 4 app.dump",
+            "pg_restore -U postgres -d app --jobs=4 app.dump",
+            "pg_restore -j 4 -U postgres -d app app.dump"
+          ],
+          "hint_text": "Paralel geri yükleme için `pg_restore` komutuna `-j 4` (`--jobs=4`) ekle.",
+          "hint_partial": "pg_restore -U postgres -d app -j ...",
+          "explanation": "`-j` seçeneği tablo verisi yükleme ve indeks oluşturma adımlarını paralel yürüterek büyük geri yüklemelerde RTO süresini ciddi ölçüde kısaltır."
+        }
+      ]
+    },
+    {
+      "id": "spg-040",
+      "type": "single",
+      "scenario": "WAL arşivleme hattını veya PITR akışını doğrulamak için mevcut aktif WAL segmentini hemen kapatıp yeni bir WAL segmentine geçişi tetikle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d postgres -c \"SELECT pg_switch_wal();\"",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_switch_wal();\"",
+            "psql -U postgres -d postgres -c 'SELECT pg_switch_wal();'",
+            "psql -d postgres -U postgres -c \"SELECT pg_switch_wal();\""
+          ],
+          "hint_text": "Aktif WAL dosyasını döndüren `pg_switch_wal()` yönetim fonksiyonunu çalıştır.",
+          "hint_partial": "psql -U postgres -d postgres -c \"SELECT pg_switch_...",
+          "explanation": "`pg_switch_wal()` düşük trafikli sistemlerde 16 MB dolmasını beklemeden `archive_command` sürecini tetikleyerek yedek arşivini anında test etmeni sağlar."
         }
       ]
     }

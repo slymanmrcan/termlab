@@ -118,6 +118,201 @@
           "hint_partial": "terraform fmt ..."
         }
       ]
+    },
+    {
+      "id": "mtf-031",
+      "type": "single",
+      "scenario": "Mevcut Terraform state dosyasında takip edilen tüm kaynak adreslerini listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform state list",
+          "accepted_answers": [
+            "terraform state list"
+          ],
+          "hint_text": "State içindeki kaynak adreslerini görmek için `terraform state` alt komutunu kullan.",
+          "hint_partial": "terraform state ...",
+          "explanation": "`terraform state list` state'teki tam kaynak adreslerini verir; `state show`, `state mv` veya `-target` öncesi doğru adresi bulmak için kullanılır."
+        }
+      ]
+    },
+    {
+      "id": "mtf-032",
+      "type": "single",
+      "scenario": "`prod.tfvars` değişken dosyasını kullanarak altyapı değişiklik planı oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform plan -var-file=\"prod.tfvars\"",
+          "accepted_answers": [
+            "terraform plan -var-file=\"prod.tfvars\"",
+            "terraform plan -var-file=prod.tfvars",
+            "terraform plan -var-file='prod.tfvars'"
+          ],
+          "hint_text": "Ortama özel değişken dosyasını göstermek için `terraform plan` ile `-var-file` bayrağını kullan.",
+          "hint_partial": "terraform plan -var-file=...",
+          "explanation": "`-var-file` aynı Terraform modülünü dev, staging ve prod için farklı parametre setleriyle güvenle planlamanı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mtf-033",
+      "type": "single",
+      "scenario": "Uzak bulut API'lerine bağlanmadan mevcut dizindeki HCL dosyalarının sözdizimini ve iç tutarlılığını doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform validate",
+          "accepted_answers": [
+            "terraform validate",
+            "terraform validate -json"
+          ],
+          "hint_text": "HCL şemasını ve referansları kontrol eden Terraform alt komutunu çalıştır.",
+          "hint_partial": "terraform val...",
+          "explanation": "`terraform validate` eksik zorunlu argümanları, geçersiz referansları ve tip hatalarını plan aşamasına geçmeden hızlıca yakalar."
+        }
+      ]
+    },
+    {
+      "id": "mtf-034",
+      "type": "single",
+      "scenario": "CI kontrolünde dosyaları değiştirmeden tüm alt dizinlerdeki `.tf` dosyalarının standart formata uyup uymadığını denetle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform fmt -check -recursive",
+          "accepted_answers": [
+            "terraform fmt -check -recursive",
+            "terraform fmt -recursive -check",
+            "terraform fmt -check -diff -recursive"
+          ],
+          "hint_text": "Dosyayı yazmadan format hatasında sıfır dışı çıkış kodu almak için `-check` ve `-recursive` kullan.",
+          "hint_partial": "terraform fmt -check ...",
+          "explanation": "`-check` formatı bozuk dosya varsa değişikliği diske yazmadan hata kodu döndürür; pull request linter adımlarında standarttır."
+        }
+      ]
+    },
+    {
+      "id": "mtf-035",
+      "type": "single",
+      "scenario": "`vpc_id` output değerini bir shell betiğinde doğrudan kullanabilmek için tırnak işaretleri olmadan ham metin olarak yazdır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform output -raw vpc_id",
+          "accepted_answers": [
+            "terraform output -raw vpc_id"
+          ],
+          "hint_text": "Çift tırnak olmadan yalın metin almak için `terraform output` komutuna `-raw` ekle.",
+          "hint_partial": "terraform output -raw ...",
+          "explanation": "Varsayılan `terraform output vpc_id` değeri çift tırnak içinde basar; `-raw` betik veya CI değişken aktarımında temiz değer üretir."
+        }
+      ]
+    },
+    {
+      "id": "mtf-036",
+      "type": "single",
+      "scenario": "Yalnızca `module.network` modülünü ve onun bağımlılıklarını kapsayan hedefli bir plan al.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform plan -target=module.network",
+          "accepted_answers": [
+            "terraform plan -target=module.network",
+            "terraform plan -target=\"module.network\""
+          ],
+          "hint_text": "Plan kapsamını tek bir modülle sınırlamak için `-target=` bayrağını kullan.",
+          "hint_partial": "terraform plan -target=...",
+          "explanation": "`-target` acil müdahalelerde veya kademeli geçişlerde tüm altyapıyı etkilemeden yalnızca seçili modülün planını görmeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mtf-037",
+      "type": "single",
+      "scenario": "Daha önce kaydedilmiş binary `tfplan` dosyasının içeriğini insan tarafından okunabilir biçimde görüntüle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform show tfplan",
+          "accepted_answers": [
+            "terraform show tfplan"
+          ],
+          "hint_text": "Kaydedilmiş plan dosyasını incelemek için `terraform show` komutuna dosya adını ver.",
+          "hint_partial": "terraform show ...",
+          "explanation": "`terraform show tfplan` apply onayı öncesinde plan dosyasının hangi kaynakları ekleyeceğini, değiştireceğini veya sileceğini doğrulamanı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mtf-038",
+      "type": "single",
+      "scenario": "Yanlış ortama apply yapmamak için şu anda seçili olan aktif Terraform workspace adını yazdır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform workspace show",
+          "accepted_answers": [
+            "terraform workspace show"
+          ],
+          "hint_text": "Aktif çalışma alanını tek satırda görmek için `terraform workspace` alt komutunu kullan.",
+          "hint_partial": "terraform workspace sh...",
+          "explanation": "`terraform workspace show` özellikle birden fazla ortamı yönetirken doğru workspace'te olduğunu doğrulayan en hızlı güvenlik kontrolüdür."
+        }
+      ]
+    },
+    {
+      "id": "mtf-039",
+      "type": "single",
+      "scenario": "Backend yapılandırması değiştiğinde eski state dosyasını taşımadan backend bağlantısını temiz biçimde yeniden başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform init -reconfigure",
+          "accepted_answers": [
+            "terraform init -reconfigure"
+          ],
+          "hint_text": "Mevcut state göçünü atlayarak backend'i baştan ayarlamak için `terraform init` ile `-reconfigure` kullan.",
+          "hint_partial": "terraform init -rec...",
+          "explanation": "`-reconfigure` eski backend state'ini kopyalamaya çalışmadan doğrudan yeni backend yapılandırmasına bağlanır."
+        }
+      ]
+    },
+    {
+      "id": "mtf-040",
+      "type": "single",
+      "scenario": "`instance_count` değişkenine komut satırından `3` değerini vererek Terraform planı çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform plan -var=\"instance_count=3\"",
+          "accepted_answers": [
+            "terraform plan -var=\"instance_count=3\"",
+            "terraform plan -var='instance_count=3'",
+            "terraform plan -var instance_count=3"
+          ],
+          "hint_text": "Tek bir giriş değişkenini geçici olarak ezmek için `-var=` bayrağını kullan.",
+          "hint_partial": "terraform plan -var=...",
+          "explanation": "`-var` bayrağı `.tfvars` dosyasını düzenlemeden tek seferlik veya CI parametreleriyle değişken değeri geçirmeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mtf-041",
+      "type": "single",
+      "scenario": "Mevcut state ve yerel değişkenler üzerinde HCL fonksiyonlarını etkileşimli olarak test etmek için Terraform konsolunu aç.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform console",
+          "accepted_answers": [
+            "terraform console"
+          ],
+          "hint_text": "HCL ifadelerini canlı değerlendirmek için etkileşimli `console` alt komutunu çalıştır.",
+          "hint_partial": "terraform con...",
+          "explanation": "`terraform console` karmaşık `cidrsubnet`, `merge` veya `for` ifadelerini gerçek state verisiyle deneyip doğrulamak için idealdir."
+        }
+      ]
     }
   ]
 }

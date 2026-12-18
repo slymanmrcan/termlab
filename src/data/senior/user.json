@@ -89,7 +89,11 @@
           "prompt": "$ ",
           "answer": "usermod -s /usr/sbin/nologin deploy",
           "hint_text": "Servis hesabı yapmak veya interaktif girisi kapatmak için shell'i değiştir.",
-          "hint_partial": "usermod -s ..."
+          "hint_partial": "usermod -s ...",
+          "accepted_answers": [
+            "usermod -s /usr/sbin/nologin deploy",
+            "usermod --shell /usr/sbin/nologin deploy"
+          ]
         }
       ]
     },
@@ -129,6 +133,35 @@
           "answer": "getent passwd deploy | cut -d: -f1,3,4,6,7",
           "hint_text": "Passwd kaydından seçili alanları almak için ayirici kullan.",
           "hint_partial": "getent passwd deploy | ..."
+        }
+      ]
+    },
+    {
+      "id": "susr-ms-01",
+      "type": "multi-step",
+      "scenario": "Servis hesabına dönüştürülen `deploy` kullanıcısının interaktif shell girişini `/usr/sbin/nologin` yaparak kapat, ardından `/etc/passwd` kaydını doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sudo usermod -s /usr/sbin/nologin deploy",
+          "accepted_answers": [
+            "sudo usermod -s /usr/sbin/nologin deploy",
+            "usermod -s /usr/sbin/nologin deploy",
+            "sudo usermod --shell /usr/sbin/nologin deploy"
+          ],
+          "hint_text": "Giriş kabuğunu değiştirmek için `usermod -s /usr/sbin/nologin` kullan.",
+          "hint_partial": "sudo usermod -s /usr/sbin/nologin ...",
+          "explanation": "`nologin` kabuğu SSH veya konsol üzerinden etkileşimli shell oturumu açılmasını engellerken servis süreçlerinin çalışmasına izin verir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "getent passwd deploy",
+          "accepted_answers": [
+            "getent passwd deploy"
+          ],
+          "hint_text": "Kullanıcı kaydını ve aktif kabuk yolunu görmek için `getent passwd` kullan.",
+          "hint_partial": "getent passwd ...",
+          "explanation": "`getent passwd` yerel ve NSS/LDAP kaynaklarından güncel kabuk alanını doğrulamanı sağlar."
         }
       ]
     }

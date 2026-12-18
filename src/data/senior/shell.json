@@ -276,6 +276,36 @@
           "explanation": "`history -c` mevcut kabuk oturumunun bellek içi geçmiş listesini temizler; yanlışlıkla girilen token'ların kayda geçmesini önler."
         }
       ]
+    },
+    {
+      "id": "sshl-ms-01",
+      "type": "multi-step",
+      "scenario": "Kritik bir shell oturumunda hata anında durma (`errexit`) ve tanımsız değişken hatası (`nounset`) korumalarını aç, ardından aktif shell seçenek bayraklarını yazdır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "set -eu",
+          "accepted_answers": [
+            "set -eu",
+            "set -e -u",
+            "set -u -e",
+            "set -ue"
+          ],
+          "hint_text": "`-e` ve `-u` seçeneklerini birlikte etkinleştirmek için `set` kullan.",
+          "hint_partial": "set -...",
+          "explanation": "`set -eu` sessiz hataların ve boş değişkenle çalışan tehlikeli `rm -rf $DIR/` gibi komutların önüne geçer."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "echo $-",
+          "accepted_answers": [
+            "echo $-"
+          ],
+          "hint_text": "Mevcut shell'de etkin tek harfli seçenekleri tutan özel `$-` değişkenini yazdır.",
+          "hint_partial": "echo $...",
+          "explanation": "`$-` çıktısında `e` ve `u` harflerinin görünmesi sıkı hata modunun gerçekten aktif olduğunu doğrular."
+        }
+      ]
     }
   ]
 }

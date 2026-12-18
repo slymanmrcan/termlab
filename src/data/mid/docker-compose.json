@@ -11,7 +11,11 @@
           "prompt": "$ ",
           "answer": "docker compose up -d --build",
           "hint_text": "Build+up için `up -d --build` kullan.",
-          "hint_partial": "docker compose up ..."
+          "hint_partial": "docker compose up ...",
+          "accepted_answers": [
+            "docker compose up -d --build",
+            "docker compose up --build -d"
+          ]
         }
       ]
     },
@@ -24,7 +28,11 @@
           "prompt": "$ ",
           "answer": "docker compose logs --tail 100 api",
           "hint_text": "Tail ile log sayısını sınırla.",
-          "hint_partial": "docker compose logs ..."
+          "hint_partial": "docker compose logs ...",
+          "accepted_answers": [
+            "docker compose logs --tail 100 api",
+            "docker compose logs -n 100 api"
+          ]
         }
       ]
     },
@@ -129,6 +137,184 @@
           "answer": "docker compose config --services",
           "hint_text": "Servis adları için `config --services` kullan.",
           "hint_partial": "docker compose config ..."
+        }
+      ]
+    },
+    {
+      "id": "mdc-031",
+      "type": "single",
+      "scenario": "`docker-compose.yml` ve `docker-compose.prod.yml` dosyalarını birleştirerek stack'i arka planda ayağa kaldır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d",
+          "accepted_answers": [
+            "docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d",
+            "docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d"
+          ],
+          "hint_text": "Birden fazla Compose dosyasını sırayla `-f` bayrağıyla verip `up -d` çalıştır.",
+          "hint_partial": "docker compose -f docker-compose.yml ...",
+          "explanation": "Birden çok `-f` dosyası verildiğinde sonraki dosyalar önceki ayarları override eder; böylece temel tanım tekrarlanmadan prod ayarları uygulanır."
+        }
+      ]
+    },
+    {
+      "id": "mdc-032",
+      "type": "single",
+      "scenario": "Varsayılan `.env` yerine `.env.staging` ortam dosyasını kullanarak servisleri arka planda başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose --env-file .env.staging up -d",
+          "accepted_answers": [
+            "docker compose --env-file .env.staging up -d",
+            "docker compose --env-file=.env.staging up -d"
+          ],
+          "hint_text": "Özel değişken dosyası göstermek için `--env-file` bayrağını `up -d` öncesinde kullan.",
+          "hint_partial": "docker compose --env-file ...",
+          "explanation": "`--env-file` Compose interpolasyonunda kullanılan değişken kaynağını değiştirir ve aynı makinede farklı ortam profillerini yönetmeyi kolaylaştırır."
+        }
+      ]
+    },
+    {
+      "id": "mdc-033",
+      "type": "single",
+      "scenario": "Compose yapılandırma dosyasının YAML sözdizimini ve şema geçerliliğini çıktı basmadan (sessiz modda) doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose config -q",
+          "accepted_answers": [
+            "docker compose config -q",
+            "docker compose config --quiet"
+          ],
+          "hint_text": "Yalnızca hata durumunda çıktı veren doğrulama için `docker compose config` ile `-q` kullan.",
+          "hint_partial": "docker compose config -...",
+          "explanation": "`docker compose config -q` geçerli yapılandırmada sıfır çıkış koduyla sessizce döner; CI pipeline'larında hızlı şema kontrolü için idealdir."
+        }
+      ]
+    },
+    {
+      "id": "mdc-034",
+      "type": "single",
+      "scenario": "Konfigürasyon değişmemiş olsa bile `api` servisinin container'ını sıfırdan yeniden oluştur ve arka planda başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose up -d --force-recreate api",
+          "accepted_answers": [
+            "docker compose up -d --force-recreate api",
+            "docker compose up --force-recreate -d api"
+          ],
+          "hint_text": "Container'ı yeniden yaratmaya zorlamak için `up -d` komutuna `--force-recreate` ekle.",
+          "hint_partial": "docker compose up -d --force-...",
+          "explanation": "Sertifika yenileme veya dışarıdan değişen bind-mount dosyaları sonrası `--force-recreate` eski container durumunu tamamen sıfırlar."
+        }
+      ]
+    },
+    {
+      "id": "mdc-035",
+      "type": "single",
+      "scenario": "Compose dosyasında `debug` profiline atanmış opsiyonel servisleri de dahil ederek stack'i arka planda başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose --profile debug up -d",
+          "accepted_answers": [
+            "docker compose --profile debug up -d",
+            "docker compose --profile=debug up -d"
+          ],
+          "hint_text": "İsteğe bağlı servis grubunu etkinleştirmek için `--profile <ad>` bayrağını kullan.",
+          "hint_partial": "docker compose --profile ...",
+          "explanation": "Profiller yalnızca ihtiyaç duyulduğunda açılan adminer, mailhog veya mock servislerini varsayılan üretim akışından ayrı tutar."
+        }
+      ]
+    },
+    {
+      "id": "mdc-036",
+      "type": "single",
+      "scenario": "`worker` servisinin çalışan container süreçlerini sonlandırmadan geçici olarak dondur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose pause worker",
+          "accepted_answers": [
+            "docker compose pause worker"
+          ],
+          "hint_text": "Süreçleri cgroup freezer ile bekletmek için `docker compose pause` kullan.",
+          "hint_partial": "docker compose pause ...",
+          "explanation": "`pause` container belleğini koruyarak yalnızca CPU zamanlamasını durdurur; geçici trafik kesintisi veya anlık inceleme sırasında kullanışlıdır."
+        }
+      ]
+    },
+    {
+      "id": "mdc-037",
+      "type": "single",
+      "scenario": "Daha önce dondurulmuş olan `worker` servisini kaldığı yerden çalışmaya devam ettir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose unpause worker",
+          "accepted_answers": [
+            "docker compose unpause worker"
+          ],
+          "hint_text": "Dondurulmuş servisi çözmek için `docker compose unpause` kullan.",
+          "hint_partial": "docker compose unpause ...",
+          "explanation": "`unpause` dondurulmuş container süreçlerini yeniden başlatmaya gerek kalmadan tam kaldığı noktadan çalıştırır."
+        }
+      ]
+    },
+    {
+      "id": "mdc-038",
+      "type": "single",
+      "scenario": "`api` servisinin loglarını dosyaya aktarmaya uygun olacak şekilde ANSI renk kodları olmadan zaman damgalı yazdır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose logs --no-color -t api",
+          "accepted_answers": [
+            "docker compose logs --no-color -t api",
+            "docker compose logs --no-color --timestamps api",
+            "docker compose logs -t --no-color api"
+          ],
+          "hint_text": "Renk kodlarını kapatmak için `--no-color`, zaman damgası için `-t` (`--timestamps`) ekle.",
+          "hint_partial": "docker compose logs --no-color ...",
+          "explanation": "`--no-color` kaçış karakterlerini temizleyerek logların `grep` veya dosya kaydı sırasında okunabilir kalmasını sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mdc-039",
+      "type": "single",
+      "scenario": "Stack içindeki tüm özel Dockerfile'a sahip servisleri paralel olarak derle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose build --parallel",
+          "accepted_answers": [
+            "docker compose build --parallel"
+          ],
+          "hint_text": "Çoklu servis derlemesini eşzamanlı hızlandırmak için `build` komutuna `--parallel` ekle.",
+          "hint_partial": "docker compose build --...",
+          "explanation": "`--parallel` bağımsız servis imajlarını aynı anda derleyerek çok servisli monolitik veya mikroservis repolarında bekleme süresini azaltır."
+        }
+      ]
+    },
+    {
+      "id": "mdc-040",
+      "type": "single",
+      "scenario": "Stack'teki servislerin durum bilgisini betiklerden kolayca ayrıştırabilmek için JSON formatında listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose ps --format json",
+          "accepted_answers": [
+            "docker compose ps --format json",
+            "docker compose ps --format=json"
+          ],
+          "hint_text": "`docker compose ps` çıktısını yapılandırılmış biçimde almak için `--format json` kullan.",
+          "hint_partial": "docker compose ps --format ...",
+          "explanation": "`--format json` çıktısı `jq` gibi araçlarla health durumu, port eşleşmesi ve container durumunu güvenilir biçimde sorgulamaya imkan verir."
         }
       ]
     }

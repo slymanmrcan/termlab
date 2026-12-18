@@ -82,7 +82,11 @@
           "prompt": "$ ",
           "answer": "git log --oneline --left-right origin/main...HEAD",
           "hint_text": "Karşılaştırmalı log için üç nokta ve `--left-right` kullan.",
-          "hint_partial": "git log --oneline --left-right ..."
+          "hint_partial": "git log --oneline --left-right ...",
+          "accepted_answers": [
+            "git log --oneline --left-right origin/main...HEAD",
+            "git log --pretty=oneline --abbrev-commit --left-right origin/main...HEAD"
+          ]
         }
       ]
     },
@@ -108,7 +112,11 @@
           "prompt": "$ ",
           "answer": "git log --oneline --format=\"%h %an %s\" -20",
           "hint_text": "Custom log format için `--format` kullan.",
-          "hint_partial": "git log --oneline --format=..."
+          "hint_partial": "git log --oneline --format=...",
+          "accepted_answers": [
+            "git log --oneline --format=\"%h %an %s\" -20",
+            "git log --pretty=oneline --abbrev-commit --format=\"%h %an %s\" -20"
+          ]
         }
       ]
     },
@@ -135,6 +143,225 @@
           "answer": "git diff-tree --no-commit-id --name-only -r abc1234",
           "hint_text": "Commit file listesi için `git diff-tree` kullan.",
           "hint_partial": "git diff-tree ..."
+        }
+      ]
+    },
+    {
+      "id": "sgit-031",
+      "type": "single",
+      "scenario": "`origin/main` üzerine interaktif rebase başlat ve `fixup!`/`squash!` commit'lerinin otomatik olarak hedef commit'lerin altına hizalanmasını sağla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git rebase -i --autosquash origin/main",
+          "accepted_answers": [
+            "git rebase -i --autosquash origin/main",
+            "git rebase --interactive --autosquash origin/main"
+          ],
+          "hint_text": "İnteraktif rebase (`-i`) ile `fixup!` commit'lerini otomatik eşleştiren bayrağı ekle.",
+          "hint_partial": "git rebase -i --auto...",
+          "explanation": "`--autosquash`, `git commit --fixup` ile üretilen düzeltme commit'lerini otomatik olarak ilgili eski commit'lerin altına taşır ve geçmişi temizler."
+        }
+      ]
+    },
+    {
+      "id": "sgit-032",
+      "type": "single",
+      "scenario": "Stage alanındaki düzeltmeyi `abc1234` commit'ine ileride otomatik birleştirilecek bir fixup commit olarak kaydet.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git commit --fixup abc1234",
+          "accepted_answers": [
+            "git commit --fixup abc1234",
+            "git commit --fixup=abc1234"
+          ],
+          "hint_text": "Hedef commit hash'ini `git commit` için `--fixup` parametresine ver.",
+          "hint_partial": "git commit --fixup ...",
+          "explanation": "`--fixup` komutu `fixup! <hedef mesaj>` başlığıyla commit üretir ve ardından `rebase -i --autosquash` ile tek adımda temizlenir."
+        }
+      ]
+    },
+    {
+      "id": "sgit-033",
+      "type": "single",
+      "scenario": "Başlatılmış bir `git bisect` oturumunda `npm test` komutunu çalıştırarak regresyona yol açan ilk commit'i otomatik bul.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git bisect run npm test",
+          "accepted_answers": [
+            "git bisect run npm test"
+          ],
+          "hint_text": "İkili aramayı test çıkış koduna göre otomatik ilerletmek için `git bisect run` kullan.",
+          "hint_partial": "git bisect run ...",
+          "explanation": "`git bisect run` her adımda verilen komutu çalıştırır; `0` dönüşünü good, sıfır dışını bad sayarak hatalı commit'i insan müdahalesi olmadan bulur."
+        }
+      ]
+    },
+    {
+      "id": "sgit-034",
+      "type": "single",
+      "scenario": "`src/auth.ts` dosyasının 15 ile 30. satırları arasındaki bloğun tüm commit evrimini adım adım izle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git log -L 15,30:src/auth.ts",
+          "accepted_answers": [
+            "git log -L 15,30:src/auth.ts"
+          ],
+          "hint_text": "Satır aralığı evrimi için `git log` komutunda `-L baslangic,bitis:dosya` sözdizimini kullan.",
+          "hint_partial": "git log -L 15,30:...",
+          "explanation": "`git log -L` yalnızca son değiştireni gösteren `blame` aksine, ilgili kod bloğunun ilk yazıldığı andan bugüne tüm diff geçmişini çıkarır."
+        }
+      ]
+    },
+    {
+      "id": "sgit-035",
+      "type": "single",
+      "scenario": "Bu repoya bağlı tüm aktif worktree dizinlerini ve kontrol ettikleri branch'leri listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git worktree list",
+          "accepted_answers": [
+            "git worktree list",
+            "git worktree list --porcelain"
+          ],
+          "hint_text": "Bağlı çalışma ağaçlarını görmek için `git worktree` alt komutunu kullan.",
+          "hint_partial": "git worktree ...",
+          "explanation": "`git worktree list` aynı `.git` nesne deposunu paylaşan tüm paralel çalışma dizinlerini ve commit hash'lerini raporlar."
+        }
+      ]
+    },
+    {
+      "id": "sgit-036",
+      "type": "single",
+      "scenario": "Diskten manuel silinmiş eski worktree dizinlerine ait artık yönetim kayıtlarını temizle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git worktree prune",
+          "accepted_answers": [
+            "git worktree prune",
+            "git worktree prune -v"
+          ],
+          "hint_text": "Kopmuş worktree kayıtlarını `.git/worktrees` altından budamak için `prune` alt komutunu kullan.",
+          "hint_partial": "git worktree pr...",
+          "explanation": "Bir worktree klasörü `rm -rf` ile silindiğinde dal kilidi kalabilir; `git worktree prune` geçersiz referansları temizler."
+        }
+      ]
+    },
+    {
+      "id": "sgit-037",
+      "type": "single",
+      "scenario": "`abc1234` merge commit'ini ana dal tarafındaki ilk parent'ı (`1`) baz alarak güvenli şekilde revert et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git revert -m 1 abc1234",
+          "accepted_answers": [
+            "git revert -m 1 abc1234",
+            "git revert --mainline 1 abc1234"
+          ],
+          "hint_text": "Merge commit'i geri alırken hangi parent'ın ana hat olduğunu `-m` (`--mainline`) ile belirt.",
+          "hint_partial": "git revert -m 1 ...",
+          "explanation": "Merge commit'lerin iki parent'ı vardır; `-m 1` merge öncesindeki ana dalı koruyarak birleştirilen özelliği tersine çeviren yeni bir commit üretir."
+        }
+      ]
+    },
+    {
+      "id": "sgit-038",
+      "type": "single",
+      "scenario": "Bulunduğun `HEAD` dalının `main` dalından kaç commit ileride olduğunu tek bir sayı olarak hesapla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git rev-list --count main..HEAD",
+          "accepted_answers": [
+            "git rev-list --count main..HEAD",
+            "git rev-list main..HEAD --count"
+          ],
+          "hint_text": "Commit aralığını saymak için `git rev-list` ile `--count` seçeneğini kullan.",
+          "hint_partial": "git rev-list --count ...",
+          "explanation": "`main..HEAD` aralığı yalnızca mevcut dalda olup `main`'de bulunmayan commit'leri seçer; `--count` CI/release betikleri için net adet döndürür."
+        }
+      ]
+    },
+    {
+      "id": "sgit-039",
+      "type": "single",
+      "scenario": "`.git` klasörü ve takip edilmeyen dosyalar olmadan `HEAD` sürümünden `release.tar.gz` arşivi oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git archive --format=tar.gz -o release.tar.gz HEAD",
+          "accepted_answers": [
+            "git archive --format=tar.gz -o release.tar.gz HEAD",
+            "git archive -o release.tar.gz HEAD",
+            "git archive --format=tar.gz --output=release.tar.gz HEAD"
+          ],
+          "hint_text": "Temiz kaynak paketi üretmek için `git archive` komutunu `--format=tar.gz` ve `-o` ile kullan.",
+          "hint_partial": "git archive --format=tar.gz ...",
+          "explanation": "`git archive` yalnızca Git tarafından takip edilen dosyaları temiz bir tar.gz paketine koyar; `.git` meta verisi veya yerel artıklar sızmaz."
+        }
+      ]
+    },
+    {
+      "id": "sgit-040",
+      "type": "single",
+      "scenario": "Diff satırları içinde `timeout` regex deseninin değiştiği commit'leri tek satırlık özetle listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git log -G \"timeout\" --oneline",
+          "accepted_answers": [
+            "git log -G \"timeout\" --oneline",
+            "git log -G 'timeout' --oneline",
+            "git log -G timeout --oneline",
+            "git log --oneline -G \"timeout\""
+          ],
+          "hint_text": "Diff içeriğinde regex eşleşmesi aramak için `-S` yerine `-G` bayrağını kullan.",
+          "hint_partial": "git log -G ...",
+          "explanation": "`-G` bayrağı eklenen veya silinen satırlarda regex arar; bir değerin değiştiği (ör. timeout=5 → timeout=30) commit'leri `-S` kaçırabilirken `-G` yakalar."
+        }
+      ]
+    },
+    {
+      "id": "sgit-ms-01",
+      "type": "multi-step",
+      "scenario": "Üretimde regresyon oluşturan commit'i ikili aramayla bulmaya başla: `bisect` oturumunu aç, mevcut `HEAD` sürümünü bozuk işaretle ve `v1.2.0` etiketini sağlam olarak bildir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git bisect start",
+          "accepted_answers": [
+            "git bisect start"
+          ],
+          "hint_text": "İkili arama oturumunu başlatmak için `git bisect` komutuna `start` alt komutunu ver.",
+          "hint_partial": "git bisect st...",
+          "explanation": "`git bisect` yüzlerce commit arasında logaritmik (O(log n)) adımda hatayı başlatan tek commit'i izole eder."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "git bisect bad",
+          "accepted_answers": [
+            "git bisect bad",
+            "git bisect bad HEAD"
+          ],
+          "hint_text": "Mevcut commit'in hatalı olduğunu işaretlemek için `git bisect` komutuna `bad` alt komutunu ver.",
+          "hint_partial": "git bisect b...",
+          "explanation": "Arama aralığının üst (bozuk) sınırını belirler."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "git bisect good v1.2.0",
+          "accepted_answers": [
+            "git bisect good v1.2.0"
+          ],
+          "hint_text": "Bilinen sağlam sürümü `git bisect good` ile belirt.",
+          "hint_partial": "git bisect good ...",
+          "explanation": "Sağlam sınır verildiğinde Git otomatik olarak tam ortadaki commit'i checkout ederek testi başlatır."
         }
       ]
     }

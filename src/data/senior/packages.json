@@ -11,7 +11,11 @@
           "prompt": "$ ",
           "answer": "apt-get install --only-upgrade openssl",
           "hint_text": "Yalnız upgrade için `--only-upgrade` kullan.",
-          "hint_partial": "apt-get install --only-upgrade ..."
+          "hint_partial": "apt-get install --only-upgrade ...",
+          "accepted_answers": [
+            "apt-get install --only-upgrade openssl",
+            "apt install --only-upgrade openssl"
+          ]
         }
       ]
     },
@@ -274,6 +278,104 @@
           "hint_text": "Gereksiz önerilen paketleri dışlamak için `--no-install-recommends` bayrağını ekle.",
           "hint_partial": "apt-get install --no-install-recommends ...",
           "explanation": "`--no-install-recommends` konteyner imajlarında ve minimalist sunucularda saldırı yüzeyini ve disk boyutunu ciddi ölçüde azaltır."
+        }
+      ]
+    },
+    {
+      "id": "spkg-ms-01",
+      "type": "multi-step",
+      "scenario": "Canlı veritabanında beklenmedik minor/major yükseltmeyi önlemek için `postgresql` paketini kilitle (`hold`), ardından kilitli paket listesini doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sudo apt-mark hold postgresql",
+          "accepted_answers": [
+            "sudo apt-mark hold postgresql"
+          ],
+          "hint_text": "Paketi yükseltmelere karşı sabitlemek için `sudo apt-mark hold` kullan.",
+          "hint_partial": "sudo apt-mark hold ...",
+          "explanation": "`apt-mark hold` `apt upgrade` sırasında kritik veritabanı veya çekirdek paketlerinin plan dışı güncellenmesini engeller."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "apt-mark showhold",
+          "accepted_answers": [
+            "apt-mark showhold"
+          ],
+          "hint_text": "Şu anda kilitli tutulan tüm paketleri görmek için `apt-mark` ile `showhold` alt komutunu çalıştır.",
+          "hint_partial": "apt-mark show...",
+          "explanation": "`showhold` bakım sonrası kilidin doğru uygulandığını veya unutulmuş kilitli paketleri denetlemeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "spkg-ms-02",
+      "type": "multi-step",
+      "scenario": "Güvenlik bakım penceresinde önce yükseltilebilir paketleri listele, sonra hiçbir şey kurmadan yükseltmeyi simüle et, son olarak indirilen paket önbelleğini temizle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "apt list --upgradable",
+          "accepted_answers": [
+            "apt list --upgradable"
+          ],
+          "hint_text": "Güncelleme bekleyen paketleri görmek için `apt list` komutuna `--upgradable` bayrağını ekle.",
+          "hint_partial": "apt list --up...",
+          "explanation": "Bakım öncesinde hangi paketlerin yeni sürümü olduğunu görerek kesinti riskini değerlendirmeni sağlar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "apt-get -s upgrade",
+          "accepted_answers": [
+            "apt-get -s upgrade",
+            "apt-get --simulate upgrade",
+            "apt-get --dry-run upgrade",
+            "apt -s upgrade"
+          ],
+          "hint_text": "Değişiklik yapmadan yükseltme planını görmek için `-s` (`--simulate`) bayrağını kullan.",
+          "hint_partial": "apt-get -s ...",
+          "explanation": "Simülasyon modu (`-s`) hangi paketlerin yükseltileceğini, ekleneceğini veya tutulacağını sıfır riskle gösterir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "sudo apt clean",
+          "accepted_answers": [
+            "sudo apt clean",
+            "sudo apt-get clean"
+          ],
+          "hint_text": "`/var/cache/apt/archives` altındaki `.deb` dosyalarını boşaltmak için `sudo` ile `apt` önbellek temizliği (`clean`) çalıştır.",
+          "hint_partial": "sudo apt cl...",
+          "explanation": "`apt clean` indirilen `.deb` arşiv önbelleğini temizleyerek küçük root disklerinde anında yer açar."
+        }
+      ]
+    },
+    {
+      "id": "spkg-ms-03",
+      "type": "multi-step",
+      "scenario": "Bağlantı kesintisi nedeniyle yarıda kalmış bir `apt` kurulumunu kurtar: önce yarım kalan `dpkg` yapılandırmalarını tamamla, sonra eksik bağımlılıkları otomatik onar.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sudo dpkg --configure -a",
+          "accepted_answers": [
+            "sudo dpkg --configure -a"
+          ],
+          "hint_text": "Açılmış ama yapılandırılmamış tüm paketleri tamamlamak için `sudo` ile `dpkg` ve `--configure -a` kullan.",
+          "hint_partial": "sudo dpkg --configure ...",
+          "explanation": "Yarıda kesilen kurulum sonrası `apt` kilitlenebilir; `dpkg --configure -a` bekleyen postinst yapılandırmalarını tamamlar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "sudo apt-get install -f -y",
+          "accepted_answers": [
+            "sudo apt-get install -f -y",
+            "sudo apt install -f -y",
+            "sudo apt-get --fix-broken install -y",
+            "sudo apt --fix-broken install -y"
+          ],
+          "hint_text": "Bozuk bağımlılık ağacını onarmak için `install -f -y` (`--fix-broken`) kullan.",
+          "hint_partial": "sudo apt-get install -f ...",
+          "explanation": "`-f` (`--fix-broken`) eksik bağımlılıkları indirip kurarak paket yöneticisini tekrar sağlıklı duruma getirir."
         }
       ]
     }

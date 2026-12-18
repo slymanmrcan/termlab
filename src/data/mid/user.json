@@ -37,13 +37,21 @@
           "prompt": "$ ",
           "answer": "useradd -m -s /bin/bash deploy",
           "hint_text": "Login shell ve home dizini ile kullanıcı oluştur.",
-          "hint_partial": "useradd -m -s ..."
+          "hint_partial": "useradd -m -s ...",
+          "accepted_answers": [
+            "useradd -m -s /bin/bash deploy",
+            "useradd --create-home -s /bin/bash deploy"
+          ]
         },
         {
           "prompt": "$ ",
           "answer": "usermod -aG docker deploy",
           "hint_text": "Kullanıcıyı ek bir gruba dahil etmek için group ekleme seçeneğini kullan.",
-          "hint_partial": "usermod -aG ..."
+          "hint_partial": "usermod -aG ...",
+          "accepted_answers": [
+            "usermod -aG docker deploy",
+            "usermod -a -G docker deploy"
+          ]
         }
       ]
     },
@@ -135,6 +143,35 @@
           "answer": "install -d -o deploy -g docker /srv/deploy",
           "hint_text": "Sahiplik vererek dizin oluşturmak için `install -d` kullan.",
           "hint_partial": "install -d ..."
+        }
+      ]
+    },
+    {
+      "id": "musr-ms-01",
+      "type": "multi-step",
+      "scenario": "Şüpheli giriş tespit edilen `deploy` hesabının parolasını geçici olarak kilitle, ardından hesabın kilitli (`L`) duruma geçtiğini doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sudo passwd -l deploy",
+          "accepted_answers": [
+            "sudo passwd -l deploy",
+            "passwd -l deploy"
+          ],
+          "hint_text": "Kullanıcı parolasını kilitlemek için `passwd -l` kullan.",
+          "hint_partial": "sudo passwd -l ...",
+          "explanation": "`passwd -l` parolayı devre dışı bırakarak hesabın parola ile oturum açmasını anında engeller."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "passwd -S deploy",
+          "accepted_answers": [
+            "passwd -S deploy",
+            "sudo passwd -S deploy"
+          ],
+          "hint_text": "Hesap parola durumunu (`L`/`P`) görmek için `passwd -S` çalıştır.",
+          "hint_partial": "passwd -S ...",
+          "explanation": "`passwd -S` çıktısındaki ikinci alan `L` (locked) olduğunda kilit işleminin başarılı olduğu teyit edilir."
         }
       ]
     }

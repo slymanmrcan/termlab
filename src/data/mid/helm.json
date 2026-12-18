@@ -50,7 +50,12 @@
           "prompt": "$ ",
           "answer": "helm upgrade --install web bitnami/nginx -f values.yaml",
           "hint_text": "Idempotent kurulum için `upgrade --install` kullan.",
-          "hint_partial": "helm upgrade ..."
+          "hint_partial": "helm upgrade ...",
+          "accepted_answers": [
+            "helm upgrade --install web bitnami/nginx -f values.yaml",
+            "helm upgrade -i web bitnami/nginx -f values.yaml",
+            "helm upgrade --install web bitnami/nginx --values values.yaml"
+          ]
         }
       ]
     },
@@ -76,7 +81,11 @@
           "prompt": "$ ",
           "answer": "helm history web",
           "hint_text": "History için `helm history` kullan.",
-          "hint_partial": "helm history ..."
+          "hint_partial": "helm history ...",
+          "accepted_answers": [
+            "helm history web",
+            "helm hist web"
+          ]
         }
       ]
     },
@@ -102,7 +111,12 @@
           "prompt": "$ ",
           "answer": "helm dependency update ./chart",
           "hint_text": "Dependency update için `helm dependency update` kullan.",
-          "hint_partial": "helm dependency ..."
+          "hint_partial": "helm dependency ...",
+          "accepted_answers": [
+            "helm dependency update ./chart",
+            "helm dep up ./chart",
+            "helm dep update ./chart"
+          ]
         }
       ]
     },
@@ -129,6 +143,113 @@
           "answer": "helm package ./chart",
           "hint_text": "Chart package için `helm package` kullan.",
           "hint_partial": "helm package ..."
+        }
+      ]
+    },
+    {
+      "id": "mhelm-ms-01",
+      "type": "multi-step",
+      "scenario": "`bitnami` Helm deposunu ekle, repo indekslerini güncelle ve `bitnami/redis` chart'ını `cache` adıyla kur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "helm repo add bitnami https://charts.bitnami.com/bitnami",
+          "accepted_answers": [
+            "helm repo add bitnami https://charts.bitnami.com/bitnami"
+          ],
+          "hint_text": "Yeni chart deposu eklemek için `helm repo add <ad> <url>` kullan.",
+          "hint_partial": "helm repo add bitnami ...",
+          "explanation": "`helm repo add` uzak chart deposunu yerel Helm istemcisine kaydeder."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "helm repo update",
+          "accepted_answers": [
+            "helm repo update",
+            "helm repo up"
+          ],
+          "hint_text": "Kayıtlı depoların güncel chart indeksini çekmek için `helm repo` ile `update` alt komutunu çalıştır.",
+          "hint_partial": "helm repo up...",
+          "explanation": "Depo eklendikten veya yeni chart sürümleri yayınlandıktan sonra yerel indeksin tazelenmesi gerekir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "helm install cache bitnami/redis",
+          "accepted_answers": [
+            "helm install cache bitnami/redis"
+          ],
+          "hint_text": "`cache` release adıyla `bitnami/redis` chart'ını kurmak için `helm install` kullan.",
+          "hint_partial": "helm install cache ...",
+          "explanation": "`helm install <release> <chart>` chart şablonlarını render edip Kubernetes kaynaklarını cluster'a uygular."
+        }
+      ]
+    },
+    {
+      "id": "mhelm-ms-02",
+      "type": "multi-step",
+      "scenario": "Yerel `./chart` paketinin alt bağımlılıklarını güncelle, sözdizimini `lint` ile denetle ve `values.prod.yaml` ile `api` release'ini idempotent olarak kur/güncelle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "helm dependency update ./chart",
+          "accepted_answers": [
+            "helm dependency update ./chart",
+            "helm dep up ./chart",
+            "helm dep update ./chart"
+          ],
+          "hint_text": "`Chart.yaml` alt bağımlılıklarını indirmek için `helm dependency update` kullan.",
+          "hint_partial": "helm dependency update ...",
+          "explanation": "Alt chart'lar `charts/` dizinine indirilmeden template veya kurulum işlemi eksik bağımlılık hatası verir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "helm lint ./chart",
+          "accepted_answers": [
+            "helm lint ./chart"
+          ],
+          "hint_text": "Chart şablon ve YAML hatalarını denetlemek için `helm lint` çalıştır.",
+          "hint_partial": "helm lint ...",
+          "explanation": "`helm lint` yanlış girintileri, eksik şablon değerlerini ve önerilen best-practice ihlallerini cluster'a gitmeden yakalar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "helm upgrade --install api ./chart -f values.prod.yaml",
+          "accepted_answers": [
+            "helm upgrade --install api ./chart -f values.prod.yaml",
+            "helm upgrade -i api ./chart -f values.prod.yaml",
+            "helm upgrade --install api ./chart --values values.prod.yaml"
+          ],
+          "hint_text": "Release yoksa kuran, varsa güncelleyen `helm upgrade --install` komutunu `-f values.prod.yaml` ile kullan.",
+          "hint_partial": "helm upgrade --install api ...",
+          "explanation": "`upgrade --install` (`-i`) CI/CD pipeline'larında ilk kurulum ile sonraki güncellemeleri tek komutla yönetir."
+        }
+      ]
+    },
+    {
+      "id": "mhelm-ms-03",
+      "type": "multi-step",
+      "scenario": "Hatalı bir güncellemenin ardından önce `web` release'inin revizyon geçmişini gör, sonra `2` numaralı revizyona geri dön.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "helm history web",
+          "accepted_answers": [
+            "helm history web",
+            "helm hist web"
+          ],
+          "hint_text": "Release revizyonlarını ve durumlarını listelemek için `helm history` kullan.",
+          "hint_partial": "helm history ...",
+          "explanation": "`helm history` her revizyonun tarihini, chart sürümünü ve durumunu göstererek doğru geri dönüş hedefini seçmeni sağlar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "helm rollback web 2",
+          "accepted_answers": [
+            "helm rollback web 2"
+          ],
+          "hint_text": "Belirli bir revizyona dönmek için `helm rollback <release> <revizyon>` kullan.",
+          "hint_partial": "helm rollback web ...",
+          "explanation": "`helm rollback` hedef revizyonun manifest'ini yeni bir revizyon numarasıyla geri yükleyerek servisi hızlıca kurtarır."
         }
       ]
     }

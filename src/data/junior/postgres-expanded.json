@@ -11,7 +11,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'app';\"",
           "hint_text": "Database varligini kontrol etmek icin pg_database view'unu ilgili isimle filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'app';\"",
+            "psql -d postgres -U postgres -c \"SELECT datname FROM pg_database WHERE datname = 'app';\""
+          ]
         }
       ]
     },
@@ -24,7 +28,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
           "hint_text": "Schema isimleri icin information_schema tarafindan sunulan view'u kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
+            "psql -d app -U postgres -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\""
+          ]
         }
       ]
     },
@@ -37,7 +45,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
           "hint_text": "Public tablolari pg_tables view'u uzerinden filtrele.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
+            "psql -d app -U postgres -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\""
+          ]
         }
       ]
     },
@@ -50,7 +62,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'users' ORDER BY ordinal_position;\"",
           "hint_text": "Kolon listesi icin information_schema.columns ve ordinal_position kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'users' ORDER BY ordinal_position;\"",
+            "psql -d app -U postgres -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'users' ORDER BY ordinal_position;\""
+          ]
         }
       ]
     },
@@ -63,7 +79,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT COUNT(*) FROM users;\"",
           "hint_text": "Kayit sayisi icin COUNT(*) ile tabloyu sorgula.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT COUNT(*) FROM users;\"",
+            "psql -d app -U postgres -c \"SELECT COUNT(*) FROM users;\""
+          ]
         }
       ]
     },
@@ -76,7 +96,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT * FROM users WHERE status = 'pending' LIMIT 5;\"",
           "hint_text": "Filtreli veri icin WHERE, satir siniri icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT * FROM users WHERE status = 'pending' LIMIT 5;\"",
+            "psql -d app -U postgres -c \"SELECT * FROM users WHERE status = 'pending' LIMIT 5;\""
+          ]
         }
       ]
     },
@@ -121,7 +145,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'app_user';\"",
           "hint_text": "Belirli bir rolun ozelliklerini gormek icin pg_roles view'unu rol adi ile filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'app_user';\"",
+            "psql -d postgres -U postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'app_user';\""
+          ]
         }
       ]
     },
@@ -134,7 +162,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SHOW max_connections;\"",
           "hint_text": "Bir PostgreSQL ayarini okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SHOW max_connections;\"",
+            "psql -d app -U postgres -c \"SHOW max_connections;\""
+          ]
         }
       ]
     },
@@ -186,7 +218,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'app';\"",
           "hint_text": "Aktif baglantilar icin pg_stat_activity view'unu database filtresiyle kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'app';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'app';\""
+          ]
         }
       ]
     },
@@ -199,7 +235,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('app'));\"",
           "hint_text": "Database boyutunu gormek icin pg_database_size ve pg_size_pretty kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('app'));\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_size_pretty(pg_database_size('app'));\""
+          ]
         }
       ]
     },
@@ -225,7 +265,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'billing';\"",
           "hint_text": "Database varligini kontrol etmek icin pg_database view'unu ilgili isimle filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'billing';\"",
+            "psql -d postgres -U postgres -c \"SELECT datname FROM pg_database WHERE datname = 'billing';\""
+          ]
         }
       ]
     },
@@ -238,7 +282,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
           "hint_text": "Schema isimleri icin information_schema tarafindan sunulan view'u kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
+            "psql -d billing -U postgres -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\""
+          ]
         }
       ]
     },
@@ -251,7 +299,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT version();\"",
           "hint_text": "Sunucu surum bilgisini SQL tarafindan donduren yerlesik fonksiyonla oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SELECT version();\"",
+            "psql -d billing -U postgres -c \"SELECT version();\""
+          ]
         }
       ]
     },
@@ -264,7 +316,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SHOW search_path;\"",
           "hint_text": "Oturumun schema arama yolunu gormek icin ilgili ayari dogrudan oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SHOW search_path;\"",
+            "psql -d billing -U postgres -c \"SHOW search_path;\""
+          ]
         }
       ]
     },
@@ -277,7 +333,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
           "hint_text": "Public tablolari pg_tables view'u uzerinden filtrele.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
+            "psql -d billing -U postgres -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\""
+          ]
         }
       ]
     },
@@ -290,7 +350,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"\\d orders\"",
           "hint_text": "Tek komutla tablo yapisini gormek icin psql'in describe meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"\\d orders\"",
+            "psql -d billing -U postgres -c \"\\d orders\""
+          ]
         }
       ]
     },
@@ -303,7 +367,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'orders' ORDER BY ordinal_position;\"",
           "hint_text": "Kolon listesi icin information_schema.columns ve ordinal_position kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'orders' ORDER BY ordinal_position;\"",
+            "psql -d billing -U postgres -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'orders' ORDER BY ordinal_position;\""
+          ]
         }
       ]
     },
@@ -316,7 +384,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT COUNT(*) FROM orders;\"",
           "hint_text": "Kayit sayisi icin COUNT(*) ile tabloyu sorgula.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SELECT COUNT(*) FROM orders;\"",
+            "psql -d billing -U postgres -c \"SELECT COUNT(*) FROM orders;\""
+          ]
         }
       ]
     },
@@ -329,7 +401,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT * FROM orders LIMIT 10;\"",
           "hint_text": "Satir sayisini sinirlamak icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SELECT * FROM orders LIMIT 10;\"",
+            "psql -d billing -U postgres -c \"SELECT * FROM orders LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -342,7 +418,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT * FROM orders WHERE status = 'paid' LIMIT 10;\"",
           "hint_text": "Filtreli veri icin WHERE, satir siniri icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SELECT * FROM orders WHERE status = 'paid' LIMIT 10;\"",
+            "psql -d billing -U postgres -c \"SELECT * FROM orders WHERE status = 'paid' LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -355,7 +435,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"\\copy orders TO 'orders.csv' CSV HEADER\"",
           "hint_text": "Terminalden dosyaya export icin psql'in client-side copy meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"\\copy orders TO 'orders.csv' CSV HEADER\"",
+            "psql -d billing -U postgres -c \"\\copy orders TO 'orders.csv' CSV HEADER\""
+          ]
         }
       ]
     },
@@ -400,7 +484,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'billing_user';\"",
           "hint_text": "Belirli bir rolun ozelliklerini gormek icin pg_roles view'unu rol adi ile filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'billing_user';\"",
+            "psql -d postgres -U postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'billing_user';\""
+          ]
         }
       ]
     },
@@ -413,7 +501,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
           "hint_text": "Kurulu extension'lar icin pg_extension view'unu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
+            "psql -d billing -U postgres -c \"SELECT extname FROM pg_extension ORDER BY extname;\""
+          ]
         }
       ]
     },
@@ -426,7 +518,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SHOW shared_buffers;\"",
           "hint_text": "Bir PostgreSQL ayarini okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SHOW shared_buffers;\"",
+            "psql -d billing -U postgres -c \"SHOW shared_buffers;\""
+          ]
         }
       ]
     },
@@ -491,7 +587,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'billing';\"",
           "hint_text": "Aktif baglantilar icin pg_stat_activity view'unu database filtresiyle kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'billing';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'billing';\""
+          ]
         }
       ]
     },
@@ -504,7 +604,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'billing';\"",
           "hint_text": "Baglanti yogunlugunu hizli gormek icin pg_stat_activity uzerinde sayim yap.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'billing';\"",
+            "psql -d postgres -U postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'billing';\""
+          ]
         }
       ]
     },
@@ -517,7 +621,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('billing'));\"",
           "hint_text": "Database boyutunu gormek icin pg_database_size ve pg_size_pretty kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('billing'));\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_size_pretty(pg_database_size('billing'));\""
+          ]
         }
       ]
     },
@@ -543,7 +651,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'analytics';\"",
           "hint_text": "Database varligini kontrol etmek icin pg_database view'unu ilgili isimle filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'analytics';\"",
+            "psql -d postgres -U postgres -c \"SELECT datname FROM pg_database WHERE datname = 'analytics';\""
+          ]
         }
       ]
     },
@@ -556,7 +668,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
           "hint_text": "Schema isimleri icin information_schema tarafindan sunulan view'u kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
+            "psql -d analytics -U postgres -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\""
+          ]
         }
       ]
     },
@@ -569,7 +685,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT version();\"",
           "hint_text": "Sunucu surum bilgisini SQL tarafindan donduren yerlesik fonksiyonla oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SELECT version();\"",
+            "psql -d analytics -U postgres -c \"SELECT version();\""
+          ]
         }
       ]
     },
@@ -582,7 +702,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SHOW search_path;\"",
           "hint_text": "Oturumun schema arama yolunu gormek icin ilgili ayari dogrudan oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SHOW search_path;\"",
+            "psql -d analytics -U postgres -c \"SHOW search_path;\""
+          ]
         }
       ]
     },
@@ -595,7 +719,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
           "hint_text": "Public tablolari pg_tables view'u uzerinden filtrele.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
+            "psql -d analytics -U postgres -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\""
+          ]
         }
       ]
     },
@@ -608,7 +736,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"\\d sessions\"",
           "hint_text": "Tek komutla tablo yapisini gormek icin psql'in describe meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"\\d sessions\"",
+            "psql -d analytics -U postgres -c \"\\d sessions\""
+          ]
         }
       ]
     },
@@ -621,7 +753,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'sessions' ORDER BY ordinal_position;\"",
           "hint_text": "Kolon listesi icin information_schema.columns ve ordinal_position kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'sessions' ORDER BY ordinal_position;\"",
+            "psql -d analytics -U postgres -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'sessions' ORDER BY ordinal_position;\""
+          ]
         }
       ]
     },
@@ -634,7 +770,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT COUNT(*) FROM sessions;\"",
           "hint_text": "Kayit sayisi icin COUNT(*) ile tabloyu sorgula.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SELECT COUNT(*) FROM sessions;\"",
+            "psql -d analytics -U postgres -c \"SELECT COUNT(*) FROM sessions;\""
+          ]
         }
       ]
     },
@@ -647,7 +787,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT * FROM sessions LIMIT 15;\"",
           "hint_text": "Satir sayisini sinirlamak icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SELECT * FROM sessions LIMIT 15;\"",
+            "psql -d analytics -U postgres -c \"SELECT * FROM sessions LIMIT 15;\""
+          ]
         }
       ]
     },
@@ -660,7 +804,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT * FROM sessions WHERE event_type = 'login' LIMIT 15;\"",
           "hint_text": "Filtreli veri icin WHERE, satir siniri icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SELECT * FROM sessions WHERE event_type = 'login' LIMIT 15;\"",
+            "psql -d analytics -U postgres -c \"SELECT * FROM sessions WHERE event_type = 'login' LIMIT 15;\""
+          ]
         }
       ]
     },
@@ -673,7 +821,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"\\copy sessions TO 'sessions.csv' CSV HEADER\"",
           "hint_text": "Terminalden dosyaya export icin psql'in client-side copy meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"\\copy sessions TO 'sessions.csv' CSV HEADER\"",
+            "psql -d analytics -U postgres -c \"\\copy sessions TO 'sessions.csv' CSV HEADER\""
+          ]
         }
       ]
     },
@@ -718,7 +870,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'analytics_user';\"",
           "hint_text": "Belirli bir rolun ozelliklerini gormek icin pg_roles view'unu rol adi ile filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'analytics_user';\"",
+            "psql -d postgres -U postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'analytics_user';\""
+          ]
         }
       ]
     },
@@ -731,7 +887,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
           "hint_text": "Kurulu extension'lar icin pg_extension view'unu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
+            "psql -d analytics -U postgres -c \"SELECT extname FROM pg_extension ORDER BY extname;\""
+          ]
         }
       ]
     },
@@ -744,7 +904,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SHOW work_mem;\"",
           "hint_text": "Bir PostgreSQL ayarini okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SHOW work_mem;\"",
+            "psql -d analytics -U postgres -c \"SHOW work_mem;\""
+          ]
         }
       ]
     },
@@ -809,7 +973,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'analytics';\"",
           "hint_text": "Aktif baglantilar icin pg_stat_activity view'unu database filtresiyle kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'analytics';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'analytics';\""
+          ]
         }
       ]
     },
@@ -822,7 +990,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'analytics';\"",
           "hint_text": "Baglanti yogunlugunu hizli gormek icin pg_stat_activity uzerinde sayim yap.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'analytics';\"",
+            "psql -d postgres -U postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'analytics';\""
+          ]
         }
       ]
     },
@@ -835,7 +1007,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('analytics'));\"",
           "hint_text": "Database boyutunu gormek icin pg_database_size ve pg_size_pretty kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('analytics'));\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_size_pretty(pg_database_size('analytics'));\""
+          ]
         }
       ]
     },
@@ -861,7 +1037,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'inventory';\"",
           "hint_text": "Database varligini kontrol etmek icin pg_database view'unu ilgili isimle filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'inventory';\"",
+            "psql -d postgres -U postgres -c \"SELECT datname FROM pg_database WHERE datname = 'inventory';\""
+          ]
         }
       ]
     },
@@ -874,7 +1054,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
           "hint_text": "Schema isimleri icin information_schema tarafindan sunulan view'u kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
+            "psql -d inventory -U postgres -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\""
+          ]
         }
       ]
     },
@@ -887,7 +1071,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT version();\"",
           "hint_text": "Sunucu surum bilgisini SQL tarafindan donduren yerlesik fonksiyonla oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SELECT version();\"",
+            "psql -d inventory -U postgres -c \"SELECT version();\""
+          ]
         }
       ]
     },
@@ -900,7 +1088,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SHOW search_path;\"",
           "hint_text": "Oturumun schema arama yolunu gormek icin ilgili ayari dogrudan oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SHOW search_path;\"",
+            "psql -d inventory -U postgres -c \"SHOW search_path;\""
+          ]
         }
       ]
     },
@@ -913,7 +1105,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
           "hint_text": "Public tablolari pg_tables view'u uzerinden filtrele.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
+            "psql -d inventory -U postgres -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\""
+          ]
         }
       ]
     },
@@ -926,7 +1122,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"\\d payments\"",
           "hint_text": "Tek komutla tablo yapisini gormek icin psql'in describe meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"\\d payments\"",
+            "psql -d inventory -U postgres -c \"\\d payments\""
+          ]
         }
       ]
     },
@@ -939,7 +1139,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'payments' ORDER BY ordinal_position;\"",
           "hint_text": "Kolon listesi icin information_schema.columns ve ordinal_position kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'payments' ORDER BY ordinal_position;\"",
+            "psql -d inventory -U postgres -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'payments' ORDER BY ordinal_position;\""
+          ]
         }
       ]
     },
@@ -952,7 +1156,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT COUNT(*) FROM payments;\"",
           "hint_text": "Kayit sayisi icin COUNT(*) ile tabloyu sorgula.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SELECT COUNT(*) FROM payments;\"",
+            "psql -d inventory -U postgres -c \"SELECT COUNT(*) FROM payments;\""
+          ]
         }
       ]
     },
@@ -965,7 +1173,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT * FROM payments LIMIT 20;\"",
           "hint_text": "Satir sayisini sinirlamak icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SELECT * FROM payments LIMIT 20;\"",
+            "psql -d inventory -U postgres -c \"SELECT * FROM payments LIMIT 20;\""
+          ]
         }
       ]
     },
@@ -978,7 +1190,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT * FROM payments WHERE state = 'queued' LIMIT 20;\"",
           "hint_text": "Filtreli veri icin WHERE, satir siniri icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SELECT * FROM payments WHERE state = 'queued' LIMIT 20;\"",
+            "psql -d inventory -U postgres -c \"SELECT * FROM payments WHERE state = 'queued' LIMIT 20;\""
+          ]
         }
       ]
     },
@@ -991,7 +1207,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"\\copy payments TO 'payments.csv' CSV HEADER\"",
           "hint_text": "Terminalden dosyaya export icin psql'in client-side copy meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"\\copy payments TO 'payments.csv' CSV HEADER\"",
+            "psql -d inventory -U postgres -c \"\\copy payments TO 'payments.csv' CSV HEADER\""
+          ]
         }
       ]
     },
@@ -1036,7 +1256,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'inventory_user';\"",
           "hint_text": "Belirli bir rolun ozelliklerini gormek icin pg_roles view'unu rol adi ile filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'inventory_user';\"",
+            "psql -d postgres -U postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'inventory_user';\""
+          ]
         }
       ]
     },
@@ -1049,7 +1273,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
           "hint_text": "Kurulu extension'lar icin pg_extension view'unu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
+            "psql -d inventory -U postgres -c \"SELECT extname FROM pg_extension ORDER BY extname;\""
+          ]
         }
       ]
     },
@@ -1062,7 +1290,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SHOW maintenance_work_mem;\"",
           "hint_text": "Bir PostgreSQL ayarini okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SHOW maintenance_work_mem;\"",
+            "psql -d inventory -U postgres -c \"SHOW maintenance_work_mem;\""
+          ]
         }
       ]
     },
@@ -1127,7 +1359,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'inventory';\"",
           "hint_text": "Aktif baglantilar icin pg_stat_activity view'unu database filtresiyle kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'inventory';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'inventory';\""
+          ]
         }
       ]
     },
@@ -1140,7 +1376,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'inventory';\"",
           "hint_text": "Baglanti yogunlugunu hizli gormek icin pg_stat_activity uzerinde sayim yap.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'inventory';\"",
+            "psql -d postgres -U postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'inventory';\""
+          ]
         }
       ]
     },
@@ -1153,7 +1393,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('inventory'));\"",
           "hint_text": "Database boyutunu gormek icin pg_database_size ve pg_size_pretty kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('inventory'));\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_size_pretty(pg_database_size('inventory'));\""
+          ]
         }
       ]
     },
@@ -1179,7 +1423,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'reporting';\"",
           "hint_text": "Database varligini kontrol etmek icin pg_database view'unu ilgili isimle filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'reporting';\"",
+            "psql -d postgres -U postgres -c \"SELECT datname FROM pg_database WHERE datname = 'reporting';\""
+          ]
         }
       ]
     },
@@ -1192,7 +1440,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
           "hint_text": "Schema isimleri icin information_schema tarafindan sunulan view'u kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
+            "psql -d reporting -U postgres -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\""
+          ]
         }
       ]
     },
@@ -1205,7 +1457,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT version();\"",
           "hint_text": "Sunucu surum bilgisini SQL tarafindan donduren yerlesik fonksiyonla oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SELECT version();\"",
+            "psql -d reporting -U postgres -c \"SELECT version();\""
+          ]
         }
       ]
     },
@@ -1218,7 +1474,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SHOW search_path;\"",
           "hint_text": "Oturumun schema arama yolunu gormek icin ilgili ayari dogrudan oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SHOW search_path;\"",
+            "psql -d reporting -U postgres -c \"SHOW search_path;\""
+          ]
         }
       ]
     },
@@ -1231,7 +1491,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
           "hint_text": "Public tablolari pg_tables view'u uzerinden filtrele.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
+            "psql -d reporting -U postgres -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\""
+          ]
         }
       ]
     },
@@ -1244,7 +1508,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"\\d invoices\"",
           "hint_text": "Tek komutla tablo yapisini gormek icin psql'in describe meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"\\d invoices\"",
+            "psql -d reporting -U postgres -c \"\\d invoices\""
+          ]
         }
       ]
     },
@@ -1257,7 +1525,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'invoices' ORDER BY ordinal_position;\"",
           "hint_text": "Kolon listesi icin information_schema.columns ve ordinal_position kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'invoices' ORDER BY ordinal_position;\"",
+            "psql -d reporting -U postgres -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'invoices' ORDER BY ordinal_position;\""
+          ]
         }
       ]
     },
@@ -1270,7 +1542,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT COUNT(*) FROM invoices;\"",
           "hint_text": "Kayit sayisi icin COUNT(*) ile tabloyu sorgula.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SELECT COUNT(*) FROM invoices;\"",
+            "psql -d reporting -U postgres -c \"SELECT COUNT(*) FROM invoices;\""
+          ]
         }
       ]
     },
@@ -1283,7 +1559,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT * FROM invoices LIMIT 25;\"",
           "hint_text": "Satir sayisini sinirlamak icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SELECT * FROM invoices LIMIT 25;\"",
+            "psql -d reporting -U postgres -c \"SELECT * FROM invoices LIMIT 25;\""
+          ]
         }
       ]
     },
@@ -1296,7 +1576,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT * FROM invoices WHERE kind = 'invoice' LIMIT 25;\"",
           "hint_text": "Filtreli veri icin WHERE, satir siniri icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SELECT * FROM invoices WHERE kind = 'invoice' LIMIT 25;\"",
+            "psql -d reporting -U postgres -c \"SELECT * FROM invoices WHERE kind = 'invoice' LIMIT 25;\""
+          ]
         }
       ]
     },
@@ -1309,7 +1593,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"\\copy invoices TO 'invoices.csv' CSV HEADER\"",
           "hint_text": "Terminalden dosyaya export icin psql'in client-side copy meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"\\copy invoices TO 'invoices.csv' CSV HEADER\"",
+            "psql -d reporting -U postgres -c \"\\copy invoices TO 'invoices.csv' CSV HEADER\""
+          ]
         }
       ]
     },
@@ -1354,7 +1642,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'report_user';\"",
           "hint_text": "Belirli bir rolun ozelliklerini gormek icin pg_roles view'unu rol adi ile filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'report_user';\"",
+            "psql -d postgres -U postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'report_user';\""
+          ]
         }
       ]
     },
@@ -1367,7 +1659,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
           "hint_text": "Kurulu extension'lar icin pg_extension view'unu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
+            "psql -d reporting -U postgres -c \"SELECT extname FROM pg_extension ORDER BY extname;\""
+          ]
         }
       ]
     },
@@ -1380,7 +1676,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SHOW statement_timeout;\"",
           "hint_text": "Bir PostgreSQL ayarini okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SHOW statement_timeout;\"",
+            "psql -d reporting -U postgres -c \"SHOW statement_timeout;\""
+          ]
         }
       ]
     },
@@ -1445,7 +1745,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'reporting';\"",
           "hint_text": "Aktif baglantilar icin pg_stat_activity view'unu database filtresiyle kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'reporting';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'reporting';\""
+          ]
         }
       ]
     },
@@ -1458,7 +1762,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'reporting';\"",
           "hint_text": "Baglanti yogunlugunu hizli gormek icin pg_stat_activity uzerinde sayim yap.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'reporting';\"",
+            "psql -d postgres -U postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'reporting';\""
+          ]
         }
       ]
     },
@@ -1471,7 +1779,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('reporting'));\"",
           "hint_text": "Database boyutunu gormek icin pg_database_size ve pg_size_pretty kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('reporting'));\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_size_pretty(pg_database_size('reporting'));\""
+          ]
         }
       ]
     },
@@ -1497,7 +1809,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'warehouse';\"",
           "hint_text": "Database varligini kontrol etmek icin pg_database view'unu ilgili isimle filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'warehouse';\"",
+            "psql -d postgres -U postgres -c \"SELECT datname FROM pg_database WHERE datname = 'warehouse';\""
+          ]
         }
       ]
     },
@@ -1510,7 +1826,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
           "hint_text": "Schema isimleri icin information_schema tarafindan sunulan view'u kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
+            "psql -d warehouse -U postgres -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\""
+          ]
         }
       ]
     },
@@ -1523,7 +1843,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT version();\"",
           "hint_text": "Sunucu surum bilgisini SQL tarafindan donduren yerlesik fonksiyonla oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SELECT version();\"",
+            "psql -d warehouse -U postgres -c \"SELECT version();\""
+          ]
         }
       ]
     },
@@ -1536,7 +1860,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SHOW search_path;\"",
           "hint_text": "Oturumun schema arama yolunu gormek icin ilgili ayari dogrudan oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SHOW search_path;\"",
+            "psql -d warehouse -U postgres -c \"SHOW search_path;\""
+          ]
         }
       ]
     },
@@ -1549,7 +1877,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
           "hint_text": "Public tablolari pg_tables view'u uzerinden filtrele.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
+            "psql -d warehouse -U postgres -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\""
+          ]
         }
       ]
     },
@@ -1562,7 +1894,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"\\d shipments\"",
           "hint_text": "Tek komutla tablo yapisini gormek icin psql'in describe meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"\\d shipments\"",
+            "psql -d warehouse -U postgres -c \"\\d shipments\""
+          ]
         }
       ]
     },
@@ -1575,7 +1911,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'shipments' ORDER BY ordinal_position;\"",
           "hint_text": "Kolon listesi icin information_schema.columns ve ordinal_position kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'shipments' ORDER BY ordinal_position;\"",
+            "psql -d warehouse -U postgres -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'shipments' ORDER BY ordinal_position;\""
+          ]
         }
       ]
     },
@@ -1588,7 +1928,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT COUNT(*) FROM shipments;\"",
           "hint_text": "Kayit sayisi icin COUNT(*) ile tabloyu sorgula.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SELECT COUNT(*) FROM shipments;\"",
+            "psql -d warehouse -U postgres -c \"SELECT COUNT(*) FROM shipments;\""
+          ]
         }
       ]
     },
@@ -1601,7 +1945,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT * FROM shipments LIMIT 30;\"",
           "hint_text": "Satir sayisini sinirlamak icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SELECT * FROM shipments LIMIT 30;\"",
+            "psql -d warehouse -U postgres -c \"SELECT * FROM shipments LIMIT 30;\""
+          ]
         }
       ]
     },
@@ -1614,7 +1962,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT * FROM shipments WHERE source = 'api' LIMIT 30;\"",
           "hint_text": "Filtreli veri icin WHERE, satir siniri icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SELECT * FROM shipments WHERE source = 'api' LIMIT 30;\"",
+            "psql -d warehouse -U postgres -c \"SELECT * FROM shipments WHERE source = 'api' LIMIT 30;\""
+          ]
         }
       ]
     },
@@ -1627,7 +1979,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"\\copy shipments TO 'shipments.csv' CSV HEADER\"",
           "hint_text": "Terminalden dosyaya export icin psql'in client-side copy meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"\\copy shipments TO 'shipments.csv' CSV HEADER\"",
+            "psql -d warehouse -U postgres -c \"\\copy shipments TO 'shipments.csv' CSV HEADER\""
+          ]
         }
       ]
     },
@@ -1672,7 +2028,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'warehouse_user';\"",
           "hint_text": "Belirli bir rolun ozelliklerini gormek icin pg_roles view'unu rol adi ile filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'warehouse_user';\"",
+            "psql -d postgres -U postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'warehouse_user';\""
+          ]
         }
       ]
     },
@@ -1685,7 +2045,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
           "hint_text": "Kurulu extension'lar icin pg_extension view'unu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
+            "psql -d warehouse -U postgres -c \"SELECT extname FROM pg_extension ORDER BY extname;\""
+          ]
         }
       ]
     },
@@ -1698,7 +2062,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SHOW lock_timeout;\"",
           "hint_text": "Bir PostgreSQL ayarini okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SHOW lock_timeout;\"",
+            "psql -d warehouse -U postgres -c \"SHOW lock_timeout;\""
+          ]
         }
       ]
     },
@@ -1763,7 +2131,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'warehouse';\"",
           "hint_text": "Aktif baglantilar icin pg_stat_activity view'unu database filtresiyle kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'warehouse';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'warehouse';\""
+          ]
         }
       ]
     },
@@ -1776,7 +2148,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'warehouse';\"",
           "hint_text": "Baglanti yogunlugunu hizli gormek icin pg_stat_activity uzerinde sayim yap.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'warehouse';\"",
+            "psql -d postgres -U postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'warehouse';\""
+          ]
         }
       ]
     },
@@ -1789,7 +2165,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('warehouse'));\"",
           "hint_text": "Database boyutunu gormek icin pg_database_size ve pg_size_pretty kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('warehouse'));\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_size_pretty(pg_database_size('warehouse'));\""
+          ]
         }
       ]
     },
@@ -1815,7 +2195,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'crm';\"",
           "hint_text": "Database varligini kontrol etmek icin pg_database view'unu ilgili isimle filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'crm';\"",
+            "psql -d postgres -U postgres -c \"SELECT datname FROM pg_database WHERE datname = 'crm';\""
+          ]
         }
       ]
     },
@@ -1828,7 +2212,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
           "hint_text": "Schema isimleri icin information_schema tarafindan sunulan view'u kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
+            "psql -d crm -U postgres -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\""
+          ]
         }
       ]
     },
@@ -1841,7 +2229,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT version();\"",
           "hint_text": "Sunucu surum bilgisini SQL tarafindan donduren yerlesik fonksiyonla oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SELECT version();\"",
+            "psql -d crm -U postgres -c \"SELECT version();\""
+          ]
         }
       ]
     },
@@ -1854,7 +2246,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SHOW search_path;\"",
           "hint_text": "Oturumun schema arama yolunu gormek icin ilgili ayari dogrudan oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SHOW search_path;\"",
+            "psql -d crm -U postgres -c \"SHOW search_path;\""
+          ]
         }
       ]
     },
@@ -1867,7 +2263,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
           "hint_text": "Public tablolari pg_tables view'u uzerinden filtrele.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
+            "psql -d crm -U postgres -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\""
+          ]
         }
       ]
     },
@@ -1880,7 +2280,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"\\d audit_logs\"",
           "hint_text": "Tek komutla tablo yapisini gormek icin psql'in describe meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"\\d audit_logs\"",
+            "psql -d crm -U postgres -c \"\\d audit_logs\""
+          ]
         }
       ]
     },
@@ -1893,7 +2297,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'audit_logs' ORDER BY ordinal_position;\"",
           "hint_text": "Kolon listesi icin information_schema.columns ve ordinal_position kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'audit_logs' ORDER BY ordinal_position;\"",
+            "psql -d crm -U postgres -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'audit_logs' ORDER BY ordinal_position;\""
+          ]
         }
       ]
     },
@@ -1906,7 +2314,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT COUNT(*) FROM audit_logs;\"",
           "hint_text": "Kayit sayisi icin COUNT(*) ile tabloyu sorgula.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SELECT COUNT(*) FROM audit_logs;\"",
+            "psql -d crm -U postgres -c \"SELECT COUNT(*) FROM audit_logs;\""
+          ]
         }
       ]
     },
@@ -1919,7 +2331,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT * FROM audit_logs LIMIT 40;\"",
           "hint_text": "Satir sayisini sinirlamak icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SELECT * FROM audit_logs LIMIT 40;\"",
+            "psql -d crm -U postgres -c \"SELECT * FROM audit_logs LIMIT 40;\""
+          ]
         }
       ]
     },
@@ -1932,7 +2348,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT * FROM audit_logs WHERE channel = 'email' LIMIT 40;\"",
           "hint_text": "Filtreli veri icin WHERE, satir siniri icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SELECT * FROM audit_logs WHERE channel = 'email' LIMIT 40;\"",
+            "psql -d crm -U postgres -c \"SELECT * FROM audit_logs WHERE channel = 'email' LIMIT 40;\""
+          ]
         }
       ]
     },
@@ -1945,7 +2365,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"\\copy audit_logs TO 'audit_logs.csv' CSV HEADER\"",
           "hint_text": "Terminalden dosyaya export icin psql'in client-side copy meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"\\copy audit_logs TO 'audit_logs.csv' CSV HEADER\"",
+            "psql -d crm -U postgres -c \"\\copy audit_logs TO 'audit_logs.csv' CSV HEADER\""
+          ]
         }
       ]
     },
@@ -1990,7 +2414,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'crm_user';\"",
           "hint_text": "Belirli bir rolun ozelliklerini gormek icin pg_roles view'unu rol adi ile filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'crm_user';\"",
+            "psql -d postgres -U postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'crm_user';\""
+          ]
         }
       ]
     },
@@ -2003,7 +2431,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
           "hint_text": "Kurulu extension'lar icin pg_extension view'unu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
+            "psql -d crm -U postgres -c \"SELECT extname FROM pg_extension ORDER BY extname;\""
+          ]
         }
       ]
     },
@@ -2068,7 +2500,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'crm';\"",
           "hint_text": "Aktif baglantilar icin pg_stat_activity view'unu database filtresiyle kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'crm';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'crm';\""
+          ]
         }
       ]
     },
@@ -2081,7 +2517,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'crm';\"",
           "hint_text": "Baglanti yogunlugunu hizli gormek icin pg_stat_activity uzerinde sayim yap.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'crm';\"",
+            "psql -d postgres -U postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'crm';\""
+          ]
         }
       ]
     },
@@ -2094,7 +2534,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('crm'));\"",
           "hint_text": "Database boyutunu gormek icin pg_database_size ve pg_size_pretty kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('crm'));\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_size_pretty(pg_database_size('crm'));\""
+          ]
         }
       ]
     },
@@ -2120,7 +2564,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'support';\"",
           "hint_text": "Database varligini kontrol etmek icin pg_database view'unu ilgili isimle filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'support';\"",
+            "psql -d postgres -U postgres -c \"SELECT datname FROM pg_database WHERE datname = 'support';\""
+          ]
         }
       ]
     },
@@ -2133,7 +2581,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
           "hint_text": "Schema isimleri icin information_schema tarafindan sunulan view'u kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
+            "psql -d support -U postgres -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\""
+          ]
         }
       ]
     },
@@ -2146,7 +2598,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT version();\"",
           "hint_text": "Sunucu surum bilgisini SQL tarafindan donduren yerlesik fonksiyonla oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SELECT version();\"",
+            "psql -d support -U postgres -c \"SELECT version();\""
+          ]
         }
       ]
     },
@@ -2159,7 +2615,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SHOW search_path;\"",
           "hint_text": "Oturumun schema arama yolunu gormek icin ilgili ayari dogrudan oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SHOW search_path;\"",
+            "psql -d support -U postgres -c \"SHOW search_path;\""
+          ]
         }
       ]
     },
@@ -2172,7 +2632,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
           "hint_text": "Public tablolari pg_tables view'u uzerinden filtrele.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
+            "psql -d support -U postgres -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\""
+          ]
         }
       ]
     },
@@ -2185,7 +2649,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"\\d events\"",
           "hint_text": "Tek komutla tablo yapisini gormek icin psql'in describe meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"\\d events\"",
+            "psql -d support -U postgres -c \"\\d events\""
+          ]
         }
       ]
     },
@@ -2198,7 +2666,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'events' ORDER BY ordinal_position;\"",
           "hint_text": "Kolon listesi icin information_schema.columns ve ordinal_position kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'events' ORDER BY ordinal_position;\"",
+            "psql -d support -U postgres -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'events' ORDER BY ordinal_position;\""
+          ]
         }
       ]
     },
@@ -2211,7 +2683,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT COUNT(*) FROM events;\"",
           "hint_text": "Kayit sayisi icin COUNT(*) ile tabloyu sorgula.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SELECT COUNT(*) FROM events;\"",
+            "psql -d support -U postgres -c \"SELECT COUNT(*) FROM events;\""
+          ]
         }
       ]
     },
@@ -2224,7 +2700,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT * FROM events LIMIT 50;\"",
           "hint_text": "Satir sayisini sinirlamak icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SELECT * FROM events LIMIT 50;\"",
+            "psql -d support -U postgres -c \"SELECT * FROM events LIMIT 50;\""
+          ]
         }
       ]
     },
@@ -2237,7 +2717,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT * FROM events WHERE type = 'sync' LIMIT 50;\"",
           "hint_text": "Filtreli veri icin WHERE, satir siniri icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SELECT * FROM events WHERE type = 'sync' LIMIT 50;\"",
+            "psql -d support -U postgres -c \"SELECT * FROM events WHERE type = 'sync' LIMIT 50;\""
+          ]
         }
       ]
     },
@@ -2250,7 +2734,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"\\copy events TO 'events.csv' CSV HEADER\"",
           "hint_text": "Terminalden dosyaya export icin psql'in client-side copy meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"\\copy events TO 'events.csv' CSV HEADER\"",
+            "psql -d support -U postgres -c \"\\copy events TO 'events.csv' CSV HEADER\""
+          ]
         }
       ]
     },
@@ -2295,7 +2783,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'support_user';\"",
           "hint_text": "Belirli bir rolun ozelliklerini gormek icin pg_roles view'unu rol adi ile filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'support_user';\"",
+            "psql -d postgres -U postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'support_user';\""
+          ]
         }
       ]
     },
@@ -2308,7 +2800,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
           "hint_text": "Kurulu extension'lar icin pg_extension view'unu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
+            "psql -d support -U postgres -c \"SELECT extname FROM pg_extension ORDER BY extname;\""
+          ]
         }
       ]
     },
@@ -2321,7 +2817,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SHOW TimeZone;\"",
           "hint_text": "Bir PostgreSQL ayarini okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SHOW TimeZone;\"",
+            "psql -d support -U postgres -c \"SHOW TimeZone;\""
+          ]
         }
       ]
     },
@@ -2386,7 +2886,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'support';\"",
           "hint_text": "Aktif baglantilar icin pg_stat_activity view'unu database filtresiyle kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'support';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'support';\""
+          ]
         }
       ]
     },
@@ -2399,7 +2903,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'support';\"",
           "hint_text": "Baglanti yogunlugunu hizli gormek icin pg_stat_activity uzerinde sayim yap.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'support';\"",
+            "psql -d postgres -U postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'support';\""
+          ]
         }
       ]
     },
@@ -2412,7 +2920,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('support'));\"",
           "hint_text": "Database boyutunu gormek icin pg_database_size ve pg_size_pretty kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('support'));\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_size_pretty(pg_database_size('support'));\""
+          ]
         }
       ]
     },
@@ -2438,7 +2950,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'events';\"",
           "hint_text": "Database varligini kontrol etmek icin pg_database view'unu ilgili isimle filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'events';\"",
+            "psql -d postgres -U postgres -c \"SELECT datname FROM pg_database WHERE datname = 'events';\""
+          ]
         }
       ]
     },
@@ -2451,7 +2967,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
           "hint_text": "Schema isimleri icin information_schema tarafindan sunulan view'u kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
+            "psql -d events -U postgres -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\""
+          ]
         }
       ]
     },
@@ -2464,7 +2984,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT version();\"",
           "hint_text": "Sunucu surum bilgisini SQL tarafindan donduren yerlesik fonksiyonla oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SELECT version();\"",
+            "psql -d events -U postgres -c \"SELECT version();\""
+          ]
         }
       ]
     },
@@ -2477,7 +3001,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SHOW search_path;\"",
           "hint_text": "Oturumun schema arama yolunu gormek icin ilgili ayari dogrudan oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SHOW search_path;\"",
+            "psql -d events -U postgres -c \"SHOW search_path;\""
+          ]
         }
       ]
     },
@@ -2490,7 +3018,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
           "hint_text": "Public tablolari pg_tables view'u uzerinden filtrele.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
+            "psql -d events -U postgres -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\""
+          ]
         }
       ]
     },
@@ -2503,7 +3035,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"\\d job_runs\"",
           "hint_text": "Tek komutla tablo yapisini gormek icin psql'in describe meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"\\d job_runs\"",
+            "psql -d events -U postgres -c \"\\d job_runs\""
+          ]
         }
       ]
     },
@@ -2516,7 +3052,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'job_runs' ORDER BY ordinal_position;\"",
           "hint_text": "Kolon listesi icin information_schema.columns ve ordinal_position kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'job_runs' ORDER BY ordinal_position;\"",
+            "psql -d events -U postgres -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'job_runs' ORDER BY ordinal_position;\""
+          ]
         }
       ]
     },
@@ -2529,7 +3069,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT COUNT(*) FROM job_runs;\"",
           "hint_text": "Kayit sayisi icin COUNT(*) ile tabloyu sorgula.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SELECT COUNT(*) FROM job_runs;\"",
+            "psql -d events -U postgres -c \"SELECT COUNT(*) FROM job_runs;\""
+          ]
         }
       ]
     },
@@ -2542,7 +3086,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT * FROM job_runs LIMIT 75;\"",
           "hint_text": "Satir sayisini sinirlamak icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SELECT * FROM job_runs LIMIT 75;\"",
+            "psql -d events -U postgres -c \"SELECT * FROM job_runs LIMIT 75;\""
+          ]
         }
       ]
     },
@@ -2555,7 +3103,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT * FROM job_runs WHERE region = 'eu-west-1' LIMIT 75;\"",
           "hint_text": "Filtreli veri icin WHERE, satir siniri icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SELECT * FROM job_runs WHERE region = 'eu-west-1' LIMIT 75;\"",
+            "psql -d events -U postgres -c \"SELECT * FROM job_runs WHERE region = 'eu-west-1' LIMIT 75;\""
+          ]
         }
       ]
     },
@@ -2568,7 +3120,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"\\copy job_runs TO 'job_runs.csv' CSV HEADER\"",
           "hint_text": "Terminalden dosyaya export icin psql'in client-side copy meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"\\copy job_runs TO 'job_runs.csv' CSV HEADER\"",
+            "psql -d events -U postgres -c \"\\copy job_runs TO 'job_runs.csv' CSV HEADER\""
+          ]
         }
       ]
     },
@@ -2613,7 +3169,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'events_user';\"",
           "hint_text": "Belirli bir rolun ozelliklerini gormek icin pg_roles view'unu rol adi ile filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'events_user';\"",
+            "psql -d postgres -U postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'events_user';\""
+          ]
         }
       ]
     },
@@ -2626,7 +3186,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
           "hint_text": "Kurulu extension'lar icin pg_extension view'unu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
+            "psql -d events -U postgres -c \"SELECT extname FROM pg_extension ORDER BY extname;\""
+          ]
         }
       ]
     },
@@ -2639,7 +3203,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SHOW application_name;\"",
           "hint_text": "Bir PostgreSQL ayarini okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SHOW application_name;\"",
+            "psql -d events -U postgres -c \"SHOW application_name;\""
+          ]
         }
       ]
     },
@@ -2704,7 +3272,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'events';\"",
           "hint_text": "Aktif baglantilar icin pg_stat_activity view'unu database filtresiyle kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'events';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'events';\""
+          ]
         }
       ]
     },
@@ -2717,7 +3289,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'events';\"",
           "hint_text": "Baglanti yogunlugunu hizli gormek icin pg_stat_activity uzerinde sayim yap.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'events';\"",
+            "psql -d postgres -U postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'events';\""
+          ]
         }
       ]
     },
@@ -2730,7 +3306,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('events'));\"",
           "hint_text": "Database boyutunu gormek icin pg_database_size ve pg_size_pretty kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('events'));\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_size_pretty(pg_database_size('events'));\""
+          ]
         }
       ]
     },
@@ -2756,7 +3336,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'core';\"",
           "hint_text": "Database varligini kontrol etmek icin pg_database view'unu ilgili isimle filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT datname FROM pg_database WHERE datname = 'core';\"",
+            "psql -d postgres -U postgres -c \"SELECT datname FROM pg_database WHERE datname = 'core';\""
+          ]
         }
       ]
     },
@@ -2769,7 +3353,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
           "hint_text": "Schema isimleri icin information_schema tarafindan sunulan view'u kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\"",
+            "psql -d core -U postgres -c \"SELECT schema_name FROM information_schema.schemata ORDER BY schema_name;\""
+          ]
         }
       ]
     },
@@ -2782,7 +3370,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT version();\"",
           "hint_text": "Sunucu surum bilgisini SQL tarafindan donduren yerlesik fonksiyonla oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SELECT version();\"",
+            "psql -d core -U postgres -c \"SELECT version();\""
+          ]
         }
       ]
     },
@@ -2795,7 +3387,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SHOW search_path;\"",
           "hint_text": "Oturumun schema arama yolunu gormek icin ilgili ayari dogrudan oku.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SHOW search_path;\"",
+            "psql -d core -U postgres -c \"SHOW search_path;\""
+          ]
         }
       ]
     },
@@ -2808,7 +3404,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
           "hint_text": "Public tablolari pg_tables view'u uzerinden filtrele.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\"",
+            "psql -d core -U postgres -c \"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;\""
+          ]
         }
       ]
     },
@@ -2821,7 +3421,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"\\d notifications\"",
           "hint_text": "Tek komutla tablo yapisini gormek icin psql'in describe meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"\\d notifications\"",
+            "psql -d core -U postgres -c \"\\d notifications\""
+          ]
         }
       ]
     },
@@ -2834,7 +3438,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'notifications' ORDER BY ordinal_position;\"",
           "hint_text": "Kolon listesi icin information_schema.columns ve ordinal_position kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'notifications' ORDER BY ordinal_position;\"",
+            "psql -d core -U postgres -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'notifications' ORDER BY ordinal_position;\""
+          ]
         }
       ]
     },
@@ -2847,7 +3455,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT COUNT(*) FROM notifications;\"",
           "hint_text": "Kayit sayisi icin COUNT(*) ile tabloyu sorgula.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SELECT COUNT(*) FROM notifications;\"",
+            "psql -d core -U postgres -c \"SELECT COUNT(*) FROM notifications;\""
+          ]
         }
       ]
     },
@@ -2860,7 +3472,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT * FROM notifications LIMIT 100;\"",
           "hint_text": "Satir sayisini sinirlamak icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SELECT * FROM notifications LIMIT 100;\"",
+            "psql -d core -U postgres -c \"SELECT * FROM notifications LIMIT 100;\""
+          ]
         }
       ]
     },
@@ -2873,7 +3489,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT * FROM notifications WHERE level = 'error' LIMIT 100;\"",
           "hint_text": "Filtreli veri icin WHERE, satir siniri icin LIMIT kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SELECT * FROM notifications WHERE level = 'error' LIMIT 100;\"",
+            "psql -d core -U postgres -c \"SELECT * FROM notifications WHERE level = 'error' LIMIT 100;\""
+          ]
         }
       ]
     },
@@ -2886,7 +3506,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"\\copy notifications TO 'notifications.csv' CSV HEADER\"",
           "hint_text": "Terminalden dosyaya export icin psql'in client-side copy meta-komutunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"\\copy notifications TO 'notifications.csv' CSV HEADER\"",
+            "psql -d core -U postgres -c \"\\copy notifications TO 'notifications.csv' CSV HEADER\""
+          ]
         }
       ]
     },
@@ -2931,7 +3555,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'core_user';\"",
           "hint_text": "Belirli bir rolun ozelliklerini gormek icin pg_roles view'unu rol adi ile filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'core_user';\"",
+            "psql -d postgres -U postgres -c \"SELECT rolname, rolcanlogin FROM pg_roles WHERE rolname = 'core_user';\""
+          ]
         }
       ]
     },
@@ -2944,7 +3572,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
           "hint_text": "Kurulu extension'lar icin pg_extension view'unu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SELECT extname FROM pg_extension ORDER BY extname;\"",
+            "psql -d core -U postgres -c \"SELECT extname FROM pg_extension ORDER BY extname;\""
+          ]
         }
       ]
     },
@@ -2957,7 +3589,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SHOW client_encoding;\"",
           "hint_text": "Bir PostgreSQL ayarini okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SHOW client_encoding;\"",
+            "psql -d core -U postgres -c \"SHOW client_encoding;\""
+          ]
         }
       ]
     },
@@ -3022,7 +3658,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'core';\"",
           "hint_text": "Aktif baglantilar icin pg_stat_activity view'unu database filtresiyle kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'core';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'core';\""
+          ]
         }
       ]
     },
@@ -3035,7 +3675,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'core';\"",
           "hint_text": "Baglanti yogunlugunu hizli gormek icin pg_stat_activity uzerinde sayim yap.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'core';\"",
+            "psql -d postgres -U postgres -c \"SELECT COUNT(*) FROM pg_stat_activity WHERE datname = 'core';\""
+          ]
         }
       ]
     },
@@ -3048,7 +3692,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('core'));\"",
           "hint_text": "Database boyutunu gormek icin pg_database_size ve pg_size_pretty kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_size_pretty(pg_database_size('core'));\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_size_pretty(pg_database_size('core'));\""
+          ]
         }
       ]
     }

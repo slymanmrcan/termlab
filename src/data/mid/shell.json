@@ -287,6 +287,35 @@
           "explanation": "`nohup` SSH oturumu kapandığında gelen SIGHUP sinyalini engeller; `&` süreci arka plana alır."
         }
       ]
+    },
+    {
+      "id": "msh-ms-01",
+      "type": "multi-step",
+      "scenario": "Bir betik hatasını ayıklarken önce `deploy` komutunun çalıştırılabilir tam yolunu POSIX uyumlu biçimde bul, ardından bu komutun çıkış kodunu yazdır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "command -v deploy",
+          "accepted_answers": [
+            "command -v deploy",
+            "which deploy",
+            "type -p deploy"
+          ],
+          "hint_text": "Komutun PATH içindeki yolunu taşınabilir biçimde öğrenmek için `command -v` kullan.",
+          "hint_partial": "command -v ...",
+          "explanation": "`command -v` harici `which` aracına bağımlı olmadan POSIX shell'lerde binary, alias veya fonksiyon çözümlemesi yapar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "echo $?",
+          "accepted_answers": [
+            "echo $?"
+          ],
+          "hint_text": "Bir önceki komutun çıkış kodunu tutan özel shell değişkenini yazdır.",
+          "hint_partial": "echo $...",
+          "explanation": "`$?` değeri `0` ise komut başarıyla bulunmuştur; sıfır dışı değer bulunamadığını veya hata oluştuğunu gösterir."
+        }
+      ]
     }
   ]
 }

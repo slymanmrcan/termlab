@@ -50,7 +50,11 @@
           "prompt": "$ ",
           "answer": "gh issue list --state open --assignee @me",
           "hint_text": "Kendi issue kuyruğunu görmek için `gh issue list --assignee @me` kullan.",
-          "hint_partial": "gh issue list ..."
+          "hint_partial": "gh issue list ...",
+          "accepted_answers": [
+            "gh issue list --state open --assignee @me",
+            "gh issue ls --state open --assignee @me"
+          ]
         }
       ]
     },
@@ -128,7 +132,39 @@
           "prompt": "$ ",
           "answer": "gh run list --limit 10",
           "hint_text": "En son run'ları kısa listelemek için `gh run list --limit` kullan.",
-          "hint_partial": "gh run list ..."
+          "hint_partial": "gh run list ...",
+          "accepted_answers": [
+            "gh run list --limit 10",
+            "gh run ls --limit 10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mgh-ms-01",
+      "type": "multi-step",
+      "scenario": "`15` numaralı pull request'i incelemek için önce yerel çalışma alanına çek, ardından CI kontrollerini tamamlanana kadar canlı izle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "gh pr checkout 15",
+          "accepted_answers": [
+            "gh pr checkout 15"
+          ],
+          "hint_text": "PR dalını yerel repoya almak için `gh pr checkout` kullan.",
+          "hint_partial": "gh pr checkout ...",
+          "explanation": "`gh pr checkout` fork'tan gelen PR'lar dahil uzak referansı otomatik çekip yerel dal açar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "gh pr checks 15 --watch",
+          "accepted_answers": [
+            "gh pr checks 15 --watch",
+            "gh pr checks --watch"
+          ],
+          "hint_text": "CI kontrollerini canlı takip etmek için `gh pr checks` komutuna `--watch` ekle.",
+          "hint_partial": "gh pr checks 15 ...",
+          "explanation": "`--watch` tarayıcı yenilemeye gerek kalmadan tüm GitHub Actions adımlarının sonucunu terminalde canlı izler."
         }
       ]
     }

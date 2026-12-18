@@ -11,7 +11,11 @@
           "prompt": "$ ",
           "answer": "kubectl rollout undo deployment/web",
           "hint_text": "Rollback için `kubectl rollout undo` kullan.",
-          "hint_partial": "kubectl rollout ..."
+          "hint_partial": "kubectl rollout ...",
+          "accepted_answers": [
+            "kubectl rollout undo deployment/web",
+            "kubectl rollout undo deploy/web"
+          ]
         }
       ]
     },
@@ -24,7 +28,11 @@
           "prompt": "$ ",
           "answer": "kubectl logs -f deployment/web",
           "hint_text": "Deployment log takibi için `kubectl logs -f deployment/name` kullan.",
-          "hint_partial": "kubectl logs ..."
+          "hint_partial": "kubectl logs ...",
+          "accepted_answers": [
+            "kubectl logs -f deployment/web",
+            "kubectl logs -f deploy/web"
+          ]
         }
       ]
     },
@@ -115,7 +123,12 @@
           "prompt": "$ ",
           "answer": "kubectl get pods -A --field-selector status.phase=Running",
           "hint_text": "Field selector ile phase filtrele.",
-          "hint_partial": "kubectl get ..."
+          "hint_partial": "kubectl get ...",
+          "accepted_answers": [
+            "kubectl get pods -A --field-selector status.phase=Running",
+            "kubectl get po -A --field-selector status.phase=Running",
+            "kubectl get pods --all-namespaces --field-selector status.phase=Running"
+          ]
         }
       ]
     },
@@ -129,6 +142,195 @@
           "answer": "kubectl api-resources -o wide",
           "hint_text": "Kaynak detayları için `kubectl ...` kullan.",
           "hint_partial": "kubectl api-resources ..."
+        }
+      ]
+    },
+    {
+      "id": "sk8s-031",
+      "type": "single",
+      "scenario": "`web` deployment'ını doğrudan `3` numaralı geçmiş revizyona geri döndür.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl rollout undo deployment/web --to-revision=3",
+          "accepted_answers": [
+            "kubectl rollout undo deployment/web --to-revision=3",
+            "kubectl rollout undo deploy/web --to-revision=3",
+            "kubectl rollout undo deployment web --to-revision=3"
+          ],
+          "hint_text": "Belirli bir sürüme dönmek için `rollout undo` komutuna `--to-revision=3` ekle.",
+          "hint_partial": "kubectl rollout undo deployment/web --to-...",
+          "explanation": "Birden fazla hatalı deploy üst üste yapıldığında düz `rollout undo` yalnızca bir önceki bozuk sürüme döner; `--to-revision` bilinen sağlam sürümü hedefler."
+        }
+      ]
+    },
+    {
+      "id": "sk8s-032",
+      "type": "single",
+      "scenario": "İçinde shell bulunmayan distroless `api-123` pod'una `nicolaka/netshoot` imajıyla `api` container'ının process alanını paylaşan geçici debug container bağla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl debug -it pod/api-123 --image=nicolaka/netshoot --target=api",
+          "accepted_answers": [
+            "kubectl debug -it pod/api-123 --image=nicolaka/netshoot --target=api",
+            "kubectl debug -it api-123 --image=nicolaka/netshoot --target=api"
+          ],
+          "hint_text": "Ephemeral container eklemek için `kubectl debug -it`, araç imajı için `--image` ve hedef container için `--target` kullan.",
+          "hint_partial": "kubectl debug -it pod/api-123 ...",
+          "explanation": "`kubectl debug` çalışan prod pod'unu yeniden başlatmadan ağ/sistem araçları içeren geçici bir ephemeral container ekler."
+        }
+      ]
+    },
+    {
+      "id": "sk8s-033",
+      "type": "single",
+      "scenario": "`prod` namespace'indeki `api-sa` ServiceAccount'unun o namespace'te secret listeleme (`list secrets`) yetkisine sahip olup olmadığını RBAC taklidiyle doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl auth can-i list secrets --as=system:serviceaccount:prod:api-sa -n prod",
+          "accepted_answers": [
+            "kubectl auth can-i list secrets --as=system:serviceaccount:prod:api-sa -n prod",
+            "kubectl auth can-i list secrets -n prod --as=system:serviceaccount:prod:api-sa",
+            "kubectl auth can-i list secrets --as=system:serviceaccount:prod:api-sa --namespace prod"
+          ],
+          "hint_text": "Başka bir kimliği simüle etmek için `kubectl auth can-i` komutuna `--as=system:serviceaccount:<ns>:<sa>` ekle.",
+          "hint_partial": "kubectl auth can-i list secrets --as=...",
+          "explanation": "`--as` ile ServiceAccount kimliğini taklit ederek prod'a test pod'u çıkarmadan RoleBinding/ClusterRoleBinding yapılandırmasını kesinleştirebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "sk8s-034",
+      "type": "single",
+      "scenario": "Tüm cluster genelinde `Running` aşamasında olmayan sorunlu pod'ları tek komutla filtrele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl get pods -A --field-selector status.phase!=Running",
+          "accepted_answers": [
+            "kubectl get pods -A --field-selector status.phase!=Running",
+            "kubectl get pods --all-namespaces --field-selector status.phase!=Running",
+            "kubectl get po -A --field-selector=status.phase!=Running",
+            "kubectl get po -A --field-selector status.phase!=Running"
+          ],
+          "hint_text": "Tüm namespace'ler için `-A` ve alan filtresi için `--field-selector status.phase!=Running` kullan.",
+          "hint_partial": "kubectl get pods -A --field-selector status.phase!...",
+          "explanation": "Büyük cluster'larda `!=Running` alan seçicisi Pending, Failed veya Unknown pod'ları anında öne çıkarır."
+        }
+      ]
+    },
+    {
+      "id": "sk8s-035",
+      "type": "single",
+      "scenario": "Cluster düğümlerini anlık bellek kullanımına göre en yüksekten düşüğe sırala.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl top nodes --sort-by=memory",
+          "accepted_answers": [
+            "kubectl top nodes --sort-by=memory",
+            "kubectl top node --sort-by=memory",
+            "kubectl top no --sort-by=memory"
+          ],
+          "hint_text": "Node metriklerini belleğe göre sıralamak için `kubectl top nodes` ile `--sort-by=memory` kullan.",
+          "hint_partial": "kubectl top nodes --sort-...",
+          "explanation": "Eviction veya bellek baskısı uyarılarında `--sort-by=memory` en kritik node'u ilk satıra taşır."
+        }
+      ]
+    },
+    {
+      "id": "sk8s-036",
+      "type": "single",
+      "scenario": "Node drain bakımına başlamadan önce tüm namespace'lerdeki PodDisruptionBudget (`pdb`) kurallarını denetle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl get pdb -A",
+          "accepted_answers": [
+            "kubectl get pdb -A",
+            "kubectl get pdb --all-namespaces",
+            "kubectl get poddisruptionbudgets -A"
+          ],
+          "hint_text": "Tüm namespace'lerdeki kesinti bütçelerini listelemek için `pdb` kaynağını `-A` bayrağıyla sorgula.",
+          "hint_partial": "kubectl get pdb ...",
+          "explanation": "`ALLOWED DISRUPTIONS` değeri `0` olan bir PDB, `kubectl drain` işleminin bloklanmasına neden olur; bakım öncesi kontrol şarttır."
+        }
+      ]
+    },
+    {
+      "id": "sk8s-037",
+      "type": "single",
+      "scenario": "`worker1` düğümüne yalnızca uygun toleration'a sahip GPU iş yüklerinin atanabilmesi için `dedicated=gpu:NoSchedule` taint'i ekle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl taint nodes worker1 dedicated=gpu:NoSchedule",
+          "accepted_answers": [
+            "kubectl taint nodes worker1 dedicated=gpu:NoSchedule",
+            "kubectl taint node worker1 dedicated=gpu:NoSchedule"
+          ],
+          "hint_text": "Node'a yerleştirme kısıtı eklemek için `kubectl taint nodes <node> key=value:Effect` kullan.",
+          "hint_partial": "kubectl taint nodes worker1 ...",
+          "explanation": "`NoSchedule` taint'i, eşleşen toleration tanımlamayan yeni pod'ların pahalı GPU düğümüne atanmasını engeller."
+        }
+      ]
+    },
+    {
+      "id": "sk8s-038",
+      "type": "single",
+      "scenario": "`prod` namespace'indeki her pod'un adını ve çalıştığı node adını JSONPath kullanarak satır satır yazdır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl get pods -n prod -o jsonpath='{range .items[*]}{.metadata.name}{\"\\t\"}{.spec.nodeName}{\"\\n\"}{end}'",
+          "accepted_answers": [
+            "kubectl get pods -n prod -o jsonpath='{range .items[*]}{.metadata.name}{\"\\t\"}{.spec.nodeName}{\"\\n\"}{end}'",
+            "kubectl get po -n prod -o jsonpath='{range .items[*]}{.metadata.name}{\"\\t\"}{.spec.nodeName}{\"\\n\"}{end}'",
+            "kubectl get pods --namespace prod -o jsonpath='{range .items[*]}{.metadata.name}{\"\\t\"}{.spec.nodeName}{\"\\n\"}{end}'"
+          ],
+          "hint_text": "`-o jsonpath=` içinde `{range .items[*]}` döngüsüyle `.metadata.name` ve `.spec.nodeName` alanlarını yazdır.",
+          "hint_partial": "kubectl get pods -n prod -o jsonpath='{range ...",
+          "explanation": "JSONPath çıktısı ekstra araç kurmadan (`jq` vb.) yalnızca ihtiyaç duyulan alanları doğrudan API yanıtından süzerek raporlar."
+        }
+      ]
+    },
+    {
+      "id": "sk8s-039",
+      "type": "single",
+      "scenario": "Birden fazla imaj ve ortam değişikliği yaparken ara rollout tetiklenmemesi için `web` deployment'ının rollout akışını duraklat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl rollout pause deployment/web",
+          "accepted_answers": [
+            "kubectl rollout pause deployment/web",
+            "kubectl rollout pause deploy/web",
+            "kubectl rollout pause deployment web"
+          ],
+          "hint_text": "Rollout akışını bekletmek için `kubectl rollout pause` kullan.",
+          "hint_partial": "kubectl rollout pause ...",
+          "explanation": "`rollout pause` birden fazla değişiklik yapıldığında her adımda gereksiz ReplicaSet üretilmesini önler ve tüm güncellemeleri tek bir rollout'ta birleştirir."
+        }
+      ]
+    },
+    {
+      "id": "sk8s-040",
+      "type": "single",
+      "scenario": "Duraklatılmış olan `web` deployment'ının rollout sürecini yeniden başlatarak bekleyen değişiklikleri devreye al.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl rollout resume deployment/web",
+          "accepted_answers": [
+            "kubectl rollout resume deployment/web",
+            "kubectl rollout resume deploy/web",
+            "kubectl rollout resume deployment web"
+          ],
+          "hint_text": "Duraklatılan dağıtımı devam ettirmek için `kubectl rollout resume` kullan.",
+          "hint_partial": "kubectl rollout resume ...",
+          "explanation": "`rollout resume` duraklatma süresince yapılan tüm spec güncellemelerini tek bir yeni ReplicaSet üzerinden kademeli olarak yayına alır."
         }
       ]
     }

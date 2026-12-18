@@ -43,7 +43,11 @@
           "prompt": "$ ",
           "answer": "perf report --stdio | head -40",
           "hint_text": "Interaktif ekran yerine metin raporu için `perf report --stdio` kullan.",
-          "hint_partial": "perf report --stdio ..."
+          "hint_partial": "perf report --stdio ...",
+          "accepted_answers": [
+            "perf report --stdio | head -40",
+            "perf report --stdio | head -n 40"
+          ]
         }
       ]
     },
@@ -283,6 +287,35 @@
           "hint_text": "Belirli bir sürecin çalışma zamanı limitleri için `/proc/<PID>/limits` dosyasını oku.",
           "hint_partial": "cat /proc/4242/...",
           "explanation": "`/proc/<PID>/limits` bir servisin gerçekten hangi soft/hard `NOFILE` ve `NPROC` limitleriyle çalıştığını doğrular."
+        }
+      ]
+    },
+    {
+      "id": "smon-ms-01",
+      "type": "multi-step",
+      "scenario": "Yavaşlama triajında önce genişletilmiş disk I/O metriklerini 1 saniye arayla `3` örnek topla, ardından `443` portunu kullanan süreçleri DNS çözümlemesi yapmadan listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "iostat -xz 1 3",
+          "accepted_answers": [
+            "iostat -xz 1 3"
+          ],
+          "hint_text": "Disk gecikmesi ve doluluk oranları için `iostat -xz` komutuna `1 3` aralık ve sayaç ver.",
+          "hint_partial": "iostat -xz ...",
+          "explanation": "`await` ve `%util` sütunları yüksek gecikmenin disk darboğazından kaynaklanıp kaynaklanmadığını gösterir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "lsof -nP -i :443",
+          "accepted_answers": [
+            "lsof -nP -i :443",
+            "lsof -i :443 -nP",
+            "lsof -i :443"
+          ],
+          "hint_text": "DNS/servis çevirisini kapatmak için `-nP`, port için `-i :443` kullan.",
+          "hint_partial": "lsof -nP -i ...",
+          "explanation": "`lsof -nP` yoğun sunucularda ters DNS beklemesi olmadan `443` portundaki süreç ve bağlantıları anında raporlar."
         }
       ]
     }

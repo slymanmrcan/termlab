@@ -128,7 +128,38 @@
           "prompt": "$ ",
           "answer": "git log --oneline --graph --decorate --all",
           "hint_text": "Flow akışını denetlemek için tüm branch geçmişini graph olarak gör.",
-          "hint_partial": "git log ..."
+          "hint_partial": "git log ...",
+          "accepted_answers": [
+            "git log --oneline --graph --decorate --all",
+            "git log --pretty=oneline --abbrev-commit --graph --decorate --all"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mgf-ms-01",
+      "type": "multi-step",
+      "scenario": "Yeni sürüm hazırlığına başla: `1.7.0` release dalını aç, ardından QA ekibinin test edebilmesi için uzak sunucuya yayınla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git flow release start 1.7.0",
+          "accepted_answers": [
+            "git flow release start 1.7.0"
+          ],
+          "hint_text": "Release dalı oluşturmak için `git flow release start` kullan.",
+          "hint_partial": "git flow release start ...",
+          "explanation": "`release start` `develop` dalından izole bir `release/1.7.0` dalı açarak yeni özelliklerin sürümü bozmasını önler."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "git flow release publish 1.7.0",
+          "accepted_answers": [
+            "git flow release publish 1.7.0"
+          ],
+          "hint_text": "Release dalını uzak repoya göndermek için `git flow release publish` kullan.",
+          "hint_partial": "git flow release publish ...",
+          "explanation": "`publish` diğer ekip üyelerinin ve CI ortamının aynı sürüm dalına erişip son düzeltmeleri eklemesini sağlar."
         }
       ]
     }

@@ -11,7 +11,11 @@
           "prompt": "$ ",
           "answer": "ansible-playbook site.yml -i inventory --limit web",
           "hint_text": "Host limit için `--limit` kullan.",
-          "hint_partial": "ansible-playbook ..."
+          "hint_partial": "ansible-playbook ...",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --limit web",
+            "ansible-playbook -i inventory site.yml --limit web"
+          ]
         }
       ]
     },
@@ -24,7 +28,11 @@
           "prompt": "$ ",
           "answer": "ansible-playbook site.yml -i inventory --tags deploy",
           "hint_text": "Tag filtre için `--tags` kullan.",
-          "hint_partial": "ansible-playbook ..."
+          "hint_partial": "ansible-playbook ...",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --tags deploy",
+            "ansible-playbook -i inventory site.yml --tags deploy"
+          ]
         }
       ]
     },
@@ -37,7 +45,11 @@
           "prompt": "$ ",
           "answer": "ansible-playbook site.yml -i inventory --skip-tags restart",
           "hint_text": "Tag atlamak için `--skip-tags` kullan.",
-          "hint_partial": "ansible-playbook ..."
+          "hint_partial": "ansible-playbook ...",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --skip-tags restart",
+            "ansible-playbook -i inventory site.yml --skip-tags restart"
+          ]
         }
       ]
     },
@@ -76,7 +88,11 @@
           "prompt": "$ ",
           "answer": "ansible-galaxy install -r requirements.yml",
           "hint_text": "Requirements dosyasını install etmek için `ansible-galaxy install -r` kullan.",
-          "hint_partial": "ansible-galaxy ..."
+          "hint_partial": "ansible-galaxy ...",
+          "accepted_answers": [
+            "ansible-galaxy install -r requirements.yml",
+            "ansible-galaxy role install -r requirements.yml"
+          ]
         }
       ]
     },
@@ -115,7 +131,11 @@
           "prompt": "$ ",
           "answer": "ansible-playbook site.yml -i inventory --diff",
           "hint_text": "Değişiklik diff'i için `--diff` kullan.",
-          "hint_partial": "ansible-playbook ..."
+          "hint_partial": "ansible-playbook ...",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --diff",
+            "ansible-playbook -i inventory site.yml --diff"
+          ]
         }
       ]
     },
@@ -129,6 +149,274 @@
           "answer": "ansible-config dump --only-changed",
           "hint_text": "Sadece farklı config için `--only-changed` kullan.",
           "hint_partial": "ansible-config ..."
+        }
+      ]
+    },
+    {
+      "id": "mans-031",
+      "type": "single",
+      "scenario": "`site.yml` playbook'unu `inventory` üzerinde gerçek bir değişiklik yapmadan dry-run modunda çalıştır ve satır bazlı dosya farklarını göster.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --check --diff",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --check --diff",
+            "ansible-playbook site.yml -i inventory --diff --check",
+            "ansible-playbook -i inventory site.yml --check --diff",
+            "ansible-playbook -i inventory site.yml -CD"
+          ],
+          "hint_text": "Dry-run için `--check`, şablon/dosya farkı için `--diff` bayraklarını birlikte kullan.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --check ...",
+          "explanation": "`--check --diff` prod sunucularda konfigürasyon değişikliği uygulamadan önce tam olarak hangi satırların değişeceğini risksiz görmeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mans-032",
+      "type": "single",
+      "scenario": "`site.yml` playbook'unu çalıştırmadan içinde yürütülecek tüm task adlarını ve tag'lerini listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --list-tasks",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --list-tasks",
+            "ansible-playbook -i inventory site.yml --list-tasks"
+          ],
+          "hint_text": "Görev listesini önizlemek için `--list-tasks` bayrağını kullan.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --list-t...",
+          "explanation": "`--list-tasks` karmaşık roller içeren playbook'larda hangi sırayla hangi görevlerin çalışacağını önceden denetlemeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mans-033",
+      "type": "single",
+      "scenario": "Playbook'u çalıştırmadan önce `site.yml` dosyasının `inventory` içinde hangi sunucuları hedeflediğini doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --list-hosts",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --list-hosts",
+            "ansible-playbook -i inventory site.yml --list-hosts"
+          ],
+          "hint_text": "Etkilenecek sunucu listesini görmek için `--list-hosts` seçeneğini ekle.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --list-h...",
+          "explanation": "Özellikle `--limit` veya grup kesişimleri kullanırken `--list-hosts` yanlışlıkla tüm prod filosunu etkilemeni önleyen temel güvenlik adımıdır."
+        }
+      ]
+    },
+    {
+      "id": "mans-034",
+      "type": "single",
+      "scenario": "Şifrelenmiş `group_vars/prod.yml` vault dosyasını diskte düz metin bırakmadan doğrudan editörde güvenli biçimde düzenle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-vault edit group_vars/prod.yml",
+          "accepted_answers": [
+            "ansible-vault edit group_vars/prod.yml"
+          ],
+          "hint_text": "Vault dosyasını açıp kaydedince tekrar şifrelemek için `ansible-vault edit` kullan.",
+          "hint_partial": "ansible-vault edit ...",
+          "explanation": "`ansible-vault edit` dosyayı geçici bellekte çözer, düzenleme bitince otomatik yeniden şifreler ve düz metin sızıntısı riskini ortadan kaldırır."
+        }
+      ]
+    },
+    {
+      "id": "mans-035",
+      "type": "single",
+      "scenario": "Tüm dosyayı şifrelemek yerine yalnızca `db_password` değişkenine atanacak `'s3cr3t'` değerini inline vault bloğu olarak şifrele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-vault encrypt_string 's3cr3t' --name 'db_password'",
+          "accepted_answers": [
+            "ansible-vault encrypt_string 's3cr3t' --name 'db_password'",
+            "ansible-vault encrypt_string \"s3cr3t\" --name \"db_password\"",
+            "ansible-vault encrypt_string 's3cr3t' --name db_password"
+          ],
+          "hint_text": "Tek değişken şifrelemek için `ansible-vault encrypt_string` ve `--name` kullan.",
+          "hint_partial": "ansible-vault encrypt_string ...",
+          "explanation": "`encrypt_string` YAML dosyasının geri kalanını git diff ile okunabilir bırakırken yalnızca gizli parolayı `!vault` bloğu halinde şifreler."
+        }
+      ]
+    },
+    {
+      "id": "mans-036",
+      "type": "single",
+      "scenario": "`inventory` içindeki `web` grubunun SSH erişimini ve Python çalışma ortamını ad-hoc `ping` modülüyle test et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible web -i inventory -m ping",
+          "accepted_answers": [
+            "ansible web -i inventory -m ping",
+            "ansible -i inventory web -m ping"
+          ],
+          "hint_text": "Hedef grup `web`, envanter `-i inventory` ve modül `-m ping` ile `ansible` çalıştır.",
+          "hint_partial": "ansible web -i inventory ...",
+          "explanation": "Ansible `ping` modülü ICMP paketi değil; gerçek SSH bağlantısını ve hedef sunucuda Python yürütme yeteneğini doğrulayıp `pong` döner."
+        }
+      ]
+    },
+    {
+      "id": "mans-037",
+      "type": "single",
+      "scenario": "`web` grubundaki sunuculardan yalnızca işletim sistemi dağıtım bilgilerini (`ansible_distribution*`) ad-hoc `setup` modülüyle topla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible web -i inventory -m setup -a 'filter=ansible_distribution*'",
+          "accepted_answers": [
+            "ansible web -i inventory -m setup -a 'filter=ansible_distribution*'",
+            "ansible web -i inventory -m setup -a \"filter=ansible_distribution*\""
+          ],
+          "hint_text": "Fact toplamak için `-m setup` ve çıktıyı daraltmak için `-a 'filter=ansible_distribution*'` kullan.",
+          "hint_partial": "ansible web -i inventory -m setup ...",
+          "explanation": "`setup` modülü yüzlerce satır sistem bilgisi döndürür; `filter=` parametresi yalnızca ihtiyaç duyulan fact alanlarını hızla süzmeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mans-038",
+      "type": "single",
+      "scenario": "`copy` modülünün desteklediği tüm parametreleri ve örnek YAML kullanımını terminal üzerinden aç.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-doc copy",
+          "accepted_answers": [
+            "ansible-doc copy",
+            "ansible-doc ansible.builtin.copy"
+          ],
+          "hint_text": "Yerel Ansible modül dokümantasyonunu okumak için `ansible-doc` komutunu kullan.",
+          "hint_partial": "ansible-doc ...",
+          "explanation": "`ansible-doc` internet gerekmeden kurulu Ansible sürümündeki tam parametre adlarını, varsayılanları ve örnekleri doğrudan terminalde gösterir."
+        }
+      ]
+    },
+    {
+      "id": "mans-039",
+      "type": "single",
+      "scenario": "Vault parolasını çalışma anında etkileşimli olarak sorarak `site.yml` playbook'unu `inventory` üzerinde çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --ask-vault-pass",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --ask-vault-pass",
+            "ansible-playbook -i inventory site.yml --ask-vault-pass"
+          ],
+          "hint_text": "Şifre dosyasız manuel vault girişi için `--ask-vault-pass` bayrağını ekle.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --ask-...",
+          "explanation": "`--ask-vault-pass` parolayı shell geçmişine düşürmeden etkileşimli istemden okuyarak şifreli değişkenleri çözer."
+        }
+      ]
+    },
+    {
+      "id": "mans-040",
+      "type": "single",
+      "scenario": "`inventory` içindeki tüm grupları, host'ları ve birleştirilmiş değişkenleri yapılandırılmış JSON biçiminde dışa aktar.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-inventory -i inventory --list",
+          "accepted_answers": [
+            "ansible-inventory -i inventory --list",
+            "ansible-inventory --list -i inventory"
+          ],
+          "hint_text": "Dinamik veya statik envanterin tam JSON çıktısını görmek için `ansible-inventory` ile `--list` kullan.",
+          "hint_partial": "ansible-inventory -i inventory --...",
+          "explanation": "`ansible-inventory --list` dinamik bulut envanterlerinin veya karmaşık `group_vars` hiyerarşisinin Ansible tarafından nasıl çözüldüğünü net biçimde gösterir."
+        }
+      ]
+    },
+    {
+      "id": "mans-ms-01",
+      "type": "multi-step",
+      "scenario": "Güvenli rollout öncesi önce `site.yml` dosyasının sözdizimini doğrula, ardından gerçek değişiklik yapmadan farkları önizle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --syntax-check",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --syntax-check",
+            "ansible-playbook -i inventory site.yml --syntax-check"
+          ],
+          "hint_text": "YAML ve playbook yapısını kontrol etmek için `--syntax-check` bayrağını kullan.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --syntax-...",
+          "explanation": "`--syntax-check` sunuculara bağlanmadan playbook ve task şemasındaki sözdizimi hatalarını anında yakalar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --check --diff",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --check --diff",
+            "ansible-playbook site.yml -i inventory --diff --check",
+            "ansible-playbook -i inventory site.yml --check --diff"
+          ],
+          "hint_text": "Dry-run için `--check`, dosya satır farkları için `--diff` bayraklarını birlikte kullan.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --check ...",
+          "explanation": "`--check --diff` üretim sunucularına dokunmadan hangi şablon ve ayar satırlarının değişeceğini net biçimde gösterir."
+        }
+      ]
+    },
+    {
+      "id": "mans-ms-02",
+      "type": "multi-step",
+      "scenario": "Yeni projede önce `requirements.yml` içindeki rolleri kur, ardından `web` grubundaki sunucuların Ansible erişimini doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-galaxy install -r requirements.yml",
+          "accepted_answers": [
+            "ansible-galaxy install -r requirements.yml",
+            "ansible-galaxy role install -r requirements.yml"
+          ],
+          "hint_text": "Bağımlı rolleri kurmak için `ansible-galaxy install -r` kullan.",
+          "hint_partial": "ansible-galaxy install -r ...",
+          "explanation": "Playbook çalıştırmadan önce harici Galaxy rollerinin yerel makineye indirilmesi gerekir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ansible web -i inventory -m ping",
+          "accepted_answers": [
+            "ansible web -i inventory -m ping",
+            "ansible -i inventory web -m ping"
+          ],
+          "hint_text": "`web` grubunun SSH ve Python erişimini `-m ping` ad-hoc modülüyle test et.",
+          "hint_partial": "ansible web -i inventory -m ...",
+          "explanation": "`ping` modülü hedef makinelerde SSH kimlik doğrulaması ve Python yorumlayıcısının hazır olduğunu doğrular."
+        }
+      ]
+    },
+    {
+      "id": "mans-ms-03",
+      "type": "multi-step",
+      "scenario": "Yeni oluşturduğun `group_vars/staging.yml` sırlar dosyasını vault ile şifrele, ardından dosyayı diskte çözmeden içeriğini kontrol et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-vault encrypt group_vars/staging.yml",
+          "accepted_answers": [
+            "ansible-vault encrypt group_vars/staging.yml"
+          ],
+          "hint_text": "Düz metin YAML dosyasını şifrelemek için `ansible-vault encrypt` kullan.",
+          "hint_partial": "ansible-vault encrypt ...",
+          "explanation": "`ansible-vault encrypt` dosyayı AES256 ile şifreleyerek Git reposuna güvenle commit edilebilir hale getirir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ansible-vault view group_vars/staging.yml",
+          "accepted_answers": [
+            "ansible-vault view group_vars/staging.yml"
+          ],
+          "hint_text": "Şifreli dosyayı kalıcı olarak çözmeden yalnızca ekranda okumak için `view` alt komutunu kullan.",
+          "hint_partial": "ansible-vault view ...",
+          "explanation": "`ansible-vault view` dosyayı diskte düz metin bırakmadan yalnızca terminal çıktısında doğrular."
         }
       ]
     }

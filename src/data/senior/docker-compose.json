@@ -115,7 +115,11 @@
           "prompt": "$ ",
           "answer": "docker compose down --volumes --remove-orphans",
           "hint_text": "Volume ve orphan temizliği için ilgili flag'leri ekle.",
-          "hint_partial": "docker compose down ..."
+          "hint_partial": "docker compose down ...",
+          "accepted_answers": [
+            "docker compose down --volumes --remove-orphans",
+            "docker compose down -v --remove-orphans"
+          ]
         }
       ]
     },
@@ -129,6 +133,186 @@
           "answer": "docker compose restart api db",
           "hint_text": "Birden fazla servis ismi ekleyebilirsin.",
           "hint_partial": "docker compose restart ..."
+        }
+      ]
+    },
+    {
+      "id": "sdc-031",
+      "type": "single",
+      "scenario": "`compose.yml` ve `compose.prod.yml` dosyalarının birleşmiş halini ortam değişkenlerini genişletmeden (`${VAR}` olarak bırakarak) incele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose -f compose.yml -f compose.prod.yml config --no-interpolate",
+          "accepted_answers": [
+            "docker compose -f compose.yml -f compose.prod.yml config --no-interpolate"
+          ],
+          "hint_text": "Değişken değerlerini gizli tutup birleştirilmiş YAML'ı görmek için `config --no-interpolate` kullan.",
+          "hint_partial": "docker compose -f compose.yml -f compose.prod.yml config ...",
+          "explanation": "`--no-interpolate` gizli anahtarların veya parolaların terminal/CI loglarına açık metin olarak dökülmesini engelleyerek birleşmiş şemayı denetler."
+        }
+      ]
+    },
+    {
+      "id": "sdc-032",
+      "type": "single",
+      "scenario": "Servisleri arka planda başlat ve tüm healthcheck'lerin sağlıklı duruma geçmesini en fazla 60 saniye bekle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose up -d --wait --wait-timeout 60",
+          "accepted_answers": [
+            "docker compose up -d --wait --wait-timeout 60",
+            "docker compose up --wait --wait-timeout 60 -d"
+          ],
+          "hint_text": "Sağlık kontrolü beklemesi için `--wait` ve zaman aşımı için `--wait-timeout 60` ekle.",
+          "hint_partial": "docker compose up -d --wait --wait-...",
+          "explanation": "`--wait-timeout` deploy veya entegrasyon testi pipeline'larının sonsuza dek takılmasını engeller; servis 60 saniyede healthy olmazsa hata koduyla döner."
+        }
+      ]
+    },
+    {
+      "id": "sdc-033",
+      "type": "single",
+      "scenario": "Compose dosyasındaki `develop.watch` kurallarına göre kod değiştiğinde otomatik senkronizasyon/yeniden derleme yapan izleme modunu başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose watch",
+          "accepted_answers": [
+            "docker compose watch",
+            "docker compose up --watch"
+          ],
+          "hint_text": "Dosya değişimlerini izleyip container'a aktaran yerleşik Compose alt komutunu çalıştır.",
+          "hint_partial": "docker compose wa...",
+          "explanation": "`docker compose watch` tam bind-mount performans sorunları olmadan kaynak dosyaları senkronize eder veya bağımlılık değişince otomatik rebuild tetikler."
+        }
+      ]
+    },
+    {
+      "id": "sdc-034",
+      "type": "single",
+      "scenario": "Aynı sunucuda çakışma yaşamadan `billing-prod` proje adıyla izole bir stack ayağa kaldır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose -p billing-prod up -d",
+          "accepted_answers": [
+            "docker compose -p billing-prod up -d",
+            "docker compose --project-name billing-prod up -d"
+          ],
+          "hint_text": "Ağ ve container isim öneki için `-p` (`--project-name`) bayrağını kullan.",
+          "hint_partial": "docker compose -p ...",
+          "explanation": "`-p` bayrağı aynı dizinden farklı ağ, volume ve container ad uzaylarına sahip birden fazla bağımsız ortam çalıştırmanı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sdc-035",
+      "type": "single",
+      "scenario": "Yalnızca şu anda aktif olarak `running` durumundaki servis isimlerini tek sütun halinde listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose ps --status running --services",
+          "accepted_answers": [
+            "docker compose ps --status running --services",
+            "docker compose ps --services --status running",
+            "docker compose ps --services --filter status=running"
+          ],
+          "hint_text": "Durum filtresi için `--status running` ve sadece adları basmak için `--services` kullan.",
+          "hint_partial": "docker compose ps --status ...",
+          "explanation": "Bu kombinasyon otomasyon betiklerinde hangi servislerin ayakta olduğunu kontrol etmek veya döngüye almak için temiz çıktı üretir."
+        }
+      ]
+    },
+    {
+      "id": "sdc-036",
+      "type": "single",
+      "scenario": "`api` servisinin 15 dakika öncesinden başlayıp 5 dakika öncesine kadar olan log penceresini çıkar.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose logs --since 15m --until 5m api",
+          "accepted_answers": [
+            "docker compose logs --since 15m --until 5m api",
+            "docker compose logs --since=15m --until=5m api"
+          ],
+          "hint_text": "Başlangıç için `--since 15m`, bitiş için `--until 5m` bayraklarını birlikte kullan.",
+          "hint_partial": "docker compose logs --since 15m ...",
+          "explanation": "`--since` ve `--until` ikilisi belirli bir kesinti veya trafik sıçraması penceresini tam sınırlarıyla izole etmeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sdc-037",
+      "type": "single",
+      "scenario": "Sürekli çöken `api` servisini varsayılan entrypoint'i ezerek tek seferlik `sh` kabuğuyla aç ve çıkınca container'ı otomatik sil.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose run --rm --entrypoint sh api",
+          "accepted_answers": [
+            "docker compose run --rm --entrypoint sh api",
+            "docker compose run --rm --entrypoint /bin/sh api"
+          ],
+          "hint_text": "Tek seferlik container için `run --rm` ve giriş komutunu ezmek için `--entrypoint sh` kullan.",
+          "hint_partial": "docker compose run --rm --entry...",
+          "explanation": "Başlatma betiği hatalı olduğu için hemen kapanan container'larda `--entrypoint sh` ortam değişkenlerini ve dosyaları içeriden incelemeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sdc-038",
+      "type": "single",
+      "scenario": "Varsayılan olarak non-root çalışan `api` servisinin içine hata ayıklama amacıyla `root` kullanıcısıyla kabuk aç.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose exec -u root api sh",
+          "accepted_answers": [
+            "docker compose exec -u root api sh",
+            "docker compose exec --user root api sh",
+            "docker compose exec -u 0 api sh"
+          ],
+          "hint_text": "Kullanıcıyı ezmek için `exec` komutuna `-u root` (`--user root`) parametresini ekle.",
+          "hint_partial": "docker compose exec -u root ...",
+          "explanation": "`-u root` non-root çalışan container içinde geçici olarak paket kurma veya root erişimi gereken izin/ağ teşhislerini yapmanı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sdc-039",
+      "type": "single",
+      "scenario": "Mevcut çalışan container'lara hiç dokunmadan yalnızca eksik/oluşturulmamış servisleri arka planda başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose up -d --no-recreate",
+          "accepted_answers": [
+            "docker compose up -d --no-recreate",
+            "docker compose up --no-recreate -d"
+          ],
+          "hint_text": "Var olan container'ların yeniden yaratılmasını engellemek için `--no-recreate` bayrağını kullan.",
+          "hint_partial": "docker compose up -d --no-...",
+          "explanation": "Canlı sistemde yanlışlıkla çalışan veritabanı veya stateful servislerin yeniden yaratılmasını önlemek için `--no-recreate` güvenli bir koruma sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sdc-040",
+      "type": "single",
+      "scenario": "Compose projesindeki tüm servislerin anlık CPU ve bellek kullanımını sürekli akış açmadan tek seferde raporla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker compose stats --no-stream",
+          "accepted_answers": [
+            "docker compose stats --no-stream"
+          ],
+          "hint_text": "Proje kapsamlı kaynak metriği için `docker compose stats` komutunu `--no-stream` ile çalıştır.",
+          "hint_partial": "docker compose stats ...",
+          "explanation": "`docker compose stats --no-stream` host'taki diğer container'ları karıştırmadan yalnızca mevcut stack'in anlık kaynak tüketimini gösterir."
         }
       ]
     }

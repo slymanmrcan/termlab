@@ -11,7 +11,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT rolname FROM pg_roles ORDER BY rolname;\"",
           "hint_text": "Rol envanteri için sistem kataloglarındaki rol view'unu alfabetik sırayla sorgula.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT rolname FROM pg_roles ORDER BY rolname;\"",
+            "psql -d postgres -U postgres -c \"SELECT rolname FROM pg_roles ORDER BY rolname;\""
+          ]
         }
       ]
     },
@@ -24,7 +28,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"CREATE ROLE app_user WITH LOGIN PASSWORD 'app_user_pw2026';\"",
           "hint_text": "Uygulama kullanıcısı oluştururken login özelliğini ve şifresini aynı komutta ver.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"CREATE ROLE app_user WITH LOGIN PASSWORD 'app_user_pw2026';\"",
+            "psql -d postgres -U postgres -c \"CREATE ROLE app_user WITH LOGIN PASSWORD 'app_user_pw2026';\""
+          ]
         },
         {
           "prompt": "$ ",
@@ -43,13 +51,21 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"GRANT USAGE ON SCHEMA public TO app_user;\"",
           "hint_text": "Rolun schema'yi gorebilmesi için önce schema seviyesinde kullanım izni ver.",
-          "hint_partial": "psql -U postgres -d app -c ..."
+          "hint_partial": "psql -U postgres -d app -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"GRANT USAGE ON SCHEMA public TO app_user;\"",
+            "psql -d app -U postgres -c \"GRANT USAGE ON SCHEMA public TO app_user;\""
+          ]
         },
         {
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_user;\"",
           "hint_text": "Mevcut tüm public tablolar için toplu DML yetkisini schema kapsamında tanımla.",
-          "hint_partial": "psql -U postgres -d app -c ..."
+          "hint_partial": "psql -U postgres -d app -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_user;\"",
+            "psql -d app -U postgres -c \"GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_user;\""
+          ]
         }
       ]
     },
@@ -62,7 +78,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'app';\"",
           "hint_text": "Canlı session görünümü için aktivite view'unu ilgili database adı ile filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'app';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, usename, state FROM pg_stat_activity WHERE datname = 'app';\""
+          ]
         }
       ]
     },
@@ -75,7 +95,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'app' AND state = 'idle';\"",
           "hint_text": "Boş bekleyen session'ları aktivite görünümü üzerinden bulup backend terminate fonksiyonuna ver.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'app' AND state = 'idle';\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'app' AND state = 'idle';\""
+          ]
         }
       ]
     },
@@ -88,7 +112,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT pg_size_pretty(pg_total_relation_size('orders'));\"",
           "hint_text": "Heap ve index dahil toplam tablo boyutunu alıp okunur formata çevir.",
-          "hint_partial": "psql -U postgres -d app -c ..."
+          "hint_partial": "psql -U postgres -d app -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT pg_size_pretty(pg_total_relation_size('orders'));\"",
+            "psql -d app -U postgres -c \"SELECT pg_size_pretty(pg_total_relation_size('orders'));\""
+          ]
         }
       ]
     },
@@ -101,7 +129,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"EXPLAIN SELECT * FROM orders WHERE status = 'pending';\"",
           "hint_text": "Sorguyu kosmadan planner kararını ve tahmini maliyeti görmek için plan çıkar.",
-          "hint_partial": "psql -U postgres -d app -c ..."
+          "hint_partial": "psql -U postgres -d app -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"EXPLAIN SELECT * FROM orders WHERE status = 'pending';\"",
+            "psql -d app -U postgres -c \"EXPLAIN SELECT * FROM orders WHERE status = 'pending';\""
+          ]
         }
       ]
     },
@@ -114,7 +146,11 @@
           "prompt": "$ ",
           "answer": "pg_dump -U postgres -Fc app -f app.dump",
           "hint_text": "Geri dönüşü esnek bir yedek için custom format ve hedef dosya parametresini birlikte kullan.",
-          "hint_partial": "pg_dump -U postgres -Fc ..."
+          "hint_partial": "pg_dump -U postgres -Fc ...",
+          "accepted_answers": [
+            "pg_dump -U postgres -Fc app -f app.dump",
+            "pg_dump -U postgres -F c app -f app.dump"
+          ]
         }
       ]
     },
@@ -140,13 +176,208 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
           "hint_text": "Restart gerektirmeyen değişikliği prosese yeniden okutmak için reload fonksiyonunu çağır.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_reload_conf();\""
+          ]
         },
         {
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SHOW max_connections;\"",
           "hint_text": "Reload sonrası hedef parametreyi doğrudan server ayari olarak oku.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW max_connections;\"",
+            "psql -d postgres -U postgres -c \"SHOW max_connections;\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mpg-031",
+      "type": "single",
+      "scenario": "`127.0.0.1:5432` adresindeki PostgreSQL sunucusunun `postgres` kullanıcısıyla bağlantı kabul etmeye hazır olup olmadığını yokla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "pg_isready -h 127.0.0.1 -p 5432 -U postgres",
+          "accepted_answers": [
+            "pg_isready -h 127.0.0.1 -p 5432 -U postgres",
+            "pg_isready -U postgres -h 127.0.0.1 -p 5432"
+          ],
+          "hint_text": "Sağlık kontrolü ve startup probe için yerleşik `pg_isready` aracını `-h`, `-p`, `-U` ile kullan.",
+          "hint_partial": "pg_isready -h 127.0.0.1 ...",
+          "explanation": "`pg_isready` tam SQL oturumu açmadan sunucunun kabul durumunu hızlıca test eder ve Docker/Kubernetes healthcheck'lerinde standarttır."
+        }
+      ]
+    },
+    {
+      "id": "mpg-032",
+      "type": "single",
+      "scenario": "`app` veritabanındaki satır verilerini dışarıda bırakarak yalnızca şema DDL tanımlarını `schema.sql` dosyasına aktar.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "pg_dump -U postgres --schema-only app -f schema.sql",
+          "accepted_answers": [
+            "pg_dump -U postgres --schema-only app -f schema.sql",
+            "pg_dump -U postgres -s app -f schema.sql",
+            "pg_dump -U postgres --schema-only -f schema.sql app"
+          ],
+          "hint_text": "Sadece tablo/indeks/fonksiyon tanımları için `pg_dump` komutuna `--schema-only` (`-s`) ekle.",
+          "hint_partial": "pg_dump -U postgres --schema-...",
+          "explanation": "`--schema-only` büyük prod veritabanlarının yalnızca yapısını kopyalayıp test veya migration fark analizi yapmanı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mpg-033",
+      "type": "single",
+      "scenario": "Tüm `app` veritabanı yerine yalnızca `orders` tablosunun SQL yedeğini `orders.sql` dosyasına al.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "pg_dump -U postgres -t orders app -f orders.sql",
+          "accepted_answers": [
+            "pg_dump -U postgres -t orders app -f orders.sql",
+            "pg_dump -U postgres --table=orders app -f orders.sql",
+            "pg_dump -U postgres -t orders -f orders.sql app"
+          ],
+          "hint_text": "Yedeği tek tabloyla sınırlandırmak için `pg_dump` komutunda `-t orders` bayrağını kullan.",
+          "hint_partial": "pg_dump -U postgres -t ...",
+          "explanation": "`-t` (`--table`) kritik bir tabloyu riskli bir `UPDATE`/`DELETE` işleminden hemen önce saniyeler içinde yedeklemeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mpg-034",
+      "type": "single",
+      "scenario": "Yerel `migration.sql` dosyasındaki SQL ifadelerini `app` veritabanında çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d app -f migration.sql",
+          "accepted_answers": [
+            "psql -U postgres -d app -f migration.sql",
+            "psql -U postgres -f migration.sql -d app"
+          ],
+          "hint_text": "Dosyadan SQL çalıştırmak için `psql` komutunda `-f migration.sql` kullan.",
+          "hint_partial": "psql -U postgres -d app -f ...",
+          "explanation": "`-f` bayrağı SQL dosyasını satır numaralı hata raporlamasıyla doğrudan hedef veritabanında yürütür."
+        }
+      ]
+    },
+    {
+      "id": "mpg-035",
+      "type": "single",
+      "scenario": "`migration.sql` betiğini ilk SQL hatasında hemen duracak ve hata kodu döndürecek şekilde `app` veritabanında çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d app -v ON_ERROR_STOP=1 -f migration.sql",
+          "accepted_answers": [
+            "psql -U postgres -d app -v ON_ERROR_STOP=1 -f migration.sql",
+            "psql -U postgres -d app --set ON_ERROR_STOP=1 -f migration.sql",
+            "psql -v ON_ERROR_STOP=1 -U postgres -d app -f migration.sql"
+          ],
+          "hint_text": "Hata anında `psql` yürütmesini kesmek için `-v ON_ERROR_STOP=1` değişkenini ekle.",
+          "hint_partial": "psql -U postgres -d app -v ON_ERROR_STOP=1 ...",
+          "explanation": "Varsayılan `psql` hata alsa bile sonraki satırları çalıştırmaya devam eder; `ON_ERROR_STOP=1` yarı kalmış migration'ları ve sessiz CI başarılarını önler."
+        }
+      ]
+    },
+    {
+      "id": "mpg-036",
+      "type": "single",
+      "scenario": "`app` veritabanındaki tabloları sahipleri ve disk boyutlarıyla birlikte `psql` meta komutu kullanarak listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d app -c \"\\dt+\"",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"\\dt+\"",
+            "psql -U postgres -d app -c '\\dt+'",
+            "psql -d app -U postgres -c \"\\dt+\""
+          ],
+          "hint_text": "Tablo listesini boyut bilgisiyle görmek için `\\dt+` meta komutunu `-c` ile ver.",
+          "hint_partial": "psql -U postgres -d app -c \"\\dt...",
+          "explanation": "`\\dt+` karmaşık sistem katalog sorgusu yazmadan tüm kullanıcı tablolarını ve kapladıkları disk alanını tek bakışta sunar."
+        }
+      ]
+    },
+    {
+      "id": "mpg-037",
+      "type": "single",
+      "scenario": "İstemci bağlantısını koparmadan yalnızca PID `12345` üzerinde çalışan yavaş sorguyu nazikçe iptal et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d app -c \"SELECT pg_cancel_backend(12345);\"",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT pg_cancel_backend(12345);\"",
+            "psql -U postgres -d postgres -c \"SELECT pg_cancel_backend(12345);\"",
+            "psql -d app -U postgres -c \"SELECT pg_cancel_backend(12345);\""
+          ],
+          "hint_text": "Oturumu öldüren `pg_terminate_backend` yerine yalnızca aktif sorguyu kesen `pg_cancel_backend` fonksiyonunu çağır.",
+          "hint_partial": "psql -U postgres -d app -c \"SELECT pg_cancel_...",
+          "explanation": "`pg_cancel_backend` `SIGINT` göndererek yalnızca mevcut sorguyu durdurur; bağlantı havuzundaki oturum açık kalır ve uygulama daha temiz toparlanır."
+        }
+      ]
+    },
+    {
+      "id": "mpg-038",
+      "type": "single",
+      "scenario": "`app` veritabanındaki `orders` tablosunu sütun başlıklarıyla birlikte istemci tarafında `orders.csv` dosyasına aktar.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d app -c \"\\copy orders TO 'orders.csv' WITH (FORMAT csv, HEADER true)\"",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"\\copy orders TO 'orders.csv' WITH (FORMAT csv, HEADER true)\"",
+            "psql -U postgres -d app -c \"\\copy orders TO 'orders.csv' CSV HEADER\"",
+            "psql -d app -U postgres -c \"\\copy orders TO 'orders.csv' WITH (FORMAT csv, HEADER true)\""
+          ],
+          "hint_text": "Sunucu dosya sistemi izni gerektirmeyen istemci tarafı `\\copy ... TO` meta komutunu `FORMAT csv, HEADER true` ile kullan.",
+          "hint_partial": "psql -U postgres -d app -c \"\\copy orders TO ...",
+          "explanation": "SQL `COPY` sunucu tarafında superuser dosya yetkisi ister; `\\copy` ise çıktıyı doğrudan kendi terminal makinenin diskine yazar."
+        }
+      ]
+    },
+    {
+      "id": "mpg-039",
+      "type": "single",
+      "scenario": "Sunucudaki her veritabanında şu anda kaç aktif bağlantı (`numbackends`) bulunduğunu azalan sırada listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d postgres -c \"SELECT datname, numbackends FROM pg_stat_database ORDER BY numbackends DESC;\"",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT datname, numbackends FROM pg_stat_database ORDER BY numbackends DESC;\"",
+            "psql -d postgres -U postgres -c \"SELECT datname, numbackends FROM pg_stat_database ORDER BY numbackends DESC;\""
+          ],
+          "hint_text": "Veritabanı bazlı bağlantı sayıları için `pg_stat_database` görünümünden `datname` ve `numbackends` seç.",
+          "hint_partial": "psql -U postgres -d postgres -c \"SELECT datname, numbackends ...",
+          "explanation": "`max_connections` sınırına yaklaşırken hangi veritabanının bağlantı havuzunu tükettiğini saniyeler içinde ortaya çıkarır."
+        }
+      ]
+    },
+    {
+      "id": "mpg-040",
+      "type": "single",
+      "scenario": "PostgreSQL sunucusunun izin verdiği maksimum eşzamanlı bağlantı (`max_connections`) sınırını sorgula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "psql -U postgres -d postgres -c \"SHOW max_connections;\"",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW max_connections;\"",
+            "psql -U postgres -d postgres -c 'SHOW max_connections;'",
+            "psql -d postgres -U postgres -c \"SHOW max_connections;\""
+          ],
+          "hint_text": "Sunucu parametresini doğrudan okumak için `SHOW max_connections;` çalıştır.",
+          "hint_partial": "psql -U postgres -d postgres -c \"SHOW max_...",
+          "explanation": "`SHOW` komutu `postgresql.conf` dosyasını aramadan çalışan PostgreSQL örneğinin etkin konfigürasyon değerini anında verir."
         }
       ]
     }

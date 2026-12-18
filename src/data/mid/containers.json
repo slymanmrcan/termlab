@@ -37,7 +37,11 @@
           "prompt": "$ ",
           "answer": "docker ps -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Image}}'",
           "hint_text": "Tüm container'ları okunur formatta görmek için `docker ps -a --format ...` kullan.",
-          "hint_partial": "docker ps -a --format ..."
+          "hint_partial": "docker ps -a --format ...",
+          "accepted_answers": [
+            "docker ps -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Image}}'",
+            "docker container ls -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Image}}'"
+          ]
         },
         {
           "prompt": "$ ",
@@ -121,7 +125,11 @@
           "prompt": "$ ",
           "answer": "docker ps -aqf name=web",
           "hint_text": "Filtre ve quiet output için `-qf` kullan.",
-          "hint_partial": "docker ps -aqf ..."
+          "hint_partial": "docker ps -aqf ...",
+          "accepted_answers": [
+            "docker ps -aqf name=web",
+            "docker container ls -aqf name=web"
+          ]
         }
       ]
     },
@@ -135,6 +143,227 @@
           "answer": "docker image prune",
           "hint_text": "Unused image cleanup için `docker ...` kullan.",
           "hint_partial": "docker image ..."
+        }
+      ]
+    },
+    {
+      "id": "mctr-031",
+      "type": "single",
+      "scenario": "Container'ların birbirini isimle (embedded DNS) çözebilmesi için `app-net` adında özel bir bridge ağı oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker network create --driver bridge app-net",
+          "accepted_answers": [
+            "docker network create --driver bridge app-net",
+            "docker network create -d bridge app-net",
+            "docker network create app-net"
+          ],
+          "hint_text": "Kullanıcı tanımlı bridge ağı açmak için `docker network create` kullan.",
+          "hint_partial": "docker network create ...",
+          "explanation": "Varsayılan `bridge` ağı container adından DNS çözümlemesi yapmaz; kullanıcı tanımlı bridge ağı otomatik servis keşfi ve ağ izolasyonu sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mctr-032",
+      "type": "single",
+      "scenario": "Çalışmakta olan `api` container'ını yeniden başlatmadan `app-net` ağına bağla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker network connect app-net api",
+          "accepted_answers": [
+            "docker network connect app-net api"
+          ],
+          "hint_text": "Mevcut bir container'ı ağa eklemek için `docker network connect <ağ> <container>` sırasını kullan.",
+          "hint_partial": "docker network connect ...",
+          "explanation": "`docker network connect` çalışan container'a yeni bir sanal ağ arayüzü ekleyerek kesinti olmadan diğer servislerle iletişim kurmasını sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mctr-033",
+      "type": "single",
+      "scenario": "Veritabanı verilerini container yaşam döngüsünden bağımsız saklamak için `pgdata` adında named volume oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker volume create pgdata",
+          "accepted_answers": [
+            "docker volume create pgdata"
+          ],
+          "hint_text": "Kalıcı Docker depolama birimi oluşturmak için `docker volume create` kullan.",
+          "hint_partial": "docker volume create ...",
+          "explanation": "Named volume'lar Docker tarafından yönetilir, container silinse bile veri korunur ve yedekleme/taşıma işlemleri bind mount'a göre daha taşınabilirdir."
+        }
+      ]
+    },
+    {
+      "id": "mctr-034",
+      "type": "single",
+      "scenario": "`api` container'ının son 30 dakikadaki loglarını zaman damgalarıyla birlikte görüntüle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker logs --since 30m --timestamps api",
+          "accepted_answers": [
+            "docker logs --since 30m --timestamps api",
+            "docker logs --since 30m -t api",
+            "docker logs -t --since 30m api"
+          ],
+          "hint_text": "Zaman penceresi için `--since 30m` ve her satıra tarih eklemek için `--timestamps` (`-t`) kullan.",
+          "hint_partial": "docker logs --since 30m ...",
+          "explanation": "`--since` eski log gürültüsünü keser, `--timestamps` ise uygulama loglarını sistem/metrik olaylarıyla eşleştirmeni kolaylaştırır."
+        }
+      ]
+    },
+    {
+      "id": "mctr-035",
+      "type": "single",
+      "scenario": "`api` container'ının içine girmeden içinde çalışan süreçleri host üzerinden listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker top api",
+          "accepted_answers": [
+            "docker top api"
+          ],
+          "hint_text": "Container içindeki process listesini dışarıdan görmek için `docker top` kullan.",
+          "hint_partial": "docker top ...",
+          "explanation": "`docker top` container içinde `ps` veya `sh` bulunmayan minimal/distroless imajlarda bile çalışan PID'leri host çekirdeği üzerinden gösterir."
+        }
+      ]
+    },
+    {
+      "id": "mctr-036",
+      "type": "single",
+      "scenario": "`web` container'ının iç `80` portunun host tarafında hangi IP ve porta eşlendiğini hızlıca kontrol et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker port web 80",
+          "accepted_answers": [
+            "docker port web 80",
+            "docker port web 80/tcp"
+          ],
+          "hint_text": "Port eşleşmelerini sorgulamak için `docker port <container> <port>` kullan.",
+          "hint_partial": "docker port web ...",
+          "explanation": "`docker port` dinamik (`-P`) veya manuel port yönlendirmelerinde host tarafındaki bind adresini tek satırda verir."
+        }
+      ]
+    },
+    {
+      "id": "mctr-037",
+      "type": "single",
+      "scenario": "`myapi:1.0` imajından `api` adlı container'ı arka planda başlat ve elle durdurulmadıkça otomatik yeniden başlamasını sağla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker run -d --restart unless-stopped --name api myapi:1.0",
+          "accepted_answers": [
+            "docker run -d --restart unless-stopped --name api myapi:1.0",
+            "docker run -d --restart=unless-stopped --name api myapi:1.0",
+            "docker run -d --name api --restart unless-stopped myapi:1.0"
+          ],
+          "hint_text": "Arka plan için `-d` ve yeniden başlatma politikası için `--restart unless-stopped` kullan.",
+          "hint_partial": "docker run -d --restart ...",
+          "explanation": "`unless-stopped` politikası host yeniden başladığında veya süreç çöktüğünde container'ı ayağa kaldırır, ancak operatör bilerek durdurduğunda tekrar başlatmaz."
+        }
+      ]
+    },
+    {
+      "id": "mctr-038",
+      "type": "single",
+      "scenario": "Mevcut dizindeki `Dockerfile.prod` dosyasını kullanarak `myapi:1.0` etiketiyle imaj derle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker build -t myapi:1.0 -f Dockerfile.prod .",
+          "accepted_answers": [
+            "docker build -t myapi:1.0 -f Dockerfile.prod .",
+            "docker build -f Dockerfile.prod -t myapi:1.0 ."
+          ],
+          "hint_text": "İmaj etiketi için `-t`, özel Dockerfile yolu için `-f` ve build context olarak `.` ver.",
+          "hint_partial": "docker build -t myapi:1.0 ...",
+          "explanation": "`-f` parametresi varsayılan `Dockerfile` dışında ortama özel (prod/dev) tanım dosyalarıyla aynı context'ten derleme yapmanı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mctr-039",
+      "type": "single",
+      "scenario": "İnternet erişimi olmayan bir ortama taşımak için `myapi:1.0` imajını `myapi.tar` dosyasına dışa aktar.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker save -o myapi.tar myapi:1.0",
+          "accepted_answers": [
+            "docker save -o myapi.tar myapi:1.0",
+            "docker save myapi:1.0 -o myapi.tar",
+            "docker save myapi:1.0 > myapi.tar"
+          ],
+          "hint_text": "İmaj katmanlarını ve etiketlerini arşive yazmak için `docker save -o` kullan.",
+          "hint_partial": "docker save -o ...",
+          "explanation": "`docker save` imajın tüm katmanlarını ve metadata'sını tar arşivine kaydeder; air-gapped sunuculara transferde kullanılır."
+        }
+      ]
+    },
+    {
+      "id": "mctr-040",
+      "type": "single",
+      "scenario": "Yerel dizindeki `myapi.tar` imaj arşivini Docker daemon'ına içe aktar.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker load -i myapi.tar",
+          "accepted_answers": [
+            "docker load -i myapi.tar",
+            "docker load --input myapi.tar",
+            "docker load < myapi.tar"
+          ],
+          "hint_text": "`docker save` ile alınan arşivi geri yüklemek için `docker load -i` kullan.",
+          "hint_partial": "docker load -i ...",
+          "explanation": "`docker load` kaydedilmiş tar arşivindeki imaj katmanlarını ve tag bilgisini yerel Docker deposuna eksiksiz geri yükler."
+        }
+      ]
+    },
+    {
+      "id": "mctr-ms-01",
+      "type": "multi-step",
+      "scenario": "İzole servis iletişimi kur: önce `app-net` adında özel Docker ağı oluştur, `redis:7` imajını bu ağda `cache` adıyla arka planda başlat, sonra `app-net` ağının bağlı container'larını incele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker network create app-net",
+          "accepted_answers": [
+            "docker network create app-net",
+            "docker network create --driver bridge app-net"
+          ],
+          "hint_text": "Özel bridge ağı oluşturmak için `docker network create` kullan.",
+          "hint_partial": "docker network create ...",
+          "explanation": "Kullanıcı tanımlı bridge ağı container'ların birbirine isimle (DNS) erişmesini sağlar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "docker run -d --name cache --network app-net redis:7",
+          "accepted_answers": [
+            "docker run -d --name cache --network app-net redis:7",
+            "docker run -d --network app-net --name cache redis:7"
+          ],
+          "hint_text": "`-d`, `--name cache` ve `--network app-net` ile `redis:7` container'ını başlat.",
+          "hint_partial": "docker run -d --name cache --network ...",
+          "explanation": "`--network app-net` container'ı varsayılan ağ yerine izole servis ağına yerleştirir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "docker network inspect app-net",
+          "accepted_answers": [
+            "docker network inspect app-net"
+          ],
+          "hint_text": "Ağa bağlı container'ları ve IP dağılımını görmek için `docker network inspect` kullan.",
+          "hint_partial": "docker network inspect ...",
+          "explanation": "`inspect` çıktısındaki `Containers` bölümü `cache` servisinin IP adresini ve ağ bağlantısını doğrular."
         }
       ]
     }

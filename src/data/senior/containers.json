@@ -11,7 +11,11 @@
           "prompt": "$ ",
           "answer": "docker ps --format \"{{.ID}} {{.Image}}\"",
           "hint_text": "Custom output için `docker ps --format` kullan.",
-          "hint_partial": "docker ps --format ..."
+          "hint_partial": "docker ps --format ...",
+          "accepted_answers": [
+            "docker ps --format \"{{.ID}} {{.Image}}\"",
+            "docker container ls --format \"{{.ID}} {{.Image}}\""
+          ]
         }
       ]
     },
@@ -95,7 +99,11 @@
           "prompt": "$ ",
           "answer": "docker ps -a --filter status=exited",
           "hint_text": "Durum filtresi için `--filter status=` kullan.",
-          "hint_partial": "docker ps -a --filter status=..."
+          "hint_partial": "docker ps -a --filter status=...",
+          "accepted_answers": [
+            "docker ps -a --filter status=exited",
+            "docker container ls -a --filter status=exited"
+          ]
         }
       ]
     },
@@ -135,6 +143,218 @@
           "answer": "docker stats --no-stream web",
           "hint_text": "Tek seferlik istatistik için `--no-stream` kullan.",
           "hint_partial": "docker stats --no-stream ..."
+        }
+      ]
+    },
+    {
+      "id": "sctr-031",
+      "type": "single",
+      "scenario": "`worker:latest` imajından `worker` adlı container'ı arka planda en fazla `512m` RAM ve `1.5` CPU sınırıyla başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker run -d --memory 512m --cpus 1.5 --name worker worker:latest",
+          "accepted_answers": [
+            "docker run -d --memory 512m --cpus 1.5 --name worker worker:latest",
+            "docker run -d -m 512m --cpus 1.5 --name worker worker:latest",
+            "docker run -d --cpus 1.5 --memory 512m --name worker worker:latest"
+          ],
+          "hint_text": "Cgroup kaynak limitleri için `--memory` (`-m`) ve `--cpus` bayraklarını kullan.",
+          "hint_partial": "docker run -d --memory 512m ...",
+          "explanation": "Kaynak limiti tanımlamak tek bir container'ın noisy-neighbor etkisiyle tüm host belleğini veya CPU'sunu tüketmesini engeller."
+        }
+      ]
+    },
+    {
+      "id": "sctr-032",
+      "type": "single",
+      "scenario": "`nginx` imajını tüm Linux capability yetkilerini kaldırıp yalnızca düşük port bağlama (`NET_BIND_SERVICE`) izniyle `web` adıyla başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker run -d --cap-drop ALL --cap-add NET_BIND_SERVICE --name web nginx",
+          "accepted_answers": [
+            "docker run -d --cap-drop ALL --cap-add NET_BIND_SERVICE --name web nginx",
+            "docker run -d --cap-drop=ALL --cap-add=NET_BIND_SERVICE --name web nginx"
+          ],
+          "hint_text": "Önce `--cap-drop ALL` ile tüm yetkileri düşür, sonra `--cap-add NET_BIND_SERVICE` ile sadece gerekeni ekle.",
+          "hint_partial": "docker run -d --cap-drop ALL ...",
+          "explanation": "En az yetki (least privilege) ilkesiyle tüm Linux capability'leri kaldırıp yalnızca gerekli izni vermek container kaçış riskini ciddi biçimde azaltır."
+        }
+      ]
+    },
+    {
+      "id": "sctr-033",
+      "type": "single",
+      "scenario": "`linux/amd64` ve `linux/arm64` mimarileri için `org/app:1.0` çoklu mimari imajını derleyip doğrudan registry'ye gönder.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker buildx build --platform linux/amd64,linux/arm64 -t org/app:1.0 --push .",
+          "accepted_answers": [
+            "docker buildx build --platform linux/amd64,linux/arm64 -t org/app:1.0 --push .",
+            "docker buildx build --platform linux/amd64,linux/arm64 --push -t org/app:1.0 ."
+          ],
+          "hint_text": "Çoklu mimari imaj için `docker buildx build` komutunu `--platform` ve `--push` ile kullan.",
+          "hint_partial": "docker buildx build --platform ...",
+          "explanation": "`buildx` hem x86_64 sunucular hem ARM (Graviton/Apple Silicon) düğümler için tek bir manifest listesi üretip registry'ye yayınlar."
+        }
+      ]
+    },
+    {
+      "id": "sctr-034",
+      "type": "single",
+      "scenario": "Docker imajları, container'ları, volume'ları ve build cache tarafından kullanılan disk alanını ayrıntılı (verbose) raporla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker system df -v",
+          "accepted_answers": [
+            "docker system df -v",
+            "docker system df --verbose"
+          ],
+          "hint_text": "Disk kullanım özetini obje bazında görmek için `docker system df` komutuna `-v` ekle.",
+          "hint_partial": "docker system df -...",
+          "explanation": "`docker system df -v` hangi imajın, durmuş container'ın veya sahipsiz volume'un diski doldurduğunu tek tek listeler."
+        }
+      ]
+    },
+    {
+      "id": "sctr-035",
+      "type": "single",
+      "scenario": "Disk doluluğunu açmak için kullanılmayan tüm BuildKit derleme önbelleğini onay istemeden temizle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker builder prune -a -f",
+          "accepted_answers": [
+            "docker builder prune -a -f",
+            "docker builder prune -af",
+            "docker builder prune --all --force"
+          ],
+          "hint_text": "Build cache temizliği için `docker builder prune` komutunu `-a` ve `-f` ile kullan.",
+          "hint_partial": "docker builder prune ...",
+          "explanation": "CI runner'larda build cache onlarca GB yer tutabilir; `docker builder prune -a -f` çalışan container'lara dokunmadan tüm derleme önbelleğini boşaltır."
+        }
+      ]
+    },
+    {
+      "id": "sctr-036",
+      "type": "single",
+      "scenario": "Host üzerinde OOM (Out Of Memory) nedeniyle sonlanan container olaylarını canlı olarak izle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker events --filter type=container --filter event=oom",
+          "accepted_answers": [
+            "docker events --filter type=container --filter event=oom",
+            "docker events -f type=container -f event=oom",
+            "docker events --filter event=oom"
+          ],
+          "hint_text": "Daemon olay akışını `docker events` ile aç ve `event=oom` filtresi uygula.",
+          "hint_partial": "docker events --filter ...",
+          "explanation": "`docker events` bellek sınırını aşan container'ların çekirdek tarafından öldürüldüğü anları gerçek zamanlı yakalamayı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sctr-037",
+      "type": "single",
+      "scenario": "`worker` container'ının OOMKill yiyip yemediğini ve çıkış kodunu Go template ile tek satırda sorgula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker inspect --format '{{.State.OOMKilled}} {{.State.ExitCode}}' worker",
+          "accepted_answers": [
+            "docker inspect --format '{{.State.OOMKilled}} {{.State.ExitCode}}' worker",
+            "docker inspect -f '{{.State.OOMKilled}} {{.State.ExitCode}}' worker"
+          ],
+          "hint_text": "`docker inspect --format` ile `.State.OOMKilled` ve `.State.ExitCode` alanlarını yazdır.",
+          "hint_partial": "docker inspect --format '{{.State.OOMKilled}} ...",
+          "explanation": "Exit code `137` hem `SIGKILL` hem OOM anlamına gelebilir; `.State.OOMKilled` alanı kesintinin bellek limitinden kaynaklandığını kesinleştirir."
+        }
+      ]
+    },
+    {
+      "id": "sctr-038",
+      "type": "single",
+      "scenario": "`web` container'ının yazılabilir katmanında imajdan farklı olarak eklenen, değişen veya silinen dosyaları denetle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker diff web",
+          "accepted_answers": [
+            "docker diff web"
+          ],
+          "hint_text": "Container dosya sistemi değişimlerini (A/C/D) görmek için `docker diff` kullan.",
+          "hint_partial": "docker diff ...",
+          "explanation": "`docker diff` container içine sonradan sızdırılan binary'leri veya beklenmeyen geçici dosya büyümelerini hızlıca tespit etmeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sctr-039",
+      "type": "single",
+      "scenario": "Çalışan `worker` container'ının bellek ve swap sınırını kesinti olmadan `1g` olarak güncelle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker update --memory 1g --memory-swap 1g worker",
+          "accepted_answers": [
+            "docker update --memory 1g --memory-swap 1g worker",
+            "docker update -m 1g --memory-swap 1g worker"
+          ],
+          "hint_text": "Canlı container cgroup limitini değiştirmek için `docker update` komutunu `--memory` ve `--memory-swap` ile kullan.",
+          "hint_partial": "docker update --memory 1g ...",
+          "explanation": "`docker update` container'ı yeniden başlatmadan cgroup kaynak sınırlarını dinamik olarak ayarlayarak acil OOM baskısını hafifletir."
+        }
+      ]
+    },
+    {
+      "id": "sctr-040",
+      "type": "single",
+      "scenario": "`myapi:1.0` imajını içindeki süreçlerin `setuid` ile yeni ayrıcalık kazanmasını engelleyerek `api` adıyla arka planda başlat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker run -d --security-opt no-new-privileges:true --name api myapi:1.0",
+          "accepted_answers": [
+            "docker run -d --security-opt no-new-privileges:true --name api myapi:1.0",
+            "docker run -d --security-opt=no-new-privileges:true --name api myapi:1.0",
+            "docker run -d --security-opt no-new-privileges --name api myapi:1.0"
+          ],
+          "hint_text": "Yetki yükseltmeyi kapatmak için `--security-opt no-new-privileges:true` bayrağını ekle.",
+          "hint_partial": "docker run -d --security-opt ...",
+          "explanation": "`no-new-privileges:true` container içindeki bir sürecin setuid/setgid binary'leri üzerinden ek yetki edinmesini çekirdek düzeyinde engeller."
+        }
+      ]
+    },
+    {
+      "id": "sctr-ms-01",
+      "type": "multi-step",
+      "scenario": "Beklenmedik biçimde duran `worker` container'ını incele: önce `OOMKilled` ve `ExitCode` değerlerini sorgula, ardından son `100` log satırını incele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "docker inspect --format '{{.State.OOMKilled}} {{.State.ExitCode}}' worker",
+          "accepted_answers": [
+            "docker inspect --format '{{.State.OOMKilled}} {{.State.ExitCode}}' worker",
+            "docker inspect -f '{{.State.OOMKilled}} {{.State.ExitCode}}' worker"
+          ],
+          "hint_text": "Go template ile `.State.OOMKilled` ve `.State.ExitCode` alanlarını yazdır.",
+          "hint_partial": "docker inspect --format '{{.State.OOMKilled}} ...",
+          "explanation": "Container'ın çekirdek OOM killer tarafından mı yoksa uygulama hatasıyla mı kapatıldığını kesinleştirir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "docker logs --tail 100 worker",
+          "accepted_answers": [
+            "docker logs --tail 100 worker",
+            "docker logs -n 100 worker"
+          ],
+          "hint_text": "Son 100 satır logu okumak için `docker logs --tail 100` kullan.",
+          "hint_partial": "docker logs --tail ...",
+          "explanation": "Çökme anından hemen önceki log satırları bellek artışına veya hataya yol açan işi ortaya çıkarır."
         }
       ]
     }

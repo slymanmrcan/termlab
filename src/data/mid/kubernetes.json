@@ -11,7 +11,11 @@
           "prompt": "$ ",
           "answer": "kubectl rollout status deployment/web",
           "hint_text": "Rollout takip için `kubectl rollout status` kullan.",
-          "hint_partial": "kubectl rollout ..."
+          "hint_partial": "kubectl rollout ...",
+          "accepted_answers": [
+            "kubectl rollout status deployment/web",
+            "kubectl rollout status deploy/web"
+          ]
         }
       ]
     },
@@ -24,7 +28,11 @@
           "prompt": "$ ",
           "answer": "kubectl rollout restart deployment/web",
           "hint_text": "Rolling restart için `kubectl rollout restart` kullan.",
-          "hint_partial": "kubectl rollout ..."
+          "hint_partial": "kubectl rollout ...",
+          "accepted_answers": [
+            "kubectl rollout restart deployment/web",
+            "kubectl rollout restart deploy/web"
+          ]
         }
       ]
     },
@@ -37,7 +45,11 @@
           "prompt": "$ ",
           "answer": "kubectl set image deployment/web web=nginx:1.27",
           "hint_text": "Image güncellemek için `kubectl set image` kullan.",
-          "hint_partial": "kubectl set ..."
+          "hint_partial": "kubectl set ...",
+          "accepted_answers": [
+            "kubectl set image deployment/web web=nginx:1.27",
+            "kubectl set image deploy/web web=nginx:1.27"
+          ]
         }
       ]
     },
@@ -50,7 +62,11 @@
           "prompt": "$ ",
           "answer": "kubectl get pods -o wide",
           "hint_text": "Genis çıktı için `-o wide` kullan.",
-          "hint_partial": "kubectl get ..."
+          "hint_partial": "kubectl get ...",
+          "accepted_answers": [
+            "kubectl get pods -o wide",
+            "kubectl get po -o wide"
+          ]
         }
       ]
     },
@@ -76,7 +92,11 @@
           "prompt": "$ ",
           "answer": "kubectl port-forward svc/api 8080:80",
           "hint_text": "Port forward için `kubectl port-forward svc/name local:remote` kullan.",
-          "hint_partial": "kubectl port-forward ..."
+          "hint_partial": "kubectl port-forward ...",
+          "accepted_answers": [
+            "kubectl port-forward svc/api 8080:80",
+            "kubectl port-forward service/api 8080:80"
+          ]
         }
       ]
     },
@@ -102,7 +122,11 @@
           "prompt": "$ ",
           "answer": "kubectl get ingress",
           "hint_text": "Ingress listesi için `kubectl ...` kullan.",
-          "hint_partial": "kubectl get ..."
+          "hint_partial": "kubectl get ...",
+          "accepted_answers": [
+            "kubectl get ingress",
+            "kubectl get ing"
+          ]
         }
       ]
     },
@@ -115,7 +139,11 @@
           "prompt": "$ ",
           "answer": "kubectl annotate deployment/web owner=platform",
           "hint_text": "Annotation eklemek için `kubectl annotate` kullan.",
-          "hint_partial": "kubectl annotate ..."
+          "hint_partial": "kubectl annotate ...",
+          "accepted_answers": [
+            "kubectl annotate deployment/web owner=platform",
+            "kubectl annotate deploy/web owner=platform"
+          ]
         }
       ]
     },
@@ -129,6 +157,192 @@
           "answer": "kubectl patch deployment web -p '{\"spec\":{\"replicas\":5}}'",
           "hint_text": "JSON patch benzeri güncelleme için `kubectl patch` kullan.",
           "hint_partial": "kubectl patch ..."
+        }
+      ]
+    },
+    {
+      "id": "mk8s-031",
+      "type": "single",
+      "scenario": "CrashLoopBackOff durumuna düşen `web-123` pod'unun bir önceki çöken container örneğinin loglarını görüntüle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl logs web-123 --previous",
+          "accepted_answers": [
+            "kubectl logs web-123 --previous",
+            "kubectl logs web-123 -p",
+            "kubectl logs -p web-123"
+          ],
+          "hint_text": "Çöken önceki container çıktısını görmek için `kubectl logs` ile `--previous` (`-p`) bayrağını kullan.",
+          "hint_partial": "kubectl logs web-123 ...",
+          "explanation": "Yeniden başlayan container'ın güncel logları çoğu zaman boştur; `--previous` çökme anındaki stack trace veya panic mesajını gösterir."
+        }
+      ]
+    },
+    {
+      "id": "mk8s-032",
+      "type": "single",
+      "scenario": "Ayağa kalkmayan `web-123` pod'unun event kayıtlarını, probe hatalarını ve kaynak isteklerini ayrıntılı incele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl describe pod web-123",
+          "accepted_answers": [
+            "kubectl describe pod web-123",
+            "kubectl describe po web-123",
+            "kubectl describe pod/web-123"
+          ],
+          "hint_text": "Pod detayları ve alt kısımdaki Events tablosu için `kubectl describe pod` kullan.",
+          "hint_partial": "kubectl describe pod ...",
+          "explanation": "`kubectl describe` ImagePullBackOff, FailedScheduling, OOMKilled veya liveness probe başarısızlıklarının nedenini Events bölümünde açıkça gösterir."
+        }
+      ]
+    },
+    {
+      "id": "mk8s-033",
+      "type": "single",
+      "scenario": "`prod` namespace'i içinde `app=api` etiketine sahip tüm pod'ları listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl get pods -l app=api -n prod",
+          "accepted_answers": [
+            "kubectl get pods -l app=api -n prod",
+            "kubectl get pods -n prod -l app=api",
+            "kubectl get po -l app=api -n prod",
+            "kubectl get pods -l app=api --namespace prod"
+          ],
+          "hint_text": "Label filtresi için `-l app=api` ve namespace için `-n prod` bayraklarını kullan.",
+          "hint_partial": "kubectl get pods -l ...",
+          "explanation": "Etiket seçicisi (`-l`) yüzlerce pod barındıran prod namespace'lerinde tek bir mikroservisin replikalarını anında filtrelemeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mk8s-034",
+      "type": "single",
+      "scenario": "`web` deployment'ının geçmiş rollout revizyonlarını listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl rollout history deployment/web",
+          "accepted_answers": [
+            "kubectl rollout history deployment/web",
+            "kubectl rollout history deploy/web",
+            "kubectl rollout history deployment web"
+          ],
+          "hint_text": "Dağıtım geçmişini görmek için `kubectl rollout history` komutunu kullan.",
+          "hint_partial": "kubectl rollout history ...",
+          "explanation": "`rollout history` hangi revizyonların saklandığını gösterir ve geri alma (rollback) öncesi doğru sürüm numarasını doğrulamanı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mk8s-035",
+      "type": "single",
+      "scenario": "`worker` deployment'ının replika sayısını `4` olarak ölçekle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl scale deployment/worker --replicas=4",
+          "accepted_answers": [
+            "kubectl scale deployment/worker --replicas=4",
+            "kubectl scale deploy/worker --replicas=4",
+            "kubectl scale deployment worker --replicas=4",
+            "kubectl scale --replicas=4 deployment/worker"
+          ],
+          "hint_text": "Replika sayısını değiştirmek için `kubectl scale` ve `--replicas=4` bayrağını kullan.",
+          "hint_partial": "kubectl scale deployment/worker ...",
+          "explanation": "`kubectl scale` trafik artışı sırasında kuyruk tüketicilerini hızla çoğaltmak veya bakım sırasında 0'a indirmek için kullanılır."
+        }
+      ]
+    },
+    {
+      "id": "mk8s-036",
+      "type": "single",
+      "scenario": "Yerel `config.properties` dosyasının içeriğinden `app-cfg` adında bir ConfigMap oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl create configmap app-cfg --from-file=config.properties",
+          "accepted_answers": [
+            "kubectl create configmap app-cfg --from-file=config.properties",
+            "kubectl create cm app-cfg --from-file=config.properties"
+          ],
+          "hint_text": "Dosyadan ConfigMap üretmek için `kubectl create configmap <ad> --from-file=...` kullan.",
+          "hint_partial": "kubectl create configmap app-cfg ...",
+          "explanation": "`--from-file` dosyanın adını anahtar, içeriğini ise değer olarak ConfigMap'e aktarır ve elle YAML escape hatası yapma riskini azaltır."
+        }
+      ]
+    },
+    {
+      "id": "mk8s-037",
+      "type": "single",
+      "scenario": "`password=s3cr3t` çiftini içeren `db-secret` adında generic bir Secret oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl create secret generic db-secret --from-literal=password=s3cr3t",
+          "accepted_answers": [
+            "kubectl create secret generic db-secret --from-literal=password=s3cr3t"
+          ],
+          "hint_text": "Düz anahtar-değer çiftiyle Secret yaratmak için `create secret generic` ve `--from-literal` kullan.",
+          "hint_partial": "kubectl create secret generic db-secret ...",
+          "explanation": "`--from-literal` değeri otomatik base64 kodlayarak Kubernetes Secret nesnesi içine yazar."
+        }
+      ]
+    },
+    {
+      "id": "mk8s-038",
+      "type": "single",
+      "scenario": "`api` Service nesnesinin arkasında trafiği karşılayan aktif pod IP adreslerini kontrol et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl get endpoints api",
+          "accepted_answers": [
+            "kubectl get endpoints api",
+            "kubectl get ep api"
+          ],
+          "hint_text": "Service selector'ının eşlediği pod IP'lerini görmek için `endpoints` (`ep`) kaynağını sorgula.",
+          "hint_partial": "kubectl get end...",
+          "explanation": "Bir Service trafiği iletmiyorsa `kubectl get endpoints` boş döner; bu da label uyumsuzluğunu veya hazır olmayan (Unready) pod'ları hemen ortaya çıkarır."
+        }
+      ]
+    },
+    {
+      "id": "mk8s-039",
+      "type": "single",
+      "scenario": "Cluster içi DNS ve ağ erişimini test etmek için `busybox` imajıyla `tmp-debug` adlı geçici interaktif pod başlat ve çıkınca otomatik sil.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl run tmp-debug --rm -it --image=busybox -- sh",
+          "accepted_answers": [
+            "kubectl run tmp-debug --rm -it --image=busybox -- sh",
+            "kubectl run tmp-debug -it --rm --image=busybox -- sh",
+            "kubectl run tmp-debug --rm -i --tty --image=busybox -- sh"
+          ],
+          "hint_text": "Geçici pod için `kubectl run`, otomatik temizlik için `--rm`, kabuk için `-it` ve `-- sh` kullan.",
+          "hint_partial": "kubectl run tmp-debug --rm ...",
+          "explanation": "`--rm -it` pod kapandığında cluster'da çöp nesne bırakmadan hızlıca `nslookup`, `wget` veya `nc` testleri yapmanı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mk8s-040",
+      "type": "single",
+      "scenario": "Aktif `kubectl` bağlamını (context) `prod-cluster` olarak değiştir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "kubectl config use-context prod-cluster",
+          "accepted_answers": [
+            "kubectl config use-context prod-cluster"
+          ],
+          "hint_text": "Kubeconfig içinde aktif cluster seçmek için `kubectl config use-context` kullan.",
+          "hint_partial": "kubectl config use-...",
+          "explanation": "Çoklu cluster ortamlarında yanlış cluster'da işlem yapmamak için aktif context `use-context` ile açıkça seçilir."
         }
       ]
     }

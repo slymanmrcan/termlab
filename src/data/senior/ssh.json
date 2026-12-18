@@ -131,6 +131,294 @@
           "hint_partial": "scp -J ops@bastion ..."
         }
       ]
+    },
+    {
+      "id": "sssh-031",
+      "type": "single",
+      "scenario": "`/etc/ssh/sshd_config` düzenlemesinin ardından servisi yeniden başlatıp kendini dışarıda kilitlemeden önce SSH daemon sözdizimini doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sudo sshd -t",
+          "accepted_answers": [
+            "sudo sshd -t",
+            "sshd -t"
+          ],
+          "hint_text": "SSH sunucu yapılandırmasını test modunda doğrulamak için `sshd -t` çalıştır.",
+          "hint_partial": "sudo sshd -...",
+          "explanation": "`sshd -t` hatalı direktif veya geçersiz anahtar yolunu servisi yeniden başlatmadan önce yakalayarak uzaktan erişim kaybını önler."
+        }
+      ]
+    },
+    {
+      "id": "sssh-032",
+      "type": "single",
+      "scenario": "Çalışan SSH sunucusunun `sshd_config.d` dahil tüm dosyalardan derlenmiş efektif `PasswordAuthentication` ve `PermitRootLogin` değerlerini filtrele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sudo sshd -T | grep -E '^(passwordauthentication|permitrootlogin)'",
+          "accepted_answers": [
+            "sudo sshd -T | grep -E '^(passwordauthentication|permitrootlogin)'",
+            "sudo sshd -T | grep -E '^(permitrootlogin|passwordauthentication)'",
+            "sshd -T | grep -E '^(passwordauthentication|permitrootlogin)'"
+          ],
+          "hint_text": "Efektif daemon yapılandırmasını dökmek için `sshd -T` kullan ve `grep -E` ile iki direktifi süz.",
+          "hint_partial": "sudo sshd -T | grep -E ...",
+          "explanation": "`sshd -T` `Include` dosyaları ve varsayılanlar dahil sunucunun gerçekte uyguladığı nihai ayarları küçük harfle basar; sıkılaştırma denetimi için kesin kaynaktır."
+        }
+      ]
+    },
+    {
+      "id": "sssh-033",
+      "type": "single",
+      "scenario": "Agent içindeki çok sayıda anahtar yüzünden `Too many authentication failures` hatası almamak için yalnızca `~/.ssh/deploy_ed25519` anahtarını deneyerek `user@10.0.0.5` sunucusuna bağlan.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh -o IdentitiesOnly=yes -i ~/.ssh/deploy_ed25519 user@10.0.0.5",
+          "accepted_answers": [
+            "ssh -o IdentitiesOnly=yes -i ~/.ssh/deploy_ed25519 user@10.0.0.5",
+            "ssh -i ~/.ssh/deploy_ed25519 -o IdentitiesOnly=yes user@10.0.0.5"
+          ],
+          "hint_text": "Agent'taki diğer anahtarların denenmesini engellemek için `-o IdentitiesOnly=yes` ve `-i` kullan.",
+          "hint_partial": "ssh -o IdentitiesOnly=yes ...",
+          "explanation": "`IdentitiesOnly=yes` SSH istemcisinin yalnızca açıkça verilen `-i` anahtarını sunmasını sağlayarak sunucunun `MaxAuthTries` limitine takılmasını önler."
+        }
+      ]
+    },
+    {
+      "id": "sssh-034",
+      "type": "single",
+      "scenario": "`~/.ssh/prod_ed25519` anahtarını `ssh-agent` belleğine 1 saat (`3600` saniye) sonra otomatik düşecek şekilde ekle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh-add -t 3600 ~/.ssh/prod_ed25519",
+          "accepted_answers": [
+            "ssh-add -t 3600 ~/.ssh/prod_ed25519",
+            "ssh-add -t 1h ~/.ssh/prod_ed25519"
+          ],
+          "hint_text": "Agent içinde anahtar yaşam süresi tanımlamak için `ssh-add -t <saniye>` kullan.",
+          "hint_partial": "ssh-add -t 3600 ...",
+          "explanation": "`-t 3600` mesai veya bakım bitiminde yüksek yetkili prod anahtarının bellekten kendiliğinden kaldırılmasını garanti eder."
+        }
+      ]
+    },
+    {
+      "id": "sssh-035",
+      "type": "single",
+      "scenario": "Güvenlik olayı veya oturum bitiminde `ssh-agent` belleğinde yüklü tüm özel anahtarları tek komutla temizle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh-add -D",
+          "accepted_answers": [
+            "ssh-add -D"
+          ],
+          "hint_text": "Agent'taki tüm kimlikleri silmek için `ssh-add` komutunu büyük `-D` bayrağıyla çalıştır.",
+          "hint_partial": "ssh-add -...",
+          "explanation": "`ssh-add -D` bellekteki tüm çözülmüş anahtarları anında boşaltır; paylaşılan veya hassas erişim sonrası temizlikte kullanılır."
+        }
+      ]
+    },
+    {
+      "id": "sssh-036",
+      "type": "single",
+      "scenario": "Yeni kurulan `10.0.0.5` sunucusunun host anahtarını ilk seferde otomatik kaydet, ancak anahtar sonradan değişirse MITM koruması için bağlantıyı reddet.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh -o StrictHostKeyChecking=accept-new user@10.0.0.5",
+          "accepted_answers": [
+            "ssh -o StrictHostKeyChecking=accept-new user@10.0.0.5"
+          ],
+          "hint_text": "Güvensiz `no` yerine yalnızca bilinmeyen yeni host'u kabul eden `StrictHostKeyChecking=accept-new` değerini kullan.",
+          "hint_partial": "ssh -o StrictHostKeyChecking=accept-...",
+          "explanation": "`accept-new` otomasyonlarda ilk bağlantı onayını atlarken, mevcut bir host'un parmak izi değiştiğinde bağlantıyı keserek MITM saldırılarına karşı korumayı sürdürür."
+        }
+      ]
+    },
+    {
+      "id": "sssh-037",
+      "type": "single",
+      "scenario": "Önce `ops@bastion1`, ardından `ops@bastion2` üzerinden çift atlamalı jump zinciriyle `ops@db.internal` sunucusuna bağlan.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh -J ops@bastion1,ops@bastion2 ops@db.internal",
+          "accepted_answers": [
+            "ssh -J ops@bastion1,ops@bastion2 ops@db.internal",
+            "ssh -o ProxyJump=ops@bastion1,ops@bastion2 ops@db.internal"
+          ],
+          "hint_text": "Çoklu jump host zinciri için `-J` bayrağında ara sunucuları virgülle ayır.",
+          "hint_partial": "ssh -J ops@bastion1,...",
+          "explanation": "OpenSSH `-J` parametresi virgülle ayrılmış çoklu atlama zincirini yerel makineden uçtan uca şifreleyerek ara sunuculara anahtar kopyalamadan yönlendirir."
+        }
+      ]
+    },
+    {
+      "id": "sssh-038",
+      "type": "single",
+      "scenario": "`ops@bastion` üzerinden `5432:db.internal:5432` tünelini arka planda aç ve port çakışması nedeniyle yönlendirme kurulamazsa sessizce kalmak yerine hata vererek çıkmasını sağla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh -fN -L 5432:db.internal:5432 -o ExitOnForwardFailure=yes ops@bastion",
+          "accepted_answers": [
+            "ssh -fN -L 5432:db.internal:5432 -o ExitOnForwardFailure=yes ops@bastion",
+            "ssh -f -N -L 5432:db.internal:5432 -o ExitOnForwardFailure=yes ops@bastion",
+            "ssh -fN -o ExitOnForwardFailure=yes -L 5432:db.internal:5432 ops@bastion"
+          ],
+          "hint_text": "Arka plan tüneli için `-fN` ve port bağlama hatasında çıkış için `-o ExitOnForwardFailure=yes` kullan.",
+          "hint_partial": "ssh -fN -L 5432:db.internal:5432 -o Exit...",
+          "explanation": "Varsayılan olarak yerel port dolu olsa bile SSH oturumu açık kalır; `ExitOnForwardFailure=yes` betiklerin kırık tünele bağlanmaya çalışmasını engeller."
+        }
+      ]
+    },
+    {
+      "id": "sssh-039",
+      "type": "single",
+      "scenario": "Sürekli IP değiştiren geçici bir test VM'ine (`user@10.0.0.5`) `~/.ssh/known_hosts` dosyasını kirletmeden bağlan.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no user@10.0.0.5",
+          "accepted_answers": [
+            "ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no user@10.0.0.5",
+            "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null user@10.0.0.5"
+          ],
+          "hint_text": "`known_hosts` kaydını `/dev/null` yoluna yönlendirmek için `UserKnownHostsFile=/dev/null` ve `StrictHostKeyChecking=no` kullan.",
+          "hint_partial": "ssh -o UserKnownHostsFile=/dev/null ...",
+          "explanation": "Ephemeral test laboratuvarlarında `UserKnownHostsFile=/dev/null` sürekli yenilenen VM host anahtarlarının kişisel `known_hosts` dosyasını bozmasını önler."
+        }
+      ]
+    },
+    {
+      "id": "sssh-040",
+      "type": "single",
+      "scenario": "SSH CA tarafından imzalanmış `~/.ssh/prod_ed25519-cert.pub` kullanıcı sertifikasının geçerlilik penceresini ve `Principals` yetkilerini incele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh-keygen -L -f ~/.ssh/prod_ed25519-cert.pub",
+          "accepted_answers": [
+            "ssh-keygen -L -f ~/.ssh/prod_ed25519-cert.pub",
+            "ssh-keygen -Lf ~/.ssh/prod_ed25519-cert.pub"
+          ],
+          "hint_text": "OpenSSH sertifika içeriğini okumak için `ssh-keygen -L -f` kullan.",
+          "hint_partial": "ssh-keygen -L ...",
+          "explanation": "`ssh-keygen -L` kısa ömürlü SSH sertifikalarının ne zaman sona ereceğini, hangi kullanıcılara (`Principals`) giriş izni verdiğini ve imzalayan CA parmak izini gösterir."
+        }
+      ]
+    },
+    {
+      "id": "sssh-ms-01",
+      "type": "multi-step",
+      "scenario": "SSH sunucu sıkılaştırmasını güvenli uygula: önce `sshd_config` sözdizimini test et, ardından aktif bağlantıları koparmadan `sshd` servisini reload et ve efektif `PermitRootLogin` ile `PasswordAuthentication` değerlerini doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sudo sshd -t",
+          "accepted_answers": [
+            "sudo sshd -t",
+            "sshd -t"
+          ],
+          "hint_text": "Servisi yenilemeden önce `sshd` yapılandırmasını `-t` ile doğrula.",
+          "hint_partial": "sudo sshd -...",
+          "explanation": "Sözdizimi hatalı bir `sshd_config` ile restart yapmak sunucuya SSH erişimini tamamen kilitleyebilir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "sudo systemctl reload sshd",
+          "accepted_answers": [
+            "sudo systemctl reload sshd",
+            "sudo systemctl reload ssh"
+          ],
+          "hint_text": "Mevcut SSH oturumlarını düşürmeden yeni ayarları yüklemek için `systemctl reload` kullan.",
+          "hint_partial": "sudo systemctl reload ...",
+          "explanation": "`reload` açık terminal oturumunu korurken yeni bağlantılar için güncel sıkılaştırma kurallarını devreye alır."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "sudo sshd -T | grep -E '^(passwordauthentication|permitrootlogin)'",
+          "accepted_answers": [
+            "sudo sshd -T | grep -E '^(passwordauthentication|permitrootlogin)'",
+            "sudo sshd -T | grep -E '^(permitrootlogin|passwordauthentication)'",
+            "sshd -T | grep -E '^(passwordauthentication|permitrootlogin)'"
+          ],
+          "hint_text": "Çalışan daemon'ın efektif ayarlarını `sshd -T` ile döküp `grep -E` ile süz.",
+          "hint_partial": "sudo sshd -T | grep -E ...",
+          "explanation": "`sshd -T` drop-in dosyaları (`sshd_config.d/*.conf`) dahil nihai geçerli güvenlik politikasını kanıtlar."
+        }
+      ]
+    },
+    {
+      "id": "sssh-ms-02",
+      "type": "multi-step",
+      "scenario": "`user@10.0.0.5` sunucusuna `~/.ssh/cm-prod` soketi üzerinden arka plan multiplex master bağlantısı aç, soketin sağlıklı olduğunu kontrol et ve iş bitince temiz şekilde kapat.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh -MNf -S ~/.ssh/cm-prod user@10.0.0.5",
+          "accepted_answers": [
+            "ssh -MNf -S ~/.ssh/cm-prod user@10.0.0.5",
+            "ssh -M -N -f -S ~/.ssh/cm-prod user@10.0.0.5"
+          ],
+          "hint_text": "Master (`-M`), komutsız (`-N`), arka plan (`-f`) ve soket yolu (`-S ~/.ssh/cm-prod`) ile başlat.",
+          "hint_partial": "ssh -MNf -S ~/.ssh/cm-prod ...",
+          "explanation": "ControlMaster soketi sonraki `ssh`/`scp`/`rsync` çağrılarının el sıkışma beklemeden anında bağlanmasını sağlar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ssh -S ~/.ssh/cm-prod -O check user@10.0.0.5",
+          "accepted_answers": [
+            "ssh -S ~/.ssh/cm-prod -O check user@10.0.0.5"
+          ],
+          "hint_text": "Master soketin canlı olduğunu doğrulamak için `-O check` kontrol komutunu gönder.",
+          "hint_partial": "ssh -S ~/.ssh/cm-prod -O ch...",
+          "explanation": "`-O check` master bağlantının ayakta olduğunu ve PID numarasını raporlar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ssh -S ~/.ssh/cm-prod -O exit user@10.0.0.5",
+          "accepted_answers": [
+            "ssh -S ~/.ssh/cm-prod -O exit user@10.0.0.5"
+          ],
+          "hint_text": "Arka plandaki master bağlantıyı sonlandırmak için `-O exit` kullan.",
+          "hint_partial": "ssh -S ~/.ssh/cm-prod -O ex...",
+          "explanation": "`-O exit` soket dosyasını temizleyerek arka plan SSH sürecini güvenle kapatır."
+        }
+      ]
+    },
+    {
+      "id": "sssh-ms-03",
+      "type": "multi-step",
+      "scenario": "Geçici bakım için `~/.ssh/prod_ed25519` anahtarını `1` saat (`3600` saniye) ömürle `ssh-agent` içine ekle, ardından agent'ta yüklü anahtarları listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh-add -t 3600 ~/.ssh/prod_ed25519",
+          "accepted_answers": [
+            "ssh-add -t 3600 ~/.ssh/prod_ed25519",
+            "ssh-add -t 1h ~/.ssh/prod_ed25519"
+          ],
+          "hint_text": "Süreli anahtar ekleme için `ssh-add -t 3600` kullan.",
+          "hint_partial": "ssh-add -t 3600 ...",
+          "explanation": "TTL sınırlı agent yüklemesi prod anahtarının bakım bittikten sonra bellekte unutulmasını engeller."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ssh-add -l",
+          "accepted_answers": [
+            "ssh-add -l",
+            "ssh-add -L"
+          ],
+          "hint_text": "Agent içindeki yüklü kimlikleri listelemek için `ssh-add` komutunu `-l` bayrağıyla çalıştır.",
+          "hint_partial": "ssh-add -...",
+          "explanation": "`ssh-add -l` yalnızca beklenen anahtarın parmak izinin yüklü olduğunu doğrulamanı sağlar."
+        }
+      ]
     }
   ]
 }

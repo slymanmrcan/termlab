@@ -11,7 +11,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'app' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
           "hint_text": "Bloklayan pid zincirini gormek icin pg_blocking_pids kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'app' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'app' AND cardinality(pg_blocking_pids(pid)) > 0;\""
+          ]
         }
       ]
     },
@@ -24,7 +28,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'app' AND state <> 'idle' AND now() - query_start > interval '5 minutes';\"",
           "hint_text": "Uzun kosan query icin pg_stat_activity ve query_start uzerinden zaman filtresi kur.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'app' AND state <> 'idle' AND now() - query_start > interval '5 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'app' AND state <> 'idle' AND now() - query_start > interval '5 minutes';\""
+          ]
         }
       ]
     },
@@ -37,7 +45,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'app' AND wait_event_type IS NOT NULL;\"",
           "hint_text": "Bekleme sebebini gormek icin wait_event_type ve wait_event kolonlarini kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'app' AND wait_event_type IS NOT NULL;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'app' AND wait_event_type IS NOT NULL;\""
+          ]
         }
       ]
     },
@@ -50,7 +62,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"CREATE INDEX CONCURRENTLY idx_users_created_at ON users (created_at);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"CREATE INDEX CONCURRENTLY idx_users_created_at ON users (created_at);\"",
+            "psql -d app -U postgres -c \"CREATE INDEX CONCURRENTLY idx_users_created_at ON users (created_at);\""
+          ]
         }
       ]
     },
@@ -63,7 +79,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"REINDEX INDEX CONCURRENTLY idx_users_created_at;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"REINDEX INDEX CONCURRENTLY idx_users_created_at;\"",
+            "psql -d app -U postgres -c \"REINDEX INDEX CONCURRENTLY idx_users_created_at;\""
+          ]
         }
       ]
     },
@@ -76,7 +96,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"VACUUM (VERBOSE, ANALYZE) users;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"VACUUM (VERBOSE, ANALYZE) users;\"",
+            "psql -d app -U postgres -c \"VACUUM (VERBOSE, ANALYZE) users;\""
+          ]
         }
       ]
     },
@@ -89,7 +113,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM users WHERE status = 'pending';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM users WHERE status = 'pending';\"",
+            "psql -d app -U postgres -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM users WHERE status = 'pending';\""
+          ]
         }
       ]
     },
@@ -102,7 +130,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
+            "psql -d app -U postgres -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\""
+          ]
         }
       ]
     },
@@ -115,7 +147,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_app';\"",
           "hint_text": "Slot ayrintisi icin pg_replication_slots view'unu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_app';\"",
+            "psql -d postgres -U postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_app';\""
+          ]
         }
       ]
     },
@@ -128,7 +164,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-app-1';\"",
           "hint_text": "Replication istemcisi durumu icin pg_stat_replication view'unu filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-app-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-app-1';\""
+          ]
         }
       ]
     },
@@ -141,7 +181,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-app-1';\"",
           "hint_text": "WAL lag icin pg_wal_lsn_diff fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-app-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-app-1';\""
+          ]
         }
       ]
     },
@@ -154,7 +198,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT gid, prepared, owner FROM pg_prepared_xacts WHERE prepared < now() - interval '5 minutes';\"",
           "hint_text": "Hazir bekleyen transaction'lar icin pg_prepared_xacts view'unu zaman filtresiyle tara.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT gid, prepared, owner FROM pg_prepared_xacts WHERE prepared < now() - interval '5 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT gid, prepared, owner FROM pg_prepared_xacts WHERE prepared < now() - interval '5 minutes';\""
+          ]
         }
       ]
     },
@@ -167,7 +215,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'app' AND state = 'idle in transaction' AND now() - xact_start > interval '5 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'app' AND state = 'idle in transaction' AND now() - xact_start > interval '5 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'app' AND state = 'idle in transaction' AND now() - xact_start > interval '5 minutes';\""
+          ]
         }
       ]
     },
@@ -180,13 +232,21 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"ALTER SYSTEM SET work_mem = '32MB';\"",
           "hint_text": "Kalici ayar icin ALTER SYSTEM SET work_mem kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"ALTER SYSTEM SET work_mem = '32MB';\"",
+            "psql -d postgres -U postgres -c \"ALTER SYSTEM SET work_mem = '32MB';\""
+          ]
         },
         {
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
           "hint_text": "Degisiklikleri yeniden okutmak icin pg_reload_conf cagir.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_reload_conf();\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_reload_conf();\""
+          ]
         }
       ]
     },
@@ -199,7 +259,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SHOW wal_level;\"",
           "hint_text": "Sunucu ayari okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW wal_level;\"",
+            "psql -d postgres -U postgres -c \"SHOW wal_level;\""
+          ]
         }
       ]
     },
@@ -212,7 +276,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d app -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('users_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d app -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('users_p');\"",
+            "psql -d app -U postgres -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('users_p');\""
+          ]
         }
       ]
     },
@@ -225,7 +293,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'billing' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
           "hint_text": "Bloklayan pid zincirini gormek icin pg_blocking_pids kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'billing' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'billing' AND cardinality(pg_blocking_pids(pid)) > 0;\""
+          ]
         }
       ]
     },
@@ -238,7 +310,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'billing' AND state <> 'idle' AND now() - query_start > interval '10 minutes';\"",
           "hint_text": "Uzun kosan query icin pg_stat_activity ve query_start uzerinden zaman filtresi kur.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'billing' AND state <> 'idle' AND now() - query_start > interval '10 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'billing' AND state <> 'idle' AND now() - query_start > interval '10 minutes';\""
+          ]
         }
       ]
     },
@@ -251,7 +327,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'billing' AND pid <> pg_backend_pid();\"",
           "hint_text": "Kendi session'ini korumak icin pg_backend_pid filtresi ekle.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'billing' AND pid <> pg_backend_pid();\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'billing' AND pid <> pg_backend_pid();\""
+          ]
         }
       ]
     },
@@ -264,7 +344,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'billing' AND wait_event_type IS NOT NULL;\"",
           "hint_text": "Bekleme sebebini gormek icin wait_event_type ve wait_event kolonlarini kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'billing' AND wait_event_type IS NOT NULL;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'billing' AND wait_event_type IS NOT NULL;\""
+          ]
         }
       ]
     },
@@ -277,7 +361,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"CREATE INDEX CONCURRENTLY idx_orders_updated_at ON orders (updated_at);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"CREATE INDEX CONCURRENTLY idx_orders_updated_at ON orders (updated_at);\"",
+            "psql -d billing -U postgres -c \"CREATE INDEX CONCURRENTLY idx_orders_updated_at ON orders (updated_at);\""
+          ]
         }
       ]
     },
@@ -290,7 +378,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"REINDEX INDEX CONCURRENTLY idx_orders_updated_at;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"REINDEX INDEX CONCURRENTLY idx_orders_updated_at;\"",
+            "psql -d billing -U postgres -c \"REINDEX INDEX CONCURRENTLY idx_orders_updated_at;\""
+          ]
         }
       ]
     },
@@ -303,7 +395,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"VACUUM (VERBOSE, ANALYZE) orders;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"VACUUM (VERBOSE, ANALYZE) orders;\"",
+            "psql -d billing -U postgres -c \"VACUUM (VERBOSE, ANALYZE) orders;\""
+          ]
         }
       ]
     },
@@ -316,7 +412,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
+            "psql -d billing -U postgres -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -329,7 +429,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM orders WHERE status = 'paid';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM orders WHERE status = 'paid';\"",
+            "psql -d billing -U postgres -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM orders WHERE status = 'paid';\""
+          ]
         }
       ]
     },
@@ -342,7 +446,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
+            "psql -d billing -U postgres -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -355,7 +463,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
+            "psql -d billing -U postgres -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\""
+          ]
         }
       ]
     },
@@ -368,7 +480,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_billing';\"",
           "hint_text": "Slot ayrintisi icin pg_replication_slots view'unu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_billing';\"",
+            "psql -d postgres -U postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_billing';\""
+          ]
         }
       ]
     },
@@ -381,7 +497,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-billing-1';\"",
           "hint_text": "Replication istemcisi durumu icin pg_stat_replication view'unu filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-billing-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-billing-1';\""
+          ]
         }
       ]
     },
@@ -394,7 +514,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-billing-1';\"",
           "hint_text": "WAL lag icin pg_wal_lsn_diff fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-billing-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-billing-1';\""
+          ]
         }
       ]
     },
@@ -407,7 +531,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'billing' AND state = 'idle in transaction' AND now() - xact_start > interval '10 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'billing' AND state = 'idle in transaction' AND now() - xact_start > interval '10 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'billing' AND state = 'idle in transaction' AND now() - xact_start > interval '10 minutes';\""
+          ]
         }
       ]
     },
@@ -420,7 +548,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SHOW max_wal_size;\"",
           "hint_text": "Sunucu ayari okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW max_wal_size;\"",
+            "psql -d postgres -U postgres -c \"SHOW max_wal_size;\""
+          ]
         }
       ]
     },
@@ -433,7 +565,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d billing -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('orders_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d billing -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('orders_p');\"",
+            "psql -d billing -U postgres -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('orders_p');\""
+          ]
         }
       ]
     },
@@ -446,7 +582,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'analytics' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
           "hint_text": "Bloklayan pid zincirini gormek icin pg_blocking_pids kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'analytics' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'analytics' AND cardinality(pg_blocking_pids(pid)) > 0;\""
+          ]
         }
       ]
     },
@@ -459,7 +599,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'analytics' AND state <> 'idle' AND now() - query_start > interval '15 minutes';\"",
           "hint_text": "Uzun kosan query icin pg_stat_activity ve query_start uzerinden zaman filtresi kur.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'analytics' AND state <> 'idle' AND now() - query_start > interval '15 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'analytics' AND state <> 'idle' AND now() - query_start > interval '15 minutes';\""
+          ]
         }
       ]
     },
@@ -472,7 +616,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'analytics' AND pid <> pg_backend_pid();\"",
           "hint_text": "Kendi session'ini korumak icin pg_backend_pid filtresi ekle.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'analytics' AND pid <> pg_backend_pid();\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'analytics' AND pid <> pg_backend_pid();\""
+          ]
         }
       ]
     },
@@ -485,7 +633,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'analytics' AND wait_event_type IS NOT NULL;\"",
           "hint_text": "Bekleme sebebini gormek icin wait_event_type ve wait_event kolonlarini kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'analytics' AND wait_event_type IS NOT NULL;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'analytics' AND wait_event_type IS NOT NULL;\""
+          ]
         }
       ]
     },
@@ -498,7 +650,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"CREATE INDEX CONCURRENTLY idx_sessions_user_id ON sessions (user_id);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"CREATE INDEX CONCURRENTLY idx_sessions_user_id ON sessions (user_id);\"",
+            "psql -d analytics -U postgres -c \"CREATE INDEX CONCURRENTLY idx_sessions_user_id ON sessions (user_id);\""
+          ]
         }
       ]
     },
@@ -511,7 +667,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"REINDEX INDEX CONCURRENTLY idx_sessions_user_id;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"REINDEX INDEX CONCURRENTLY idx_sessions_user_id;\"",
+            "psql -d analytics -U postgres -c \"REINDEX INDEX CONCURRENTLY idx_sessions_user_id;\""
+          ]
         }
       ]
     },
@@ -524,7 +684,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"VACUUM (VERBOSE, ANALYZE) sessions;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"VACUUM (VERBOSE, ANALYZE) sessions;\"",
+            "psql -d analytics -U postgres -c \"VACUUM (VERBOSE, ANALYZE) sessions;\""
+          ]
         }
       ]
     },
@@ -537,7 +701,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
+            "psql -d analytics -U postgres -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -550,7 +718,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM sessions WHERE event_type = 'login';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM sessions WHERE event_type = 'login';\"",
+            "psql -d analytics -U postgres -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM sessions WHERE event_type = 'login';\""
+          ]
         }
       ]
     },
@@ -563,7 +735,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
+            "psql -d analytics -U postgres -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -576,7 +752,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
+            "psql -d analytics -U postgres -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\""
+          ]
         }
       ]
     },
@@ -589,7 +769,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_analytics';\"",
           "hint_text": "Slot ayrintisi icin pg_replication_slots view'unu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_analytics';\"",
+            "psql -d postgres -U postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_analytics';\""
+          ]
         }
       ]
     },
@@ -602,7 +786,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-analytics-1';\"",
           "hint_text": "Replication istemcisi durumu icin pg_stat_replication view'unu filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-analytics-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-analytics-1';\""
+          ]
         }
       ]
     },
@@ -615,7 +803,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-analytics-1';\"",
           "hint_text": "WAL lag icin pg_wal_lsn_diff fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-analytics-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-analytics-1';\""
+          ]
         }
       ]
     },
@@ -628,7 +820,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'analytics' AND state = 'idle in transaction' AND now() - xact_start > interval '15 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'analytics' AND state = 'idle in transaction' AND now() - xact_start > interval '15 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'analytics' AND state = 'idle in transaction' AND now() - xact_start > interval '15 minutes';\""
+          ]
         }
       ]
     },
@@ -641,7 +837,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SHOW min_wal_size;\"",
           "hint_text": "Sunucu ayari okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW min_wal_size;\"",
+            "psql -d postgres -U postgres -c \"SHOW min_wal_size;\""
+          ]
         }
       ]
     },
@@ -654,7 +854,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d analytics -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('sessions_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d analytics -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('sessions_p');\"",
+            "psql -d analytics -U postgres -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('sessions_p');\""
+          ]
         }
       ]
     },
@@ -667,7 +871,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'inventory' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
           "hint_text": "Bloklayan pid zincirini gormek icin pg_blocking_pids kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'inventory' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'inventory' AND cardinality(pg_blocking_pids(pid)) > 0;\""
+          ]
         }
       ]
     },
@@ -680,7 +888,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'inventory' AND state <> 'idle' AND now() - query_start > interval '20 minutes';\"",
           "hint_text": "Uzun kosan query icin pg_stat_activity ve query_start uzerinden zaman filtresi kur.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'inventory' AND state <> 'idle' AND now() - query_start > interval '20 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'inventory' AND state <> 'idle' AND now() - query_start > interval '20 minutes';\""
+          ]
         }
       ]
     },
@@ -693,7 +905,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'inventory' AND pid <> pg_backend_pid();\"",
           "hint_text": "Kendi session'ini korumak icin pg_backend_pid filtresi ekle.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'inventory' AND pid <> pg_backend_pid();\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'inventory' AND pid <> pg_backend_pid();\""
+          ]
         }
       ]
     },
@@ -706,7 +922,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'inventory' AND wait_event_type IS NOT NULL;\"",
           "hint_text": "Bekleme sebebini gormek icin wait_event_type ve wait_event kolonlarini kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'inventory' AND wait_event_type IS NOT NULL;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'inventory' AND wait_event_type IS NOT NULL;\""
+          ]
         }
       ]
     },
@@ -719,7 +939,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"CREATE INDEX CONCURRENTLY idx_payments_status ON payments (status);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"CREATE INDEX CONCURRENTLY idx_payments_status ON payments (status);\"",
+            "psql -d inventory -U postgres -c \"CREATE INDEX CONCURRENTLY idx_payments_status ON payments (status);\""
+          ]
         }
       ]
     },
@@ -732,7 +956,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"REINDEX INDEX CONCURRENTLY idx_payments_status;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"REINDEX INDEX CONCURRENTLY idx_payments_status;\"",
+            "psql -d inventory -U postgres -c \"REINDEX INDEX CONCURRENTLY idx_payments_status;\""
+          ]
         }
       ]
     },
@@ -745,7 +973,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"VACUUM (VERBOSE, ANALYZE) payments;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"VACUUM (VERBOSE, ANALYZE) payments;\"",
+            "psql -d inventory -U postgres -c \"VACUUM (VERBOSE, ANALYZE) payments;\""
+          ]
         }
       ]
     },
@@ -758,7 +990,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
+            "psql -d inventory -U postgres -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -771,7 +1007,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM payments WHERE state = 'queued';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM payments WHERE state = 'queued';\"",
+            "psql -d inventory -U postgres -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM payments WHERE state = 'queued';\""
+          ]
         }
       ]
     },
@@ -784,7 +1024,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
+            "psql -d inventory -U postgres -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -797,7 +1041,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
+            "psql -d inventory -U postgres -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\""
+          ]
         }
       ]
     },
@@ -810,7 +1058,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_inventory';\"",
           "hint_text": "Slot ayrintisi icin pg_replication_slots view'unu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_inventory';\"",
+            "psql -d postgres -U postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_inventory';\""
+          ]
         }
       ]
     },
@@ -823,7 +1075,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-inventory-1';\"",
           "hint_text": "Replication istemcisi durumu icin pg_stat_replication view'unu filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-inventory-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-inventory-1';\""
+          ]
         }
       ]
     },
@@ -836,7 +1092,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-inventory-1';\"",
           "hint_text": "WAL lag icin pg_wal_lsn_diff fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-inventory-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-inventory-1';\""
+          ]
         }
       ]
     },
@@ -849,7 +1109,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'inventory' AND state = 'idle in transaction' AND now() - xact_start > interval '20 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'inventory' AND state = 'idle in transaction' AND now() - xact_start > interval '20 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'inventory' AND state = 'idle in transaction' AND now() - xact_start > interval '20 minutes';\""
+          ]
         }
       ]
     },
@@ -862,7 +1126,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SHOW checkpoint_timeout;\"",
           "hint_text": "Sunucu ayari okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW checkpoint_timeout;\"",
+            "psql -d postgres -U postgres -c \"SHOW checkpoint_timeout;\""
+          ]
         }
       ]
     },
@@ -875,7 +1143,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d inventory -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('payments_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d inventory -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('payments_p');\"",
+            "psql -d inventory -U postgres -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('payments_p');\""
+          ]
         }
       ]
     },
@@ -888,7 +1160,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'reporting' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
           "hint_text": "Bloklayan pid zincirini gormek icin pg_blocking_pids kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'reporting' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'reporting' AND cardinality(pg_blocking_pids(pid)) > 0;\""
+          ]
         }
       ]
     },
@@ -901,7 +1177,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'reporting' AND state <> 'idle' AND now() - query_start > interval '30 minutes';\"",
           "hint_text": "Uzun kosan query icin pg_stat_activity ve query_start uzerinden zaman filtresi kur.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'reporting' AND state <> 'idle' AND now() - query_start > interval '30 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'reporting' AND state <> 'idle' AND now() - query_start > interval '30 minutes';\""
+          ]
         }
       ]
     },
@@ -914,7 +1194,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'reporting' AND pid <> pg_backend_pid();\"",
           "hint_text": "Kendi session'ini korumak icin pg_backend_pid filtresi ekle.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'reporting' AND pid <> pg_backend_pid();\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'reporting' AND pid <> pg_backend_pid();\""
+          ]
         }
       ]
     },
@@ -927,7 +1211,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'reporting' AND wait_event_type IS NOT NULL;\"",
           "hint_text": "Bekleme sebebini gormek icin wait_event_type ve wait_event kolonlarini kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'reporting' AND wait_event_type IS NOT NULL;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'reporting' AND wait_event_type IS NOT NULL;\""
+          ]
         }
       ]
     },
@@ -940,7 +1228,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"CREATE INDEX CONCURRENTLY idx_invoices_customer_id ON invoices (customer_id);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"CREATE INDEX CONCURRENTLY idx_invoices_customer_id ON invoices (customer_id);\"",
+            "psql -d reporting -U postgres -c \"CREATE INDEX CONCURRENTLY idx_invoices_customer_id ON invoices (customer_id);\""
+          ]
         }
       ]
     },
@@ -953,7 +1245,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"REINDEX INDEX CONCURRENTLY idx_invoices_customer_id;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"REINDEX INDEX CONCURRENTLY idx_invoices_customer_id;\"",
+            "psql -d reporting -U postgres -c \"REINDEX INDEX CONCURRENTLY idx_invoices_customer_id;\""
+          ]
         }
       ]
     },
@@ -966,7 +1262,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"VACUUM (VERBOSE, ANALYZE) invoices;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"VACUUM (VERBOSE, ANALYZE) invoices;\"",
+            "psql -d reporting -U postgres -c \"VACUUM (VERBOSE, ANALYZE) invoices;\""
+          ]
         }
       ]
     },
@@ -979,7 +1279,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
+            "psql -d reporting -U postgres -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -992,7 +1296,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM invoices WHERE kind = 'invoice';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM invoices WHERE kind = 'invoice';\"",
+            "psql -d reporting -U postgres -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM invoices WHERE kind = 'invoice';\""
+          ]
         }
       ]
     },
@@ -1005,7 +1313,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
+            "psql -d reporting -U postgres -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -1018,7 +1330,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
+            "psql -d reporting -U postgres -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\""
+          ]
         }
       ]
     },
@@ -1031,7 +1347,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_reporting';\"",
           "hint_text": "Slot ayrintisi icin pg_replication_slots view'unu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_reporting';\"",
+            "psql -d postgres -U postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_reporting';\""
+          ]
         }
       ]
     },
@@ -1044,7 +1364,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-reporting-1';\"",
           "hint_text": "Replication istemcisi durumu icin pg_stat_replication view'unu filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-reporting-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-reporting-1';\""
+          ]
         }
       ]
     },
@@ -1057,7 +1381,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-reporting-1';\"",
           "hint_text": "WAL lag icin pg_wal_lsn_diff fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-reporting-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-reporting-1';\""
+          ]
         }
       ]
     },
@@ -1070,7 +1398,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'reporting' AND state = 'idle in transaction' AND now() - xact_start > interval '30 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'reporting' AND state = 'idle in transaction' AND now() - xact_start > interval '30 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'reporting' AND state = 'idle in transaction' AND now() - xact_start > interval '30 minutes';\""
+          ]
         }
       ]
     },
@@ -1083,7 +1415,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SHOW checkpoint_completion_target;\"",
           "hint_text": "Sunucu ayari okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW checkpoint_completion_target;\"",
+            "psql -d postgres -U postgres -c \"SHOW checkpoint_completion_target;\""
+          ]
         }
       ]
     },
@@ -1096,7 +1432,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d reporting -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('invoices_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d reporting -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('invoices_p');\"",
+            "psql -d reporting -U postgres -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('invoices_p');\""
+          ]
         }
       ]
     },
@@ -1109,7 +1449,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'warehouse' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
           "hint_text": "Bloklayan pid zincirini gormek icin pg_blocking_pids kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'warehouse' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'warehouse' AND cardinality(pg_blocking_pids(pid)) > 0;\""
+          ]
         }
       ]
     },
@@ -1122,7 +1466,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'warehouse' AND state <> 'idle' AND now() - query_start > interval '45 minutes';\"",
           "hint_text": "Uzun kosan query icin pg_stat_activity ve query_start uzerinden zaman filtresi kur.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'warehouse' AND state <> 'idle' AND now() - query_start > interval '45 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'warehouse' AND state <> 'idle' AND now() - query_start > interval '45 minutes';\""
+          ]
         }
       ]
     },
@@ -1135,7 +1483,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'warehouse' AND pid <> pg_backend_pid();\"",
           "hint_text": "Kendi session'ini korumak icin pg_backend_pid filtresi ekle.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'warehouse' AND pid <> pg_backend_pid();\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'warehouse' AND pid <> pg_backend_pid();\""
+          ]
         }
       ]
     },
@@ -1148,7 +1500,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'warehouse' AND wait_event_type IS NOT NULL;\"",
           "hint_text": "Bekleme sebebini gormek icin wait_event_type ve wait_event kolonlarini kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'warehouse' AND wait_event_type IS NOT NULL;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'warehouse' AND wait_event_type IS NOT NULL;\""
+          ]
         }
       ]
     },
@@ -1161,7 +1517,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"CREATE INDEX CONCURRENTLY idx_shipments_event_time ON shipments (event_time);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"CREATE INDEX CONCURRENTLY idx_shipments_event_time ON shipments (event_time);\"",
+            "psql -d warehouse -U postgres -c \"CREATE INDEX CONCURRENTLY idx_shipments_event_time ON shipments (event_time);\""
+          ]
         }
       ]
     },
@@ -1174,7 +1534,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"REINDEX INDEX CONCURRENTLY idx_shipments_event_time;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"REINDEX INDEX CONCURRENTLY idx_shipments_event_time;\"",
+            "psql -d warehouse -U postgres -c \"REINDEX INDEX CONCURRENTLY idx_shipments_event_time;\""
+          ]
         }
       ]
     },
@@ -1187,7 +1551,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"VACUUM (VERBOSE, ANALYZE) shipments;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"VACUUM (VERBOSE, ANALYZE) shipments;\"",
+            "psql -d warehouse -U postgres -c \"VACUUM (VERBOSE, ANALYZE) shipments;\""
+          ]
         }
       ]
     },
@@ -1200,7 +1568,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
+            "psql -d warehouse -U postgres -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -1213,7 +1585,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM shipments WHERE source = 'api';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM shipments WHERE source = 'api';\"",
+            "psql -d warehouse -U postgres -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM shipments WHERE source = 'api';\""
+          ]
         }
       ]
     },
@@ -1226,7 +1602,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
+            "psql -d warehouse -U postgres -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -1239,7 +1619,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
+            "psql -d warehouse -U postgres -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\""
+          ]
         }
       ]
     },
@@ -1252,7 +1636,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_warehouse';\"",
           "hint_text": "Slot ayrintisi icin pg_replication_slots view'unu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_warehouse';\"",
+            "psql -d postgres -U postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_warehouse';\""
+          ]
         }
       ]
     },
@@ -1265,7 +1653,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-warehouse-1';\"",
           "hint_text": "Replication istemcisi durumu icin pg_stat_replication view'unu filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-warehouse-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-warehouse-1';\""
+          ]
         }
       ]
     },
@@ -1278,7 +1670,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-warehouse-1';\"",
           "hint_text": "WAL lag icin pg_wal_lsn_diff fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-warehouse-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-warehouse-1';\""
+          ]
         }
       ]
     },
@@ -1291,7 +1687,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'warehouse' AND state = 'idle in transaction' AND now() - xact_start > interval '45 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'warehouse' AND state = 'idle in transaction' AND now() - xact_start > interval '45 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'warehouse' AND state = 'idle in transaction' AND now() - xact_start > interval '45 minutes';\""
+          ]
         }
       ]
     },
@@ -1304,7 +1704,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SHOW max_worker_processes;\"",
           "hint_text": "Sunucu ayari okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW max_worker_processes;\"",
+            "psql -d postgres -U postgres -c \"SHOW max_worker_processes;\""
+          ]
         }
       ]
     },
@@ -1317,7 +1721,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d warehouse -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('shipments_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d warehouse -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('shipments_p');\"",
+            "psql -d warehouse -U postgres -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('shipments_p');\""
+          ]
         }
       ]
     },
@@ -1330,7 +1738,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'crm' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
           "hint_text": "Bloklayan pid zincirini gormek icin pg_blocking_pids kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'crm' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'crm' AND cardinality(pg_blocking_pids(pid)) > 0;\""
+          ]
         }
       ]
     },
@@ -1343,7 +1755,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'crm' AND state <> 'idle' AND now() - query_start > interval '60 minutes';\"",
           "hint_text": "Uzun kosan query icin pg_stat_activity ve query_start uzerinden zaman filtresi kur.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'crm' AND state <> 'idle' AND now() - query_start > interval '60 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'crm' AND state <> 'idle' AND now() - query_start > interval '60 minutes';\""
+          ]
         }
       ]
     },
@@ -1356,7 +1772,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'crm' AND pid <> pg_backend_pid();\"",
           "hint_text": "Kendi session'ini korumak icin pg_backend_pid filtresi ekle.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'crm' AND pid <> pg_backend_pid();\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'crm' AND pid <> pg_backend_pid();\""
+          ]
         }
       ]
     },
@@ -1369,7 +1789,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'crm' AND wait_event_type IS NOT NULL;\"",
           "hint_text": "Bekleme sebebini gormek icin wait_event_type ve wait_event kolonlarini kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'crm' AND wait_event_type IS NOT NULL;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'crm' AND wait_event_type IS NOT NULL;\""
+          ]
         }
       ]
     },
@@ -1382,7 +1806,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"CREATE INDEX CONCURRENTLY idx_audit_logs_session_id ON audit_logs (session_id);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"CREATE INDEX CONCURRENTLY idx_audit_logs_session_id ON audit_logs (session_id);\"",
+            "psql -d crm -U postgres -c \"CREATE INDEX CONCURRENTLY idx_audit_logs_session_id ON audit_logs (session_id);\""
+          ]
         }
       ]
     },
@@ -1395,7 +1823,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"REINDEX INDEX CONCURRENTLY idx_audit_logs_session_id;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"REINDEX INDEX CONCURRENTLY idx_audit_logs_session_id;\"",
+            "psql -d crm -U postgres -c \"REINDEX INDEX CONCURRENTLY idx_audit_logs_session_id;\""
+          ]
         }
       ]
     },
@@ -1408,7 +1840,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"VACUUM (VERBOSE, ANALYZE) audit_logs;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"VACUUM (VERBOSE, ANALYZE) audit_logs;\"",
+            "psql -d crm -U postgres -c \"VACUUM (VERBOSE, ANALYZE) audit_logs;\""
+          ]
         }
       ]
     },
@@ -1421,7 +1857,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
+            "psql -d crm -U postgres -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -1434,7 +1874,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM audit_logs WHERE channel = 'email';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM audit_logs WHERE channel = 'email';\"",
+            "psql -d crm -U postgres -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM audit_logs WHERE channel = 'email';\""
+          ]
         }
       ]
     },
@@ -1447,7 +1891,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
+            "psql -d crm -U postgres -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -1460,7 +1908,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
+            "psql -d crm -U postgres -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\""
+          ]
         }
       ]
     },
@@ -1473,7 +1925,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_crm';\"",
           "hint_text": "Slot ayrintisi icin pg_replication_slots view'unu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_crm';\"",
+            "psql -d postgres -U postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_crm';\""
+          ]
         }
       ]
     },
@@ -1486,7 +1942,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-crm-1';\"",
           "hint_text": "Replication istemcisi durumu icin pg_stat_replication view'unu filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-crm-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-crm-1';\""
+          ]
         }
       ]
     },
@@ -1499,7 +1959,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-crm-1';\"",
           "hint_text": "WAL lag icin pg_wal_lsn_diff fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-crm-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-crm-1';\""
+          ]
         }
       ]
     },
@@ -1512,7 +1976,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'crm' AND state = 'idle in transaction' AND now() - xact_start > interval '60 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'crm' AND state = 'idle in transaction' AND now() - xact_start > interval '60 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'crm' AND state = 'idle in transaction' AND now() - xact_start > interval '60 minutes';\""
+          ]
         }
       ]
     },
@@ -1525,7 +1993,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SHOW max_parallel_workers;\"",
           "hint_text": "Sunucu ayari okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW max_parallel_workers;\"",
+            "psql -d postgres -U postgres -c \"SHOW max_parallel_workers;\""
+          ]
         }
       ]
     },
@@ -1538,7 +2010,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d crm -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('audit_logs_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d crm -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('audit_logs_p');\"",
+            "psql -d crm -U postgres -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('audit_logs_p');\""
+          ]
         }
       ]
     },
@@ -1551,7 +2027,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'support' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
           "hint_text": "Bloklayan pid zincirini gormek icin pg_blocking_pids kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'support' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'support' AND cardinality(pg_blocking_pids(pid)) > 0;\""
+          ]
         }
       ]
     },
@@ -1564,7 +2044,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'support' AND state <> 'idle' AND now() - query_start > interval '90 minutes';\"",
           "hint_text": "Uzun kosan query icin pg_stat_activity ve query_start uzerinden zaman filtresi kur.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'support' AND state <> 'idle' AND now() - query_start > interval '90 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'support' AND state <> 'idle' AND now() - query_start > interval '90 minutes';\""
+          ]
         }
       ]
     },
@@ -1577,7 +2061,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'support' AND pid <> pg_backend_pid();\"",
           "hint_text": "Kendi session'ini korumak icin pg_backend_pid filtresi ekle.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'support' AND pid <> pg_backend_pid();\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'support' AND pid <> pg_backend_pid();\""
+          ]
         }
       ]
     },
@@ -1590,7 +2078,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'support' AND wait_event_type IS NOT NULL;\"",
           "hint_text": "Bekleme sebebini gormek icin wait_event_type ve wait_event kolonlarini kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'support' AND wait_event_type IS NOT NULL;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'support' AND wait_event_type IS NOT NULL;\""
+          ]
         }
       ]
     },
@@ -1603,7 +2095,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"CREATE INDEX CONCURRENTLY idx_events_queue_at ON events (queue_at);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"CREATE INDEX CONCURRENTLY idx_events_queue_at ON events (queue_at);\"",
+            "psql -d support -U postgres -c \"CREATE INDEX CONCURRENTLY idx_events_queue_at ON events (queue_at);\""
+          ]
         }
       ]
     },
@@ -1616,7 +2112,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"REINDEX INDEX CONCURRENTLY idx_events_queue_at;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"REINDEX INDEX CONCURRENTLY idx_events_queue_at;\"",
+            "psql -d support -U postgres -c \"REINDEX INDEX CONCURRENTLY idx_events_queue_at;\""
+          ]
         }
       ]
     },
@@ -1629,7 +2129,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"VACUUM (VERBOSE, ANALYZE) events;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"VACUUM (VERBOSE, ANALYZE) events;\"",
+            "psql -d support -U postgres -c \"VACUUM (VERBOSE, ANALYZE) events;\""
+          ]
         }
       ]
     },
@@ -1642,7 +2146,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
+            "psql -d support -U postgres -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -1655,7 +2163,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM events WHERE type = 'sync';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM events WHERE type = 'sync';\"",
+            "psql -d support -U postgres -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM events WHERE type = 'sync';\""
+          ]
         }
       ]
     },
@@ -1668,7 +2180,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
+            "psql -d support -U postgres -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -1681,7 +2197,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
+            "psql -d support -U postgres -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\""
+          ]
         }
       ]
     },
@@ -1694,7 +2214,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_support';\"",
           "hint_text": "Slot ayrintisi icin pg_replication_slots view'unu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_support';\"",
+            "psql -d postgres -U postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_support';\""
+          ]
         }
       ]
     },
@@ -1707,7 +2231,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-support-1';\"",
           "hint_text": "Replication istemcisi durumu icin pg_stat_replication view'unu filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-support-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-support-1';\""
+          ]
         }
       ]
     },
@@ -1720,7 +2248,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-support-1';\"",
           "hint_text": "WAL lag icin pg_wal_lsn_diff fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-support-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-support-1';\""
+          ]
         }
       ]
     },
@@ -1733,7 +2265,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'support' AND state = 'idle in transaction' AND now() - xact_start > interval '90 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'support' AND state = 'idle in transaction' AND now() - xact_start > interval '90 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'support' AND state = 'idle in transaction' AND now() - xact_start > interval '90 minutes';\""
+          ]
         }
       ]
     },
@@ -1746,7 +2282,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SHOW max_parallel_maintenance_workers;\"",
           "hint_text": "Sunucu ayari okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW max_parallel_maintenance_workers;\"",
+            "psql -d postgres -U postgres -c \"SHOW max_parallel_maintenance_workers;\""
+          ]
         }
       ]
     },
@@ -1759,7 +2299,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d support -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('events_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d support -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('events_p');\"",
+            "psql -d support -U postgres -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('events_p');\""
+          ]
         }
       ]
     },
@@ -1772,7 +2316,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'events' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
           "hint_text": "Bloklayan pid zincirini gormek icin pg_blocking_pids kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'events' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'events' AND cardinality(pg_blocking_pids(pid)) > 0;\""
+          ]
         }
       ]
     },
@@ -1785,7 +2333,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'events' AND state <> 'idle' AND now() - query_start > interval '120 minutes';\"",
           "hint_text": "Uzun kosan query icin pg_stat_activity ve query_start uzerinden zaman filtresi kur.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'events' AND state <> 'idle' AND now() - query_start > interval '120 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'events' AND state <> 'idle' AND now() - query_start > interval '120 minutes';\""
+          ]
         }
       ]
     },
@@ -1798,7 +2350,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'events' AND pid <> pg_backend_pid();\"",
           "hint_text": "Kendi session'ini korumak icin pg_backend_pid filtresi ekle.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'events' AND pid <> pg_backend_pid();\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'events' AND pid <> pg_backend_pid();\""
+          ]
         }
       ]
     },
@@ -1811,7 +2367,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'events' AND wait_event_type IS NOT NULL;\"",
           "hint_text": "Bekleme sebebini gormek icin wait_event_type ve wait_event kolonlarini kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'events' AND wait_event_type IS NOT NULL;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'events' AND wait_event_type IS NOT NULL;\""
+          ]
         }
       ]
     },
@@ -1824,7 +2384,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"CREATE INDEX CONCURRENTLY idx_job_runs_processed_at ON job_runs (processed_at);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"CREATE INDEX CONCURRENTLY idx_job_runs_processed_at ON job_runs (processed_at);\"",
+            "psql -d events -U postgres -c \"CREATE INDEX CONCURRENTLY idx_job_runs_processed_at ON job_runs (processed_at);\""
+          ]
         }
       ]
     },
@@ -1837,7 +2401,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"REINDEX INDEX CONCURRENTLY idx_job_runs_processed_at;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"REINDEX INDEX CONCURRENTLY idx_job_runs_processed_at;\"",
+            "psql -d events -U postgres -c \"REINDEX INDEX CONCURRENTLY idx_job_runs_processed_at;\""
+          ]
         }
       ]
     },
@@ -1850,7 +2418,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"VACUUM (VERBOSE, ANALYZE) job_runs;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"VACUUM (VERBOSE, ANALYZE) job_runs;\"",
+            "psql -d events -U postgres -c \"VACUUM (VERBOSE, ANALYZE) job_runs;\""
+          ]
         }
       ]
     },
@@ -1863,7 +2435,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
+            "psql -d events -U postgres -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -1876,7 +2452,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM job_runs WHERE region = 'eu-west-1';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM job_runs WHERE region = 'eu-west-1';\"",
+            "psql -d events -U postgres -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM job_runs WHERE region = 'eu-west-1';\""
+          ]
         }
       ]
     },
@@ -1889,7 +2469,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
+            "psql -d events -U postgres -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -1902,7 +2486,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
+            "psql -d events -U postgres -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\""
+          ]
         }
       ]
     },
@@ -1915,7 +2503,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_events';\"",
           "hint_text": "Slot ayrintisi icin pg_replication_slots view'unu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_events';\"",
+            "psql -d postgres -U postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_events';\""
+          ]
         }
       ]
     },
@@ -1928,7 +2520,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-events-1';\"",
           "hint_text": "Replication istemcisi durumu icin pg_stat_replication view'unu filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-events-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-events-1';\""
+          ]
         }
       ]
     },
@@ -1941,7 +2537,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-events-1';\"",
           "hint_text": "WAL lag icin pg_wal_lsn_diff fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-events-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-events-1';\""
+          ]
         }
       ]
     },
@@ -1954,7 +2554,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'events' AND state = 'idle in transaction' AND now() - xact_start > interval '120 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'events' AND state = 'idle in transaction' AND now() - xact_start > interval '120 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'events' AND state = 'idle in transaction' AND now() - xact_start > interval '120 minutes';\""
+          ]
         }
       ]
     },
@@ -1967,7 +2571,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SHOW autovacuum_naptime;\"",
           "hint_text": "Sunucu ayari okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW autovacuum_naptime;\"",
+            "psql -d postgres -U postgres -c \"SHOW autovacuum_naptime;\""
+          ]
         }
       ]
     },
@@ -1980,7 +2588,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d events -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('job_runs_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d events -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('job_runs_p');\"",
+            "psql -d events -U postgres -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('job_runs_p');\""
+          ]
         }
       ]
     },
@@ -1993,7 +2605,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'core' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
           "hint_text": "Bloklayan pid zincirini gormek icin pg_blocking_pids kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'core' AND cardinality(pg_blocking_pids(pid)) > 0;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, pg_blocking_pids(pid) FROM pg_stat_activity WHERE datname = 'core' AND cardinality(pg_blocking_pids(pid)) > 0;\""
+          ]
         }
       ]
     },
@@ -2006,7 +2622,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'core' AND state <> 'idle' AND now() - query_start > interval '180 minutes';\"",
           "hint_text": "Uzun kosan query icin pg_stat_activity ve query_start uzerinden zaman filtresi kur.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'core' AND state <> 'idle' AND now() - query_start > interval '180 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - query_start AS runtime, query FROM pg_stat_activity WHERE datname = 'core' AND state <> 'idle' AND now() - query_start > interval '180 minutes';\""
+          ]
         }
       ]
     },
@@ -2019,7 +2639,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'core' AND pid <> pg_backend_pid();\"",
           "hint_text": "Kendi session'ini korumak icin pg_backend_pid filtresi ekle.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'core' AND pid <> pg_backend_pid();\"",
+            "psql -d postgres -U postgres -c \"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'core' AND pid <> pg_backend_pid();\""
+          ]
         }
       ]
     },
@@ -2032,7 +2656,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'core' AND wait_event_type IS NOT NULL;\"",
           "hint_text": "Bekleme sebebini gormek icin wait_event_type ve wait_event kolonlarini kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'core' AND wait_event_type IS NOT NULL;\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = 'core' AND wait_event_type IS NOT NULL;\""
+          ]
         }
       ]
     },
@@ -2045,7 +2673,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"CREATE INDEX CONCURRENTLY idx_notifications_sent_at ON notifications (sent_at);\"",
           "hint_text": "Uretimde kesinti riskini azaltmak icin CREATE INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"CREATE INDEX CONCURRENTLY idx_notifications_sent_at ON notifications (sent_at);\"",
+            "psql -d core -U postgres -c \"CREATE INDEX CONCURRENTLY idx_notifications_sent_at ON notifications (sent_at);\""
+          ]
         }
       ]
     },
@@ -2058,7 +2690,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"REINDEX INDEX CONCURRENTLY idx_notifications_sent_at;\"",
           "hint_text": "Online reindex icin REINDEX INDEX CONCURRENTLY kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"REINDEX INDEX CONCURRENTLY idx_notifications_sent_at;\"",
+            "psql -d core -U postgres -c \"REINDEX INDEX CONCURRENTLY idx_notifications_sent_at;\""
+          ]
         }
       ]
     },
@@ -2071,7 +2707,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"VACUUM (VERBOSE, ANALYZE) notifications;\"",
           "hint_text": "Ayrintili bakim ciktisi icin VACUUM (VERBOSE, ANALYZE) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"VACUUM (VERBOSE, ANALYZE) notifications;\"",
+            "psql -d core -U postgres -c \"VACUUM (VERBOSE, ANALYZE) notifications;\""
+          ]
         }
       ]
     },
@@ -2084,7 +2724,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
           "hint_text": "Bloat ipucu icin pg_stat_user_tables uzerinden n_dead_tup siralamasi yap.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\"",
+            "psql -d core -U postgres -c \"SELECT relname, n_dead_tup FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -2097,7 +2741,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM notifications WHERE level = 'error';\"",
           "hint_text": "Gercek plan ve buffer kullanimini bir arada gormek icin EXPLAIN (ANALYZE, BUFFERS) kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM notifications WHERE level = 'error';\"",
+            "psql -d core -U postgres -c \"EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM notifications WHERE level = 'error';\""
+          ]
         }
       ]
     },
@@ -2110,7 +2758,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
           "hint_text": "Buyuk tablolar icin pg_statio_user_tables ve pg_total_relation_size kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\"",
+            "psql -d core -U postgres -c \"SELECT relname, pg_size_pretty(pg_total_relation_size(relid)) AS size FROM pg_catalog.pg_statio_user_tables ORDER BY pg_total_relation_size(relid) DESC LIMIT 10;\""
+          ]
         }
       ]
     },
@@ -2123,7 +2775,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
           "hint_text": "Gecersiz index kontrolu icin pg_index uzerinde indisvalid filtresi kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\"",
+            "psql -d core -U postgres -c \"SELECT indexrelid::regclass AS index_name FROM pg_index WHERE NOT indisvalid;\""
+          ]
         }
       ]
     },
@@ -2136,7 +2792,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_core';\"",
           "hint_text": "Slot ayrintisi icin pg_replication_slots view'unu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_core';\"",
+            "psql -d postgres -U postgres -c \"SELECT slot_name, active, restart_lsn FROM pg_replication_slots WHERE slot_name = 'slot_core';\""
+          ]
         }
       ]
     },
@@ -2149,7 +2809,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-core-1';\"",
           "hint_text": "Replication istemcisi durumu icin pg_stat_replication view'unu filtrele.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-core-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, state, sync_state FROM pg_stat_replication WHERE application_name = 'replica-core-1';\""
+          ]
         }
       ]
     },
@@ -2162,7 +2826,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-core-1';\"",
           "hint_text": "WAL lag icin pg_wal_lsn_diff fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-core-1';\"",
+            "psql -d postgres -U postgres -c \"SELECT application_name, pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag FROM pg_stat_replication WHERE application_name = 'replica-core-1';\""
+          ]
         }
       ]
     },
@@ -2175,7 +2843,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'core' AND state = 'idle in transaction' AND now() - xact_start > interval '180 minutes';\"",
           "hint_text": "Takili transaction'lari bulmak icin pg_stat_activity uzerinde state = 'idle in transaction' filtresi kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'core' AND state = 'idle in transaction' AND now() - xact_start > interval '180 minutes';\"",
+            "psql -d postgres -U postgres -c \"SELECT pid, now() - xact_start AS idle_tx_age, query FROM pg_stat_activity WHERE datname = 'core' AND state = 'idle in transaction' AND now() - xact_start > interval '180 minutes';\""
+          ]
         }
       ]
     },
@@ -2188,7 +2860,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d postgres -c \"SHOW track_io_timing;\"",
           "hint_text": "Sunucu ayari okumak icin SHOW kullan.",
-          "hint_partial": "psql -U postgres -d postgres -c ..."
+          "hint_partial": "psql -U postgres -d postgres -c ...",
+          "accepted_answers": [
+            "psql -U postgres -d postgres -c \"SHOW track_io_timing;\"",
+            "psql -d postgres -U postgres -c \"SHOW track_io_timing;\""
+          ]
         }
       ]
     },
@@ -2201,7 +2877,11 @@
           "prompt": "$ ",
           "answer": "psql -U postgres -d core -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('notifications_p');\"",
           "hint_text": "Partition hiyerarsisini gormek icin pg_partition_tree fonksiyonunu kullan.",
-          "hint_partial": "psql -U postgres -d ..."
+          "hint_partial": "psql -U postgres -d ...",
+          "accepted_answers": [
+            "psql -U postgres -d core -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('notifications_p');\"",
+            "psql -d core -U postgres -c \"SELECT relid::regclass, parentrelid::regclass, isleaf FROM pg_partition_tree('notifications_p');\""
+          ]
         }
       ]
     }

@@ -17,7 +17,11 @@
           "prompt": "$ ",
           "answer": "ps -eo pid,cmd,%cpu,%mem --sort=-%cpu | head -10",
           "hint_text": "CPU tüketimine göre process sıralaması için `ps -eo ... --sort=-%cpu` kullan.",
-          "hint_partial": "ps -eo pid,cmd,%cpu,%mem ..."
+          "hint_partial": "ps -eo pid,cmd,%cpu,%mem ...",
+          "accepted_answers": [
+            "ps -eo pid,cmd,%cpu,%mem --sort=-%cpu | head -10",
+            "ps -eo pid,cmd,%cpu,%mem --sort=-%cpu | head -n 10"
+          ]
         }
       ]
     },
@@ -114,7 +118,11 @@
           "prompt": "$ ",
           "answer": "ss -tan | awk 'NR>1 {print $5}' | sort | uniq -c | sort -nr | head -10",
           "hint_text": "Remote endpoint'leri saymak için `ss -tan` çıkışını besinci kolon üzerinden grupla.",
-          "hint_partial": "ss -tan | awk 'NR>1 {print $5}' ..."
+          "hint_partial": "ss -tan | awk 'NR>1 {print $5}' ...",
+          "accepted_answers": [
+            "ss -tan | awk 'NR>1 {print $5}' | sort | uniq -c | sort -nr | head -10",
+            "ss -tan | awk 'NR>1 {print $5}' | sort | uniq -c | sort -nr | head -n 10"
+          ]
         }
       ]
     },
@@ -127,7 +135,11 @@
           "prompt": "$ ",
           "answer": "watch -n 1 \"ps aux --sort=-%cpu | head -10\"",
           "hint_text": "`watch` ile komutu periyodik çalıştır.",
-          "hint_partial": "watch -n 1 ..."
+          "hint_partial": "watch -n 1 ...",
+          "accepted_answers": [
+            "watch -n 1 \"ps aux --sort=-%cpu | head -10\"",
+            "watch -n 1 \"ps aux --sort=-%cpu | head -n 10\""
+          ]
         }
       ]
     },
@@ -140,7 +152,11 @@
           "prompt": "$ ",
           "answer": "grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo",
           "hint_text": "Sadece kritik memory satırlarını görmek için `grep -E` kullan.",
-          "hint_partial": "grep -E 'MemAvailable|SwapTotal|SwapFree' ..."
+          "hint_partial": "grep -E 'MemAvailable|SwapTotal|SwapFree' ...",
+          "accepted_answers": [
+            "grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo",
+            "egrep 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo"
+          ]
         }
       ]
     },
@@ -289,6 +305,36 @@
           "hint_text": "Okunabilir tarih için `dmesg -T` çıktısında büyük/küçük harf duyarsız `oom` ara.",
           "hint_partial": "dmesg -T | ...",
           "explanation": "`dmesg -T` çekirdek mesajlarına gerçek tarih-saat ekler; bellek yetersizliğinden öldürülen süreçleri tespit etmeyi sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mmon-ms-01",
+      "type": "multi-step",
+      "scenario": "Sunucu alarmında önce `failed` durumuna düşen systemd servislerini listele, ardından son 30 dakikadaki `err` ve üstü günlük kayıtlarını sayfalama olmadan incele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "systemctl --failed",
+          "accepted_answers": [
+            "systemctl --failed",
+            "systemctl list-units --failed"
+          ],
+          "hint_text": "Başarısız unit'leri hızlıca görmek için `systemctl` komutunu `--failed` bayrağıyla kullan.",
+          "hint_partial": "systemctl --...",
+          "explanation": "İlk adımda hangi servisin çöktüğünü saptayarak log inceleme odağını belirler."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "journalctl --since \"30 min ago\" -p err --no-pager",
+          "accepted_answers": [
+            "journalctl --since \"30 min ago\" -p err --no-pager",
+            "journalctl --since '30 min ago' -p err --no-pager",
+            "journalctl -p err --since \"30 min ago\" --no-pager"
+          ],
+          "hint_text": "`--since \"30 min ago\"`, `-p err` ve `--no-pager` ile kritik günlükleri filtrele.",
+          "hint_partial": "journalctl --since \"30 min ago\" ...",
+          "explanation": "Son yarım saatteki hata kayıtlarını gürültüsüz biçimde dökerek kök nedeni hızla bulmanı sağlar."
         }
       ]
     }

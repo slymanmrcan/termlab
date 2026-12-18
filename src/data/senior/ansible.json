@@ -11,7 +11,11 @@
           "prompt": "$ ",
           "answer": "ansible-playbook site.yml -i inventory --syntax-check",
           "hint_text": "Syntax kontrolü için `--syntax-check` kullan.",
-          "hint_partial": "ansible-playbook ..."
+          "hint_partial": "ansible-playbook ...",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --syntax-check",
+            "ansible-playbook -i inventory site.yml --syntax-check"
+          ]
         }
       ]
     },
@@ -24,7 +28,11 @@
           "prompt": "$ ",
           "answer": "ansible-playbook site.yml -i inventory --start-at-task 'Deploy app'",
           "hint_text": "Belirli task'ten devam etmek için `--start-at-task` kullan.",
-          "hint_partial": "ansible-playbook ..."
+          "hint_partial": "ansible-playbook ...",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --start-at-task 'Deploy app'",
+            "ansible-playbook -i inventory site.yml --start-at-task 'Deploy app'"
+          ]
         }
       ]
     },
@@ -37,7 +45,11 @@
           "prompt": "$ ",
           "answer": "ansible-playbook site.yml -i inventory --limit 'web:&prod'",
           "hint_text": "Inventory pattern ile grup kesisimi al.",
-          "hint_partial": "ansible-playbook ..."
+          "hint_partial": "ansible-playbook ...",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --limit 'web:&prod'",
+            "ansible-playbook -i inventory site.yml --limit 'web:&prod'"
+          ]
         }
       ]
     },
@@ -63,7 +75,11 @@
           "prompt": "$ ",
           "answer": "ansible-galaxy role install -r requirements.yml",
           "hint_text": "Role install için `ansible-galaxy role install -r` kullan.",
-          "hint_partial": "ansible-galaxy ..."
+          "hint_partial": "ansible-galaxy ...",
+          "accepted_answers": [
+            "ansible-galaxy role install -r requirements.yml",
+            "ansible-galaxy install -r requirements.yml"
+          ]
         }
       ]
     },
@@ -102,7 +118,11 @@
           "prompt": "$ ",
           "answer": "ansible-playbook site.yml -i inventory -e env=prod",
           "hint_text": "Extra var için `-e key=value` kullan.",
-          "hint_partial": "ansible-playbook ..."
+          "hint_partial": "ansible-playbook ...",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory -e env=prod",
+            "ansible-playbook -i inventory site.yml -e env=prod"
+          ]
         }
       ]
     },
@@ -115,7 +135,11 @@
           "prompt": "$ ",
           "answer": "ansible-playbook site.yml -i inventory --forks 20",
           "hint_text": "Paralellik için `--forks` kullan.",
-          "hint_partial": "ansible-playbook ..."
+          "hint_partial": "ansible-playbook ...",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --forks 20",
+            "ansible-playbook -i inventory site.yml --forks 20"
+          ]
         }
       ]
     },
@@ -129,6 +153,292 @@
           "answer": "ansible-inventory -i inventory --graph",
           "hint_text": "Grup grafi için `ansible-inventory --graph` kullan.",
           "hint_partial": "ansible-inventory ..."
+        }
+      ]
+    },
+    {
+      "id": "sans-031",
+      "type": "single",
+      "scenario": "Kritik bir prod bakımında `site.yml` playbook'unu her task öncesinde manuel onay (`y/n/c`) isteyecek şekilde çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --step",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --step",
+            "ansible-playbook -i inventory site.yml --step"
+          ],
+          "hint_text": "Task bazlı etkileşimli onay modu için `--step` bayrağını kullan.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --st...",
+          "explanation": "`--step` yüksek riskli veritabanı veya ağ değişikliklerinde her görevi tek tek doğrulayarak kontrollü ilerlemeni sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sans-032",
+      "type": "single",
+      "scenario": "Otomasyon pipeline'ında vault parolasını `~/.vault_pass` dosyasından okuyarak `site.yml` playbook'unu çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --vault-password-file ~/.vault_pass",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --vault-password-file ~/.vault_pass",
+            "ansible-playbook site.yml -i inventory --vault-pass-file ~/.vault_pass",
+            "ansible-playbook -i inventory site.yml --vault-password-file ~/.vault_pass"
+          ],
+          "hint_text": "Etkileşimsiz vault çözümü için `--vault-password-file` bayrağına dosya yolunu ver.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --vault-...",
+          "explanation": "`--vault-password-file` CI/CD veya cron işlerinde parolayı izinleri kısıtlı (`chmod 600`) bir dosyadan veya harici secret betiğinden okur."
+        }
+      ]
+    },
+    {
+      "id": "sans-033",
+      "type": "single",
+      "scenario": "Önceki çalıştırmada hata alan sunucuların kaydedildiği `site.retry` dosyasını kullanarak `site.yml` playbook'unu yalnızca başarısız host'larda yeniden çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --limit @site.retry",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --limit @site.retry",
+            "ansible-playbook -i inventory site.yml --limit @site.retry"
+          ],
+          "hint_text": "Dosyadan host listesi okumak için `--limit` değerinin başına `@` öneki koy.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --limit @...",
+          "explanation": "`--limit @dosya` başarılı olmuş yüzlerce sunucuyu tekrar dolaşmadan yalnızca hata veren düğümleri hızla toparlamanı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sans-034",
+      "type": "single",
+      "scenario": "`site.yml` playbook'u ve dahil edilen roller içindeki tüm tanımlı tag'leri çalıştırmadan listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --list-tags",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --list-tags",
+            "ansible-playbook -i inventory site.yml --list-tags"
+          ],
+          "hint_text": "Kullanılabilir tüm tag'leri görmek için `--list-tags` seçeneğini kullan.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --list-ta...",
+          "explanation": "`--list-tags` `--tags` veya `--skip-tags` kullanmadan önce projedeki geçerli etiket adlarını hatasız biçimde doğrulamanı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sans-035",
+      "type": "single",
+      "scenario": "SSH bağlantı ve modül parametre hatalarını ayıklamak için `site.yml` playbook'unu üçüncü seviye ayrıntı (`-vvv`) ve dry-run (`--check`) modunda çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory -vvv --check",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory -vvv --check",
+            "ansible-playbook site.yml -i inventory --check -vvv",
+            "ansible-playbook -i inventory site.yml -vvv --check"
+          ],
+          "hint_text": "SSH ve modül çağrı izleri için `-vvv`, güvenli önizleme için `--check` kullan.",
+          "hint_partial": "ansible-playbook site.yml -i inventory -vvv ...",
+          "explanation": "`-vvv` tam SSH komut satırını, kullanılan anahtar dosyasını ve uzak sunucudaki modül dönüş yükünü göstererek erişim sorunlarını çözer."
+        }
+      ]
+    },
+    {
+      "id": "sans-036",
+      "type": "single",
+      "scenario": "`web01` sunucusu için tüm `group_vars` ve `host_vars` öncelik kuralları uygulandıktan sonra oluşan nihai değişkenleri denetle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-inventory -i inventory --host web01",
+          "accepted_answers": [
+            "ansible-inventory -i inventory --host web01",
+            "ansible-inventory --host web01 -i inventory"
+          ],
+          "hint_text": "Tek bir sunucunun çözümlenmiş değişkenlerini görmek için `ansible-inventory` ile `--host` kullan.",
+          "hint_partial": "ansible-inventory -i inventory --host ...",
+          "explanation": "Değişken önceliği (variable precedence) karmaşasında `--host` hedef sunucuya tam olarak hangi değerin gideceğini kesinleştirir."
+        }
+      ]
+    },
+    {
+      "id": "sans-037",
+      "type": "single",
+      "scenario": "`requirements.yml` içindeki Ansible koleksiyonlarını mevcut kurulumların üzerine zorla güncelleyerek yeniden kur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-galaxy collection install -r requirements.yml --force",
+          "accepted_answers": [
+            "ansible-galaxy collection install -r requirements.yml --force",
+            "ansible-galaxy collection install -r requirements.yml -f"
+          ],
+          "hint_text": "Koleksiyonları zorla yeniden yüklemek için `ansible-galaxy collection install` komutuna `--force` ekle.",
+          "hint_partial": "ansible-galaxy collection install -r ...",
+          "explanation": "Varsayılan kurulum kurulu koleksiyonları atlar; `--force` sürüm sabitleme güncellemelerinde koleksiyonların eksiksiz yenilenmesini sağlar."
+        }
+      ]
+    },
+    {
+      "id": "sans-038",
+      "type": "single",
+      "scenario": "Acil güvenlik yamasında `inventory` içindeki tüm Debian/Ubuntu sunucularında paket önbelleğini tazeleyerek `openssl` paketini en güncel sürüme çıkar.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible all -i inventory -b -m apt -a 'name=openssl state=latest update_cache=yes'",
+          "accepted_answers": [
+            "ansible all -i inventory -b -m apt -a 'name=openssl state=latest update_cache=yes'",
+            "ansible all -i inventory -b -m apt -a \"name=openssl state=latest update_cache=yes\""
+          ],
+          "hint_text": "Root yetkisi için `-b`, paket modülü için `-m apt` ve `state=latest update_cache=yes` argümanlarını kullan.",
+          "hint_partial": "ansible all -i inventory -b -m apt ...",
+          "explanation": "Kritik CVE yayınlandığında tek bir ad-hoc `apt` komutu tüm filoda paket önbelleğini güncelleyip yamayı paralel uygular."
+        }
+      ]
+    },
+    {
+      "id": "sans-039",
+      "type": "single",
+      "scenario": "Redis/JSON üzerinde önbelleğe alınmış eski fact verilerini temizleyerek `site.yml` playbook'unu taze sunucu bilgileriyle çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --flush-cache",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --flush-cache",
+            "ansible-playbook -i inventory site.yml --flush-cache"
+          ],
+          "hint_text": "Bayatlamış fact önbelleğini sıfırlamak için `--flush-cache` bayrağını ekle.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --flush-...",
+          "explanation": "Disk veya IP değişikliği sonrası fact cache bayat kalabilir; `--flush-cache` tüm hedef sunucuların fact'lerini yeniden toplar."
+        }
+      ]
+    },
+    {
+      "id": "sans-040",
+      "type": "single",
+      "scenario": "Repo içindeki şifreli `group_vars/prod.yml` dosyasına dokunmadan çözülmüş içeriğini `/tmp/prod.yml` yoluna yaz.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-vault decrypt group_vars/prod.yml --output=/tmp/prod.yml",
+          "accepted_answers": [
+            "ansible-vault decrypt group_vars/prod.yml --output=/tmp/prod.yml",
+            "ansible-vault decrypt --output=/tmp/prod.yml group_vars/prod.yml",
+            "ansible-vault decrypt group_vars/prod.yml --output /tmp/prod.yml"
+          ],
+          "hint_text": "Orijinal dosyayı şifreli bırakmak için `ansible-vault decrypt` komutuna `--output=` ekle.",
+          "hint_partial": "ansible-vault decrypt group_vars/prod.yml --out...",
+          "explanation": "`--output` parametresi çalışma dizinindeki şifreli dosyanın yanlışlıkla düz metin olarak git'e commit edilme riskini önler."
+        }
+      ]
+    },
+    {
+      "id": "sans-ms-01",
+      "type": "multi-step",
+      "scenario": "Prod ortamındaki `web` sunucularına güvenli dağıtım yap: önce yalnızca kesişen host'ları listele, sonra dry-run diff al, son adımda uygula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --limit 'web:&prod' --list-hosts",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --limit 'web:&prod' --list-hosts",
+            "ansible-playbook site.yml -i inventory --limit \"web:&prod\" --list-hosts",
+            "ansible-playbook -i inventory site.yml --limit 'web:&prod' --list-hosts"
+          ],
+          "hint_text": "Grup kesişimi için `--limit 'web:&prod'` ve önizleme için `--list-hosts` kullan.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --limit 'web:&prod' --list...",
+          "explanation": "Kesişim desenlerinde `--list-hosts` yanlış grup eşleşmesi nedeniyle tüm prod filosuna dokunmayı engeller."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --limit 'web:&prod' --check --diff",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --limit 'web:&prod' --check --diff",
+            "ansible-playbook site.yml -i inventory --limit \"web:&prod\" --check --diff",
+            "ansible-playbook site.yml -i inventory --limit 'web:&prod' --diff --check",
+            "ansible-playbook -i inventory site.yml --limit 'web:&prod' --check --diff"
+          ],
+          "hint_text": "Aynı `--limit` kapsamıyla `--check --diff` çalıştırarak değişimleri doğrula.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --limit 'web:&prod' --check ...",
+          "explanation": "Dry-run diff adımı gerçek uygulama öncesinde beklenen servis yeniden başlatmalarını ve konfig farklarını teyit eder."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --limit 'web:&prod'",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --limit 'web:&prod'",
+            "ansible-playbook site.yml -i inventory --limit \"web:&prod\"",
+            "ansible-playbook -i inventory site.yml --limit 'web:&prod'"
+          ],
+          "hint_text": "Doğrulama tamamlandığında aynı `--limit 'web:&prod'` kapsamıyla playbook'u uygula.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --limit 'web:&...",
+          "explanation": "Doğrulanmış host kesişimi üzerinde değişiklikler güvenle devreye alınır."
+        }
+      ]
+    },
+    {
+      "id": "sans-ms-02",
+      "type": "multi-step",
+      "scenario": "Önceki çalıştırmada hata alan `site.retry` host'larında yalnızca `deploy` tag'ini tekrar çalıştır, ardından `web` grubunda `nginx` servisinin açık olduğundan emin ol.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --limit @site.retry --tags deploy",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --limit @site.retry --tags deploy",
+            "ansible-playbook site.yml -i inventory --tags deploy --limit @site.retry",
+            "ansible-playbook -i inventory site.yml --limit @site.retry --tags deploy"
+          ],
+          "hint_text": "Retry dosyasını `--limit @site.retry` ile ver ve kapsamı `--tags deploy` ile daralt.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --limit @site.retry ...",
+          "explanation": "`--limit @site.retry` ile `--tags` birleşimi yalnızca başarısız düğümlerde ilgili deploy adımlarını hızla onarır."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ansible web -i inventory -b -m service -a 'name=nginx state=started'",
+          "accepted_answers": [
+            "ansible web -i inventory -b -m service -a 'name=nginx state=started'",
+            "ansible web -i inventory -b -m service -a \"name=nginx state=started\""
+          ],
+          "hint_text": "Root yetkisi (`-b`) ve `service` modülüyle `nginx` durumunun `started` olmasını sağla.",
+          "hint_partial": "ansible web -i inventory -b -m service ...",
+          "explanation": "Idempotent `state=started` çalışan sunuculara dokunmadan yalnızca kapalı kalmış `nginx` örneklerini ayağa kaldırır."
+        }
+      ]
+    },
+    {
+      "id": "sans-ms-03",
+      "type": "multi-step",
+      "scenario": "Personel değişikliği sonrası `group_vars/prod.yml` vault parolasını döndür (rekey), ardından yeni `~/.vault_pass` dosyasıyla `site.yml` dry-run doğrulaması yap.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ansible-vault rekey group_vars/prod.yml",
+          "accepted_answers": [
+            "ansible-vault rekey group_vars/prod.yml"
+          ],
+          "hint_text": "Şifreli dosyanın parolasını değiştirmek için `ansible-vault rekey` kullan.",
+          "hint_partial": "ansible-vault rekey ...",
+          "explanation": "`rekey` dosya içeriğini çözüp düz metin bırakmadan yeni vault parolasıyla doğrudan yeniden şifreler."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ansible-playbook site.yml -i inventory --vault-password-file ~/.vault_pass --check",
+          "accepted_answers": [
+            "ansible-playbook site.yml -i inventory --vault-password-file ~/.vault_pass --check",
+            "ansible-playbook site.yml -i inventory --check --vault-password-file ~/.vault_pass",
+            "ansible-playbook -i inventory site.yml --vault-password-file ~/.vault_pass --check"
+          ],
+          "hint_text": "Yeni parola dosyasını `--vault-password-file ~/.vault_pass` ile verip `--check` çalıştır.",
+          "hint_partial": "ansible-playbook site.yml -i inventory --vault-password-file ...",
+          "explanation": "Rotasyon sonrası dry-run çalıştırması yeni parola dosyasının tüm vault sırlarını sorunsuz çözdüğünü kanıtlar."
         }
       ]
     }

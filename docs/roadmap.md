@@ -21,8 +21,8 @@ Kullanıcı *"devam et"*, *"sıradakini yap"* veya *"iyileştirelim"* dediğinde
 
 ## Sıradaki Adım (Next Up)
 
-- **Aktif Görev:** `M4.2` — Zayıf DevOps/IaC base konularını güçlendir (Mid & Senior)
-- **Durum:** Devam ediyor (`13 / 16` görev tamamlandı)
+- **Aktif Görev:** Tüm planlanan görevler tamamlandı (`M1.1` – `M4.4`)
+- **Durum:** Tamamlandı (`16 / 16` görev tamamlandı)
 
 ---
 
@@ -140,15 +140,15 @@ Kullanıcı *"devam et"*, *"sıradakini yap"* veya *"iyileştirelim"* dediğinde
   - **Amaç:** `scripting`, `security`, `shell`, `storage`, `packages`, `monitoring` konularında Mid/Senior base soru sayısını ve gerçekçiliğini artır (hedef: seviye başı min. 18–20 kaliteli soru + `accepted_answers`).
   - **DoD:** Her eklenen soruda doğal Türkçe, net `hint_text`, gerektiğinde `accepted_answers` ve `explanation` bulunur.
 
-- [ ] **`M4.2` — Zayıf DevOps/IaC base konularını güçlendir (Mid & Senior)**
+- [x] **`M4.2` — Zayıf DevOps/IaC base konularını güçlendir (Mid & Senior)**
   - **Amaç:** `git`, `docker`, `docker-compose`, `kubernetes`, `terraform`, `ansible`, `postgres`, `ssh` konularında Mid/Senior base soru çeşitliliğini artır (10'ar soruluk sığ havuzu 20+ gerçek senaryoya çıkar).
   - **DoD:** Duplicate yok, gerçek üretim senaryoları kapsanıyor, tüm testler geçer.
 
-- [ ] **`M4.3` — Çok adımlı (`multi-step`) iş akışları ve `accepted_answers` paketi**
+- [x] **`M4.3` — Çok adımlı (`multi-step`) iş akışları ve `accepted_answers` paketi**
   - **Amaç:** Özellikle 0 multi-step olan `ansible`, `packages`, `helm`, `ssh` ve düşük oranlı ana konulara gerçekçi 2–3 adımlı iş akışı soruları ekle; yaygın komutlarda `accepted_answers` kapsamını büyüt.
   - **DoD:** Multi-step olmayan ana konu kalmaz, tüm testler geçer.
 
-- [ ] **`M4.4` — Veri kalite denetim scripti ve dokümantasyon güncelliği**
+- [x] **`M4.4` — Veri kalite denetim scripti ve dokümantasyon güncelliği**
   - **Amaç:** Veri çeşitliliğini ve kalite metriklerini tek komutla (`npm run audit:data`) ölçebilir hale getir, `README.md` içindeki eski sayıları (25 konu → 26 konu, güncel içerik sayıları) güncelle.
   - **DoD:** `npm run audit:data`, `npm test`, `npm run lint`, `npm run build` sorunsuz çalışır.
 
@@ -172,3 +172,6 @@ Kullanıcı *"devam et"*, *"sıradakini yap"* veya *"iyileştirelim"* dediğinde
 | 2026-12-19 | `M3.2` | 65 veri dosyasında 3.055 sorudaki 18 mekanik şablon ön eki (çift yığılmış olanlar dahil) temizlendi; belirsiz kalan expanded senaryolar hedef parametrelerle netleştirildi, `proc-exp-137` (`python33`) düzeltildi ve regresyon testi eklendi (75 test geçti). | Tamamlandı |
 | 2026-12-19 | `M3.3` | 66 base veri dosyasında 1.310+ sorunun 2.571 `scenario`/`hint_text` alanında ASCII Türkçe kelimeler komut/argümanlara dokunulmadan temiz Türkçe karakterlerle güncellendi (75 test geçti). Faz 3 tamamlandı. | Tamamlandı |
 | 2026-12-19 | `M4.1` | `scripting`, `security`, `shell`, `storage`, `packages`, `monitoring` konularında Mid (+55) ve Senior (+51) toplam **106** yeni base soru (`accepted_answers` + `explanation` + doğal Türkçe) eklendi; tüm 12 dosya 18+ base soruya ulaştı (75 test geçti). | Tamamlandı |
+| 2026-12-19 | `M4.2` | `git`, `docker` (`containers`), `docker-compose`, `kubernetes`, `terraform`, `ansible`, `postgres`, `ssh` konularında Mid (+81) ve Senior (+80) toplam **161** yeni base soru (`accepted_answers` + `explanation` + doğal Türkçe) eklendi; tüm 16 dosya 20 base soruya ulaştı (75 test geçti). | Tamamlandı |
+| 2026-12-19 | `M4.3` | 0 multi-step olan `ansible`, `helm`, `package`, `ssh` dahil 12 konuya **40** yeni 2–3 adımlı iş akışı eklendi (tüm 26 konuda min. 5 multi-step); 99 veri dosyasında **1.541** adıma semantik `accepted_answers` eklendi (%2,1 → %28,5) ve 26/26 kapsam regresyon testi eklendi (76 test geçti). | Tamamlandı |
+| 2026-12-19 | `M4.4` | `scripts/audit-data.mjs` (`npm run audit:data` + `--json`) ile tek komutluk veri kalite/çeşitlilik denetimi eklendi (9 kalite kapısı PASS); `README.md` güncel 26 konu, 6.621 soru, 21 ders, 140 rehber, 100 flashcard ve 26 senaryo metrikleriyle yenilendi. Faz 4 ve tüm yol haritası tamamlandı. | Tamamlandı |

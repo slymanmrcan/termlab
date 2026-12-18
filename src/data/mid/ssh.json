@@ -63,7 +63,11 @@
           "prompt": "$ ",
           "answer": "ssh-keygen -lf ~/.ssh/id_ed25519.pub",
           "hint_text": "`ssh-keygen -lf` fingerprint gösterir.",
-          "hint_partial": "ssh-keygen -lf ..."
+          "hint_partial": "ssh-keygen -lf ...",
+          "accepted_answers": [
+            "ssh-keygen -lf ~/.ssh/id_ed25519.pub",
+            "ssh-keygen -l -f ~/.ssh/id_ed25519.pub"
+          ]
         }
       ]
     },
@@ -129,6 +133,279 @@
           "answer": "scp -C user@10.0.0.5:/var/log/syslog .",
           "hint_text": "Sıkıştırma için `scp -C` kullan.",
           "hint_partial": "scp -C ..."
+        }
+      ]
+    },
+    {
+      "id": "mssh-031",
+      "type": "single",
+      "scenario": "`ops@prod` etiketiyle `~/.ssh/prod_ed25519` yolunda yeni bir Ed25519 SSH anahtar çifti oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh-keygen -t ed25519 -C \"ops@prod\" -f ~/.ssh/prod_ed25519",
+          "accepted_answers": [
+            "ssh-keygen -t ed25519 -C \"ops@prod\" -f ~/.ssh/prod_ed25519",
+            "ssh-keygen -t ed25519 -C 'ops@prod' -f ~/.ssh/prod_ed25519",
+            "ssh-keygen -t ed25519 -f ~/.ssh/prod_ed25519 -C \"ops@prod\""
+          ],
+          "hint_text": "Anahtar türü `-t ed25519`, yorum `-C \"ops@prod\"` ve hedef dosya `-f ~/.ssh/prod_ed25519` ile `ssh-keygen` kullan.",
+          "hint_partial": "ssh-keygen -t ed25519 -C ...",
+          "explanation": "Her ortam için ayrı isimlendirilmiş Ed25519 anahtarı kullanmak hem güvenliği artırır hem de anahtar rotasyonunu kolaylaştırır."
+        }
+      ]
+    },
+    {
+      "id": "mssh-032",
+      "type": "single",
+      "scenario": "Özellikle `~/.ssh/prod_ed25519.pub` açık anahtarını `user@10.0.0.5` sunucusunun `authorized_keys` dosyasına ekle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh-copy-id -i ~/.ssh/prod_ed25519.pub user@10.0.0.5",
+          "accepted_answers": [
+            "ssh-copy-id -i ~/.ssh/prod_ed25519.pub user@10.0.0.5"
+          ],
+          "hint_text": "Belirli bir `.pub` dosyasını kurmak için `ssh-copy-id` komutuna `-i` ile dosya yolunu ver.",
+          "hint_partial": "ssh-copy-id -i ...",
+          "explanation": "`ssh-copy-id -i` yalnızca seçili açık anahtarı uzak `~/.ssh/authorized_keys` içine doğru dosya izinleriyle (`700`/`600`) ekler."
+        }
+      ]
+    },
+    {
+      "id": "mssh-033",
+      "type": "single",
+      "scenario": "`.pub` dosyası silinmiş olsa da `~/.ssh/id_ed25519` özel anahtarından eşleşen açık (public) anahtar satırını yeniden üret.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh-keygen -y -f ~/.ssh/id_ed25519",
+          "accepted_answers": [
+            "ssh-keygen -y -f ~/.ssh/id_ed25519",
+            "ssh-keygen -yf ~/.ssh/id_ed25519"
+          ],
+          "hint_text": "Private anahtardan OpenSSH public key yazdırmak için `ssh-keygen -y -f` kullan.",
+          "hint_partial": "ssh-keygen -y ...",
+          "explanation": "Açık anahtar her zaman özel anahtardan türetilebilir; `ssh-keygen -y` eksik `.pub` dosyasını saniyeler içinde kurtarır."
+        }
+      ]
+    },
+    {
+      "id": "mssh-034",
+      "type": "single",
+      "scenario": "Anahtar çiftini yeniden dağıtmaya gerek kalmadan `~/.ssh/id_ed25519` özel anahtarının passphrase parolasını değiştir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh-keygen -p -f ~/.ssh/id_ed25519",
+          "accepted_answers": [
+            "ssh-keygen -p -f ~/.ssh/id_ed25519",
+            "ssh-keygen -pf ~/.ssh/id_ed25519"
+          ],
+          "hint_text": "Mevcut anahtarın parolasını güncellemek için `ssh-keygen -p -f` kullan.",
+          "hint_partial": "ssh-keygen -p ...",
+          "explanation": "`ssh-keygen -p` yalnızca özel anahtarın yerel şifreleme parolasını yeniler; sunuculardaki `.pub` kayıtları bozulmadan çalışmaya devam eder."
+        }
+      ]
+    },
+    {
+      "id": "mssh-035",
+      "type": "single",
+      "scenario": "Uzak sunucuda etkileşimli shell açmadan yalnızca yerel `6379` portunu `bastion` üzerinden `redis.internal:6379` hedefine yönlendir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh -N -L 6379:redis.internal:6379 user@bastion",
+          "accepted_answers": [
+            "ssh -N -L 6379:redis.internal:6379 user@bastion",
+            "ssh -NL 6379:redis.internal:6379 user@bastion",
+            "ssh -L 6379:redis.internal:6379 -N user@bastion"
+          ],
+          "hint_text": "Uzak komut çalıştırmayı kapatan `-N` bayrağını yerel port yönlendirme (`-L`) ile birlikte kullan.",
+          "hint_partial": "ssh -N -L 6379:...",
+          "explanation": "`-N` yalnızca tünel açmak istendiğinde uzak shell oturumu başlatmaz; özellikle sadece tünel yetkisi olan kısıtlı bastion hesaplarında gereklidir."
+        }
+      ]
+    },
+    {
+      "id": "mssh-036",
+      "type": "single",
+      "scenario": "Ağ güvenlik duvarının boşta kalan bağlantıyı kesmesini önlemek için 60 saniyede bir keepalive paketi göndererek `user@10.0.0.5` sunucusuna bağlan.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh -o ServerAliveInterval=60 user@10.0.0.5",
+          "accepted_answers": [
+            "ssh -o ServerAliveInterval=60 user@10.0.0.5"
+          ],
+          "hint_text": "İstemci keepalive aralığını `-o ServerAliveInterval=60` seçeneğiyle tanımla.",
+          "hint_partial": "ssh -o ServerAliveInterval=...",
+          "explanation": "`ServerAliveInterval=60` her dakika şifreli canlılık paketi göndererek NAT/firewall idle timeout yüzünden donan SSH oturumlarını engeller."
+        }
+      ]
+    },
+    {
+      "id": "mssh-037",
+      "type": "single",
+      "scenario": "Özel anahtarını sunucuya kopyalamadan bastion üzerinden iç ağdaki makinelere geçebilmek için SSH agent forwarding etkinleştirerek `user@bastion` bağlantısı aç.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh -A user@bastion",
+          "accepted_answers": [
+            "ssh -A user@bastion",
+            "ssh -o ForwardAgent=yes user@bastion"
+          ],
+          "hint_text": "Yerel `ssh-agent` soketini uzak oturuma yönlendirmek için `-A` bayrağını kullan.",
+          "hint_partial": "ssh -A ...",
+          "explanation": "`-A` yalnızca güvenilir bastion sunucularında kullanılmalıdır; private key dosyası uzak sunucuya yazılmadan kimlik doğrulama imzası yerelden yapılır."
+        }
+      ]
+    },
+    {
+      "id": "mssh-038",
+      "type": "single",
+      "scenario": "`user@10.0.0.5` sunucusunda uzaktan `sudo journalctl -u nginx -f` komutunu çalıştırırken parola istemi ve canlı çıkışın düzgün çalışması için zorunlu pseudo-terminal (PTY) ayır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh -t user@10.0.0.5 \"sudo journalctl -u nginx -f\"",
+          "accepted_answers": [
+            "ssh -t user@10.0.0.5 \"sudo journalctl -u nginx -f\"",
+            "ssh -t user@10.0.0.5 'sudo journalctl -u nginx -f'"
+          ],
+          "hint_text": "Uzak komut verirken etkileşimli TTY tahsis etmek için `-t` bayrağını ekle.",
+          "hint_partial": "ssh -t user@10.0.0.5 ...",
+          "explanation": "SSH tek komut çalıştırırken varsayılan olarak TTY açmaz; `-t` bayrağı `sudo` parola girişini ve `Ctrl+C` sinyallerinin uzak sürece ulaşmasını sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mssh-039",
+      "type": "single",
+      "scenario": "Varsayılan `~/.ssh/config` yerine proje dizinindeki `./ssh_prod_config` yapılandırma dosyasını kullanarak `app-web` hedefine bağlan.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh -F ./ssh_prod_config app-web",
+          "accepted_answers": [
+            "ssh -F ./ssh_prod_config app-web",
+            "ssh -F ssh_prod_config app-web"
+          ],
+          "hint_text": "Alternatif SSH config dosyası belirtmek için `-F` bayrağını kullan.",
+          "hint_partial": "ssh -F ...",
+          "explanation": "`-F` takım içi paylaşılan veya ortama özel SSH yapılandırma dosyalarını kişisel `~/.ssh/config` dosyanı bozmadan kullanmanı sağlar."
+        }
+      ]
+    },
+    {
+      "id": "mssh-040",
+      "type": "single",
+      "scenario": "`10.0.0.5` sunucusunun `~/.ssh/known_hosts` dosyasında kayıtlı (hash'li olsa bile) olup olmadığını sorgula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh-keygen -F 10.0.0.5",
+          "accepted_answers": [
+            "ssh-keygen -F 10.0.0.5"
+          ],
+          "hint_text": "`known_hosts` içinde host araması yapmak için `ssh-keygen -F` kullan.",
+          "hint_partial": "ssh-keygen -F ...",
+          "explanation": "Hashlenmiş `known_hosts` kayıtları `grep` ile bulunamaz; `ssh-keygen -F` hash eşleşmesi yaparak ilgili kaydı ve satır numarasını çıkarır."
+        }
+      ]
+    },
+    {
+      "id": "mssh-ms-01",
+      "type": "multi-step",
+      "scenario": "Yeni bir deploy anahtarı devreye al: `~/.ssh/deploy_ed25519` anahtarını üret, `deploy@10.0.0.5` sunucusuna kopyala ve parola sormadan (`BatchMode=yes`) bağlantıyı doğrula.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh-keygen -t ed25519 -f ~/.ssh/deploy_ed25519",
+          "accepted_answers": [
+            "ssh-keygen -t ed25519 -f ~/.ssh/deploy_ed25519"
+          ],
+          "hint_text": "Ed25519 anahtarını hedef dosya yolu (`-f`) ile oluştur.",
+          "hint_partial": "ssh-keygen -t ed25519 -f ...",
+          "explanation": "Göreve özel anahtar üretmek, gerektiğinde diğer erişimleri etkilemeden tek bir anahtarı iptal etmeni sağlar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ssh-copy-id -i ~/.ssh/deploy_ed25519.pub deploy@10.0.0.5",
+          "accepted_answers": [
+            "ssh-copy-id -i ~/.ssh/deploy_ed25519.pub deploy@10.0.0.5"
+          ],
+          "hint_text": "Yeni `.pub` dosyasını uzak sunucuya kurmak için `ssh-copy-id -i` kullan.",
+          "hint_partial": "ssh-copy-id -i ~/.ssh/deploy...",
+          "explanation": "`ssh-copy-id` açık anahtarı doğru dosya izinleriyle uzak `authorized_keys` dosyasına ekler."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ssh -i ~/.ssh/deploy_ed25519 -o BatchMode=yes deploy@10.0.0.5 exit",
+          "accepted_answers": [
+            "ssh -i ~/.ssh/deploy_ed25519 -o BatchMode=yes deploy@10.0.0.5 exit",
+            "ssh -o BatchMode=yes -i ~/.ssh/deploy_ed25519 deploy@10.0.0.5 exit"
+          ],
+          "hint_text": "Parolasız otomasyon doğrulaması için `-i` ve `-o BatchMode=yes` ile `exit` çalıştır.",
+          "hint_partial": "ssh -i ~/.ssh/deploy_ed25519 -o BatchMode=yes ...",
+          "explanation": "`BatchMode=yes` anahtar çalışmıyorsa parola istemine düşmeden hemen hata koduyla çıkarak CI/CD testini kesinleştirir."
+        }
+      ]
+    },
+    {
+      "id": "mssh-ms-02",
+      "type": "multi-step",
+      "scenario": "Yeniden kurulan `10.0.0.5` sunucusunda `REMOTE HOST IDENTIFICATION HAS CHANGED` uyarısı alıyorsun: önce eski host kaydını temizle, sonra yeni anahtarı hash'li olarak `known_hosts` dosyasına ekle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh-keygen -R 10.0.0.5",
+          "accepted_answers": [
+            "ssh-keygen -R 10.0.0.5"
+          ],
+          "hint_text": "Eski sunucu parmak izini `known_hosts` içinden silmek için `ssh-keygen -R` kullan.",
+          "hint_partial": "ssh-keygen -R ...",
+          "explanation": "`ssh-keygen -R` dosyayı elle düzenlemeden yalnızca ilgili IP/hostname kaydını güvenli biçimde kaldırır."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ssh-keyscan -H 10.0.0.5 >> ~/.ssh/known_hosts",
+          "accepted_answers": [
+            "ssh-keyscan -H 10.0.0.5 >> ~/.ssh/known_hosts"
+          ],
+          "hint_text": "Yeni host anahtarını hash'li almak için `ssh-keyscan -H` çıktısını `~/.ssh/known_hosts` sonuna ekle.",
+          "hint_partial": "ssh-keyscan -H 10.0.0.5 ...",
+          "explanation": "`ssh-keyscan -H` yeni host anahtarını hostname'i gizleyerek hash'li biçimde kaydeder."
+        }
+      ]
+    },
+    {
+      "id": "mssh-ms-03",
+      "type": "multi-step",
+      "scenario": "Veritabanına tünel açmadan önce `app` SSH alias'ının çözümlenen efektif ayarlarını kontrol et, ardından kabuk açmadan yerel `5432` portunu `db.internal:5432` hedefine yönlendir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "ssh -G app",
+          "accepted_answers": [
+            "ssh -G app"
+          ],
+          "hint_text": "`~/.ssh/config` içinde `app` için geçerli olan tüm ayarları yazdırmak için `ssh -G` kullan.",
+          "hint_partial": "ssh -G ...",
+          "explanation": "`ssh -G` bağlantı kurmadan hangi `HostName`, `User`, `Port` ve `IdentityFile` değerlerinin seçileceğini gösterir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "ssh -N -L 5432:db.internal:5432 app",
+          "accepted_answers": [
+            "ssh -N -L 5432:db.internal:5432 app",
+            "ssh -NL 5432:db.internal:5432 app",
+            "ssh -L 5432:db.internal:5432 -N app"
+          ],
+          "hint_text": "Shell açmadan port yönlendirme için `-N` ve `-L 5432:db.internal:5432` kullan.",
+          "hint_partial": "ssh -N -L 5432:...",
+          "explanation": "`-N` uzak oturum açmadan yalnızca şifreli yerel port yönlendirme tünelini ayakta tutar."
         }
       ]
     }

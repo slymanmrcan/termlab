@@ -24,7 +24,11 @@
           "prompt": "$ ",
           "answer": "git branch -vv",
           "hint_text": "Branch'lerin hangi remote'u takip ettiğini `-vv` ile gör.",
-          "hint_partial": "git branch ..."
+          "hint_partial": "git branch ...",
+          "accepted_answers": [
+            "git branch -vv",
+            "git branch -v -v"
+          ]
         }
       ]
     },
@@ -37,7 +41,11 @@
           "prompt": "$ ",
           "answer": "git log --oneline --graph --decorate --all",
           "hint_text": "Akisin durumunu denetlemek için graph görünümü kullan.",
-          "hint_partial": "git log ..."
+          "hint_partial": "git log ...",
+          "accepted_answers": [
+            "git log --oneline --graph --decorate --all",
+            "git log --pretty=oneline --abbrev-commit --graph --decorate --all"
+          ]
         }
       ]
     },
@@ -135,6 +143,33 @@
           "answer": "git push origin --tags",
           "hint_text": "Tag'leri remote'a göndermek için toplu tag push kullan.",
           "hint_partial": "git push origin ..."
+        }
+      ]
+    },
+    {
+      "id": "sgf-ms-01",
+      "type": "multi-step",
+      "scenario": "Üretimde ödeme hatası çıktı: `payment-retry` adında hotfix dalını başlat, düzeltme commit'lendikten sonra hotfix'i bitirerek hem `main` hem `develop` dallarına birleştir.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "git flow hotfix start payment-retry",
+          "accepted_answers": [
+            "git flow hotfix start payment-retry"
+          ],
+          "hint_text": "`main` üzerinden acil düzeltme dalı açmak için `git flow hotfix start` kullan.",
+          "hint_partial": "git flow hotfix start ...",
+          "explanation": "`hotfix start` test edilmemiş `develop` değişikliklerini almadan doğrudan üretim (`main`) üzerinden temiz bir düzeltme dalı açar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "git flow hotfix finish payment-retry",
+          "accepted_answers": [
+            "git flow hotfix finish payment-retry"
+          ],
+          "hint_text": "Hotfix'i kapatıp etiketlemek ve iki ana dala geri birleştirmek için `git flow hotfix finish` kullan.",
+          "hint_partial": "git flow hotfix finish ...",
+          "explanation": "`hotfix finish` düzeltmeyi hem `main`'e hem `develop`'a merge edip sürüm etiketi oluşturur ve geçici hotfix dalını temizler."
         }
       ]
     }

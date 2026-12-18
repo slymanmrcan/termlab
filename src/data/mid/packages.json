@@ -286,6 +286,106 @@
           "explanation": "`dpkg -l` paket durumunu (`ii` kurulu, `rc` config kalmış) ve tam sürüm numarasını gösterir."
         }
       ]
+    },
+    {
+      "id": "mpkg-ms-01",
+      "type": "multi-step",
+      "scenario": "Ubuntu sunucusunda önce paket listesini güncelle, sonra `jq` aracını onay istemeden kur ve son olarak kurulu sürüm/depo politikasını kontrol et.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sudo apt update",
+          "accepted_answers": [
+            "sudo apt update",
+            "sudo apt-get update"
+          ],
+          "hint_text": "Paket kaynak indeksini tazelemek için `sudo` ile `apt` güncelleme (`update`) alt komutunu çalıştır.",
+          "hint_partial": "sudo apt up...",
+          "explanation": "Kurulum öncesi `apt update` en güncel paket sürümlerini ve güvenlik yamalarını içeren depo metadata'sını indirir."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "sudo apt install -y jq",
+          "accepted_answers": [
+            "sudo apt install -y jq",
+            "sudo apt-get install -y jq",
+            "sudo apt -y install jq"
+          ],
+          "hint_text": "Etkileşimsiz kurulum için `-y` bayrağıyla `sudo apt install` kullan.",
+          "hint_partial": "sudo apt install -y ...",
+          "explanation": "`-y` otomasyon ve hızlı sunucu kurulumlarında onay istemini atlayarak kurulumu tamamlar."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "apt-cache policy jq",
+          "accepted_answers": [
+            "apt-cache policy jq",
+            "apt policy jq"
+          ],
+          "hint_text": "Kurulu sürüm ve aday depo önceliğini görmek için `apt-cache policy` kullan.",
+          "hint_partial": "apt-cache policy ...",
+          "explanation": "`apt-cache policy` paketin hangi sürümünün kurulu olduğunu ve hangi depodan geldiğini tek bakışta raporlar."
+        }
+      ]
+    },
+    {
+      "id": "mpkg-ms-02",
+      "type": "multi-step",
+      "scenario": "`nginx` paketini yapılandırma dosyalarıyla birlikte tamamen kaldır, ardından artık ihtiyaç duyulmayan yetim bağımlılıkları temizle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "sudo apt purge -y nginx",
+          "accepted_answers": [
+            "sudo apt purge -y nginx",
+            "sudo apt-get purge -y nginx",
+            "sudo apt remove --purge -y nginx"
+          ],
+          "hint_text": "Konfig dosyalarını da silmek için `remove` yerine `purge` alt komutunu `-y` ile kullan.",
+          "hint_partial": "sudo apt purge -y ...",
+          "explanation": "`purge` yalnızca paket dosyalarını değil `/etc/nginx` altındaki kalıntı yapılandırma dosyalarını da temizler."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "sudo apt autoremove -y",
+          "accepted_answers": [
+            "sudo apt autoremove -y",
+            "sudo apt-get autoremove -y"
+          ],
+          "hint_text": "Artık hiçbir paketin ihtiyaç duymadığı otomatik kurulu bağımlılıkları kaldırmak için `autoremove` kullan.",
+          "hint_partial": "sudo apt auto...",
+          "explanation": "`autoremove` silinen paketle birlikte gelmiş gereksiz kütüphaneleri temizleyerek disk ve saldırı yüzeyini küçültür."
+        }
+      ]
+    },
+    {
+      "id": "mpkg-ms-03",
+      "type": "multi-step",
+      "scenario": "`/usr/bin/curl` ikili dosyasının hangi Debian paketine ait olduğunu bul, ardından `curl` paketinin sisteme kurduğu tüm dosyaları listele.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "dpkg -S /usr/bin/curl",
+          "accepted_answers": [
+            "dpkg -S /usr/bin/curl",
+            "dpkg --search /usr/bin/curl"
+          ],
+          "hint_text": "Bir dosya yolundan paket adını bulmak için `dpkg -S` kullan.",
+          "hint_partial": "dpkg -S ...",
+          "explanation": "`dpkg -S` sunucuda beklenmedik bir ikili dosyanın veya kütüphanenin hangi resmi paketten geldiğini tespit eder."
+        },
+        {
+          "prompt": "$ ",
+          "answer": "dpkg -L curl",
+          "accepted_answers": [
+            "dpkg -L curl",
+            "dpkg --listfiles curl"
+          ],
+          "hint_text": "Kurulu paketin tüm dosya listesini görmek için `dpkg -L` kullan.",
+          "hint_partial": "dpkg -L ...",
+          "explanation": "`dpkg -L` ilgili paketin binary, man sayfası ve yapılandırma dosyalarının tam yollarını listeler."
+        }
+      ]
     }
   ]
 }

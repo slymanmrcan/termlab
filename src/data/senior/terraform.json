@@ -131,6 +131,181 @@
           "hint_partial": "terraform providers ..."
         }
       ]
+    },
+    {
+      "id": "stf-031",
+      "type": "single",
+      "scenario": "Bozulan `aws_instance.web` kaynağını eski `taint` komutu yerine önerilen planlı yöntemle yeniden oluştur.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform apply -replace=\"aws_instance.web\"",
+          "accepted_answers": [
+            "terraform apply -replace=\"aws_instance.web\"",
+            "terraform apply -replace=aws_instance.web",
+            "terraform apply -replace='aws_instance.web'"
+          ],
+          "hint_text": "Kaynak yenilemeyi tek adımda planlayıp uygulamak için `terraform apply` ile `-replace=` kullan.",
+          "hint_partial": "terraform apply -replace=...",
+          "explanation": "`-replace` state'i ara bir `tainted` durumunda bırakmadan, onaylı plan üzerinden hedef kaynağı güvenli şekilde silip yeniden yaratır."
+        }
+      ]
+    },
+    {
+      "id": "stf-032",
+      "type": "single",
+      "scenario": "CI drift tespit işinde gerçek altyapıyı değiştirmeden yalnızca state farkını kontrol et ve drift varsa çıkış kodu `2` döndür.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform plan -refresh-only -detailed-exitcode",
+          "accepted_answers": [
+            "terraform plan -refresh-only -detailed-exitcode",
+            "terraform plan -detailed-exitcode -refresh-only"
+          ],
+          "hint_text": "Sadece uzaktan tazeleme için `-refresh-only`, drift'i çıkış koduyla bildirmek için `-detailed-exitcode` ekle.",
+          "hint_partial": "terraform plan -refresh-only ...",
+          "explanation": "`-detailed-exitcode` değişiklik yoksa `0`, hata varsa `1`, drift/fark varsa `2` döndürür; zamanlanmış drift alarmları kurmak için standarttır."
+        }
+      ]
+    },
+    {
+      "id": "stf-033",
+      "type": "single",
+      "scenario": "Yeni yapılandırılan uzak backend'e geçiş yaparken mevcut yerel state verisini otomatik olarak taşı.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform init -migrate-state",
+          "accepted_answers": [
+            "terraform init -migrate-state"
+          ],
+          "hint_text": "State'i eski backend'den yeni backend'e kopyalamak için `terraform init` ile `-migrate-state` kullan.",
+          "hint_partial": "terraform init -mig...",
+          "explanation": "`-migrate-state` mevcut kaynak kayıtlarını kaybetmeden yerel `terraform.tfstate` dosyasını S3/GCS/Terraform Cloud gibi uzak backend'e aktarır."
+        }
+      ]
+    },
+    {
+      "id": "stf-034",
+      "type": "single",
+      "scenario": "Acil state kurtarma sürecinde yerelde doğrulanmış `backup.tfstate` dosyasını uzak backend'e geri yükle.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform state push backup.tfstate",
+          "accepted_answers": [
+            "terraform state push backup.tfstate"
+          ],
+          "hint_text": "Yerel bir state dosyasını uzak backend'e yazmak için `terraform state push` kullan.",
+          "hint_partial": "terraform state push ...",
+          "explanation": "`terraform state push` seri numarası ve lineage kontrolü yaparak bozulan uzak state'i yedekten güvenli biçimde geri yükler."
+        }
+      ]
+    },
+    {
+      "id": "stf-035",
+      "type": "single",
+      "scenario": "Salt okunur inceleme yaparken başka bir ekibin çalışmasını bloke etmemek için state kilidi almadan plan çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform plan -lock=false",
+          "accepted_answers": [
+            "terraform plan -lock=false"
+          ],
+          "hint_text": "State kilitlemesini devre dışı bırakmak için `terraform plan` komutuna `-lock=false` ekle.",
+          "hint_partial": "terraform plan -lock=...",
+          "explanation": "`-lock=false` yalnızca okuma amaçlı planlarda kilit beklemeyi önler; ancak yazma yapan `apply` komutlarında kullanılmamalıdır."
+        }
+      ]
+    },
+    {
+      "id": "stf-036",
+      "type": "single",
+      "scenario": "Bulut sağlayıcısı API rate-limit hatalarına takılmamak için `apply` sırasındaki eşzamanlı işlem sayısını `5` ile sınırla.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform apply -parallelism=5",
+          "accepted_answers": [
+            "terraform apply -parallelism=5"
+          ],
+          "hint_text": "Eşzamanlı graph yürütme sayısını düşürmek için `-parallelism=5` bayrağını ekle.",
+          "hint_partial": "terraform apply -para...",
+          "explanation": "Terraform varsayılan olarak 10 paralel işlem yürütür; `-parallelism=5` yoğun kaynak oluşturmada bulut API throttling hatalarını azaltır."
+        }
+      ]
+    },
+    {
+      "id": "stf-037",
+      "type": "single",
+      "scenario": "`.terraform.lock.hcl` dosyasına hem `linux_amd64` hem `darwin_arm64` platformları için provider hash imzalarını yaz.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform providers lock -platform=linux_amd64 -platform=darwin_arm64",
+          "accepted_answers": [
+            "terraform providers lock -platform=linux_amd64 -platform=darwin_arm64",
+            "terraform providers lock -platform=darwin_arm64 -platform=linux_amd64"
+          ],
+          "hint_text": "`terraform providers lock` komutunda her hedef mimari için `-platform=` bayrağını tekrar kullan.",
+          "hint_partial": "terraform providers lock -platform=...",
+          "explanation": "macOS'ta üretilen lock dosyası Linux CI runner'da hash uyuşmazlığı çıkarabilir; çoklu `-platform` kilidi tüm ortamların deterministik çalışmasını sağlar."
+        }
+      ]
+    },
+    {
+      "id": "stf-038",
+      "type": "single",
+      "scenario": "Kodda tanımlı `import` bloklarına karşılık gelen HCL kaynak tanımlarını otomatik olarak `generated.tf` dosyasına üret.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform plan -generate-config-out=generated.tf",
+          "accepted_answers": [
+            "terraform plan -generate-config-out=generated.tf"
+          ],
+          "hint_text": "İçe aktarılacak kaynakların HCL kodunu otomatik çıkarmak için `-generate-config-out=` bayrağını kullan.",
+          "hint_partial": "terraform plan -generate-...",
+          "explanation": "Terraform 1.5+ ile gelen `-generate-config-out` elle yüzlerce satır resource bloğu yazmadan mevcut bulut kaynaklarını IaC'ye alma süresini dramatik biçimde kısaltır."
+        }
+      ]
+    },
+    {
+      "id": "stf-039",
+      "type": "single",
+      "scenario": "OPA veya güvenlik politika tarayıcısına girdi sağlamak için kaydedilmiş `tfplan` dosyasını JSON formatında dışa aktar.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform show -json tfplan",
+          "accepted_answers": [
+            "terraform show -json tfplan"
+          ],
+          "hint_text": "Plan çıktısını makine tarafından işlenebilir biçimde almak için `terraform show` ile `-json` kullan.",
+          "hint_partial": "terraform show -json ...",
+          "explanation": "`terraform show -json tfplan` tüm kaynak değişikliklerini yapılandırılmış JSON'a çevirerek Conftest/OPA/Checkov ile otomatik güvenlik denetimi yapılmasını sağlar."
+        }
+      ]
+    },
+    {
+      "id": "stf-040",
+      "type": "single",
+      "scenario": "Projedeki `.tftest.hcl` dosyalarında tanımlanan yerleşik Terraform modül testlerini çalıştır.",
+      "steps": [
+        {
+          "prompt": "$ ",
+          "answer": "terraform test",
+          "accepted_answers": [
+            "terraform test",
+            "terraform test -verbose"
+          ],
+          "hint_text": "Terraform'un yerleşik modül doğrulama çerçevesini çalıştıran alt komutu kullan.",
+          "hint_partial": "terraform te...",
+          "explanation": "`terraform test` harici araç kurmadan modül değişken doğrulamalarını, plan koşullarını ve entegrasyon senaryolarını doğrudan HCL ile test eder."
+        }
+      ]
     }
   ]
 }
